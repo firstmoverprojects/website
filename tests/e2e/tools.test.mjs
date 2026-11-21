@@ -875,7 +875,12 @@ test("EU deforestation scope check forks the three official dates", async () => 
 test("Sheet Trim Notes reads a local PDF and lists a fix without a third-party call", async () => {
   await check("/tools/print-file-preflight/", async (page) => {
     assert.equal(await page.locator("h1").innerText(), "Sheet Trim Notes");
-    assert.match(await page.locator("main").innerText(), /Not affiliated with or endorsed by Amazon, KDP or Etsy/);
+    const pageText = await page.locator("main").innerText();
+    assert.match(pageText, /Not affiliated with or endorsed by Amazon\./);
+    assert.match(pageText, /Not affiliated with or endorsed by Printful\./);
+    assert.match(pageText, /Confirm in the printer's print preview\./);
+    assert.match(pageText, /Check the official sources for your case\./);
+    assert.equal(pageText.includes("Amazon, KDP or Etsy"), false);
     assert.equal(await page.locator("#qa-notes").isHidden(), true);
     await page.locator("#file").setInputFiles({
       name: "kdp-flags.pdf",

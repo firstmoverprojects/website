@@ -9,7 +9,8 @@ import { buildFixtures } from "../tools/print-file-preflight/fixtures/build-fixt
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "tools/print-file-preflight/index.html";
 const THANKS = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
-const DISCLOSURE = "Not affiliated with or endorsed by Amazon, KDP or Etsy. General guidance, not legal, tax or IT advice. Confirm in the official print preview.";
+const ADVICE = "General guidance, not legal, tax or IT advice.";
+const POSTER_MISS = "This trim size is not in the short list of poster sizes on this page. Printful's custom posters page names ten poster options and is not limited to the sizes listed here.";
 const BANNED = [/KDP-ready/i, /will be accepted/i, /guaranteed to print/i, /Book Interior Kit/i];
 
 function read(rel) {
@@ -51,7 +52,15 @@ async function factsOf(name) {
 test("the page keeps the house shell, the disclosure, and the thank-you line", () => {
   const html = read(PAGE);
   assert.equal(html.split(THANKS).length - 1, 1);
-  assert.ok(html.includes(DISCLOSURE));
+  assert.ok(html.includes("<p>" + THANKS + "</p>"));
+  assert.ok(html.includes("<p>Not affiliated with or endorsed by Amazon.</p>"));
+  assert.ok(html.includes("<p>Not affiliated with or endorsed by Printful.</p>"));
+  assert.ok(html.includes("<p>" + ADVICE + "</p>"));
+  assert.ok(html.includes("<p>Confirm in the printer's print preview.</p>"));
+  assert.ok(html.includes("<p>Check the official sources for your case.</p>"));
+  assert.equal(html.includes("Amazon, KDP or Etsy"), false);
+  assert.equal(html.includes("Confirm in the official print preview."), false);
+  assert.equal(html.includes("at least 150 DPI"), false);
   assert.equal(html.split('id="fmp-utm"').length - 1, 1);
   assert.equal(html.includes("<script id=\"pdf-read\">\n" + read("tools/print-file-preflight/pdf-read.js") + "</script>"), true);
   assert.equal(html.includes("<script id=\"preflight\">\n" + read("tools/print-file-preflight/preflight.js") + "</script>"), true);
@@ -101,7 +110,7 @@ test("the clean 6 x 9 file has no change flagged", async () => {
   const text = result.confirms.join("\n");
   assert.match(text, /Nothing in these checks disagreed/);
   assert.match(text, /Standard color ink and white paper \(72 to 600 pages\)/);
-  assert.match(text, /Confirm in the official print preview/);
+  assert.match(text, /Confirm in the printer's print preview/);
   for (const pattern of BANNED) assert.equal(pattern.test(text), false, String(pattern));
 });
 
@@ -132,8 +141,11 @@ test("the poster file flags low image resolution and keeps the named size", asyn
   const result = api.checkPrintFile({ channel: "pod", units: "in", width: 18, height: 24, pageCount: 1 }, facts);
   const fixes = result.fixes.join("\n");
   const confirms = result.confirms.join("\n");
-  assert.match(fixes, /about 5 DPI/);
-  assert.match(fixes, /at least 150 DPI/);
+  assert.equal(/about 5 DPI/.test(fixes), false);
+  assert.match(confirms, /about 5 DPI/);
+  assert.match(confirms, /Printful's wall-art page accepts 75 DPI and recommends 300/);
+  assert.match(confirms, /Printful's prep-file article says 150-300 depending on the product, with some papers needing 300/);
+  assert.equal(/at least 150 DPI/.test(fixes + confirms), false);
   assert.match(confirms, /18 x 24 in/);
   assert.match(confirms, /does not apply the KDP margin table/);
   assert.equal(/rounds up to an even number/.test(fixes + confirms), false);
@@ -147,6 +159,14 @@ test("a compressed cross-reference stream still yields the page size", async () 
   const mm = api.checkPrintFile({ channel: "kdp", units: "mm", width: 152.4, height: 228.6, pageCount: 1 }, facts);
   assert.match(mm.confirms.join("\n"), /6 x 9 in/);
   assert.match(mm.fixes.join("\n"), /minimum on the trim table is 24 pages/);
+});
+
+test("an unlisted poster size uses the ten-option Printful line", () => {
+  const result = api.checkPrintFile(
+    { channel: "pod", units: "in", width: 4, height: 4, pageCount: 1 },
+    { readError: "", encrypted: false, byteLength: 100, pageCount: 1, pages: [] }
+  );
+  assert.ok(JSON.parse(JSON.stringify(result.fixes)).includes(POSTER_MISS));
 });
 
 test("an unread or encrypted file is not treated as a clear file", () => {

@@ -155,8 +155,8 @@
       { name: "KDP manuscript file rules for page-count rounding, embedded fonts, 300 DPI, and encryption", url: KDP_FILE, read: READ_ON },
       { name: "KDP paperback submission guidelines for the 7 point font minimum and 300 DPI", url: KDP_SUBMIT, read: READ_ON },
       { name: "Printful custom poster sizes", url: POD_POSTERS, read: READ_ON },
-      { name: "Printful wall-art file guidance, including 300 DPI and a 75 DPI paper minimum", url: POD_WALL, read: READ_ON },
-      { name: "Printful help on preparing a print file, including at least 150 DPI", url: POD_PREP, read: READ_ON },
+      { name: "Printful wall-art file guidance. The page accepts 75 DPI and recommends 300", url: POD_WALL, read: READ_ON },
+      { name: "Printful prep-file article. It says 150-300 depending on the product, with some papers needing 300", url: POD_PREP, read: READ_ON },
       { name: "Printful help on the safe print area", url: POD_SAFE, read: READ_ON }
     ];
   }
@@ -219,7 +219,7 @@
     }
     if (channel === "pod" && width > 0 && height > 0) {
       if (!found) {
-        fixes.push("This trim size is not in the short list of poster sizes named on Printful's custom posters page. " + POD_POSTERS + ", read " + READ_ON + ".");
+        fixes.push("This trim size is not in the short list of poster sizes on this page. Printful's custom posters page names ten poster options and is not limited to the sizes listed here.");
       } else if (found.swapped) {
         confirms.push("Printful's custom posters page names " + found.row.name + ". The width and height you entered are swapped relative to that line. " + POD_POSTERS + ", read " + READ_ON + ".");
       } else {
@@ -427,15 +427,13 @@
       if (channel === "kdp" && img.dpi < 300) {
         fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. The manuscript file page says images should be at least 300 DPI. " + KDP_FILE + ", read " + READ_ON + ".");
       }
-      if (channel === "pod" && img.dpi < 150) {
-        fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's print-file article says to use files that are at least 150 DPI, and the wall-art page recommends 300 DPI. " + POD_PREP + ", read " + READ_ON + ".");
-      } else if (channel === "pod" && img.dpi < 300) {
-        confirms.push("Page " + img.page + " has an image at about " + shown + " DPI. That is at or above the 150 DPI line in the print-file article and below the 300 DPI recommendation on the wall-art page. The wall-art page also names 75 DPI as the minimum for paper products. " + POD_WALL + ", read " + READ_ON + ".");
+      if (channel === "pod") {
+        confirms.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's wall-art page accepts 75 DPI and recommends 300. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. " + POD_WALL + " " + POD_PREP + ", read " + READ_ON + ".");
       }
     });
 
     if (!fixes.length) {
-      confirms.unshift("Nothing in these checks disagreed with the figures on this page. Confirm in the official print preview.");
+      confirms.unshift("Nothing in these checks disagreed with the figures on this page. Confirm in the printer's print preview.");
     }
     return { fixes: fixes, confirms: confirms };
   }
