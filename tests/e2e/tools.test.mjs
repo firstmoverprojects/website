@@ -801,6 +801,71 @@ test("FIRE to IRIS check one second before Nov 19 3 p.m. ET keeps kit and countd
   );
 });
 
+test("EU deforestation scope check forks the three official dates", async () => {
+  await check("/tools/eudr-scope-check/", async (page) => {
+    assert.match(await page.locator("#checked-line").innerText(), /Checked Nov 21, 2026 CT/);
+    assert.equal(await page.locator("#qa-notes").isHidden(), true);
+    async function run(answers) {
+      for (const [name, value] of Object.entries(answers)) {
+        if (name === "product") await page.locator("#product").selectOption(value);
+        else await pick(page, name, value);
+      }
+      await page.locator("#go").click();
+      await assertLive(page, "#results");
+    }
+    await run({ role: "operator", size: "larger", established: "yes", eutr: "no", product: "cattle" });
+    assert.equal(await page.locator("#verdict").innerText(), "Yes");
+    assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
+    assert.match(await page.locator("#result-reason").innerText(), /30 December 2026 likely applies per Article 38\(2\)/);
+    assert.match((await lines(page, "#gather li")).join("\n"), /EORI number/);
+
+    await run({ size: "micro", established: "yes", eutr: "no", product: "coffee" });
+    assert.equal(await page.locator("#result-date").innerText(), "30 June 2027");
+    assert.match(await page.locator("#result-reason").innerText(), /30 June 2027 likely applies per Article 38\(3\)/);
+    assert.match(await page.locator("#result-reason").innerText(), /operators only, never traders/);
+
+    await run({ eutr: "yes", product: "wood" });
+    assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
+
+    await run({ established: "no", eutr: "no", product: "coffee" });
+    assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
+
+    await run({ role: "trader", size: "micro", established: "yes", eutr: "no", product: "coffee" });
+    assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
+
+    await run({ role: "operator", size: "micro", established: "yes", eutr: "no", product: "coffee-extract" });
+    assert.equal(await page.locator("#verdict").innerText(), "Yes");
+    assert.equal(await page.locator("#result-date").innerText(), "30 December 2027");
+    assert.match(await page.locator("#result-reason").innerText(), /likely applies per the Annex I note/);
+    assert.match(await page.locator("#result-reason").innerText(), /OJ L 2102, 17\.9\.2026/);
+
+    await run({ role: "operator", size: "micro", established: "yes", eutr: "unsure", product: "cocoa" });
+    assert.equal(await page.locator("#verdict").innerText(), "Yes");
+    assert.equal(await page.locator("#result-date").innerText(), "30 June 2027");
+
+    await run({ product: "removed" });
+    assert.equal(await page.locator("#verdict").innerText(), "No");
+
+    await run({ role: "unsure", size: "micro", established: "yes", eutr: "no", product: "cocoa" });
+    assert.equal(await page.locator("#verdict").innerText(), "Needs review");
+
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const box = await page.evaluate(() => ({
+        sw: document.documentElement.scrollWidth,
+        cw: document.documentElement.clientWidth
+      }));
+      assert.equal(box.sw, box.cw, width + " " + JSON.stringify(box));
+    }
+  });
+
+  await check("/tools/eudr-scope-check/?qa=1", async (page) => {
+    assert.equal(await page.locator("html").getAttribute("data-qa"), "1");
+    assert.equal(await page.locator("#qa-notes").isHidden(), false);
+    assert.match(await page.locator("#qa-notes").innerText(), /30 June 2027/);
+  });
+});
+
 test("FIRE to IRIS check at Nov 19 3 p.m. ET hides kit and shows post-cutoff copy", async () => {
   await check(
     "/tools/fire-to-iris-check/",

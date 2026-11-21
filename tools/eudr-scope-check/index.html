@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://gc.zgo.at; connect-src https://firstmoverprojects.goatcounter.com; img-src 'self' data: https://firstmoverprojects.goatcounter.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/eudr-scope-check/">
+<title>EU deforestation-free product scope check (free, in your browser)</title>
+<meta name="description" content="Five questions on role, size, the 31 December 2024 date, the EU Timber Regulation, and an Annex I product class. Runs in the browser. Nothing is uploaded.">
+<meta property="og:title" content="EU deforestation-free product scope check (free, in your browser)">
+<meta property="og:description" content="Five questions on role, size, the 31 December 2024 date, the EU Timber Regulation, and an Annex I product class. Runs in the browser. Nothing is uploaded.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/eudr-scope-check/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EU deforestation-free product scope check (free, in your browser)">
+<meta name="twitter:description" content="Five questions on role, size, the 31 December 2024 date, the EU Timber Regulation, and an Annex I product class. Runs in the browser. Nothing is uploaded.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;font:16px/1.5 Georgia,"Iowan Old Style",Palatino,serif;color:#1c2416;background:#f4f0e4;overflow-wrap:anywhere;max-width:100%}
+main{max-width:44rem;margin:0 auto;padding:16px;min-width:0}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .4em;color:#143028}
+h2{font-size:1.15rem;margin:1em 0 .4em;color:#143028}
+p,li,td,th,label,legend{overflow-wrap:anywhere}
+a{color:#0d5c45}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+.lede{font-size:1.05rem}
+.card{background:#fffdf8;border:1px solid #d7d0c0;border-radius:12px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.muted{color:#3e4a3a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:.95rem}
+.disclosure{font-weight:700}
+.checked{font-weight:800;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+table{border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;background:#fffdf8;margin:8px 0}
+caption{text-align:left;font-weight:700;padding:4px 0}
+th,td{border:1px solid #d7d0c0;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#e7f2ea}
+fieldset{border:1px solid #d7d0c0;border-radius:10px;margin:12px 0;padding:8px 12px;min-width:0;max-width:100%}
+legend{font-weight:700;padding:0 6px}
+.choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;margin:4px 0;font-weight:400}
+.choice input{margin-top:4px;width:1.25rem;height:1.25rem;flex:0 0 auto}
+select,button{font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+select{width:100%;max-width:100%;min-height:44px;padding:8px;border:1px solid #8aa394;border-radius:8px;background:#fff;color:inherit}
+button{min-height:48px;padding:10px 16px;border-radius:999px;border:0;background:#143028;color:#f4f0e4;cursor:pointer;max-width:100%}
+button.sec{background:#e7f2ea;color:#143028}
+button:focus,a:focus,select:focus,input:focus{outline:3px solid #0d5c45;outline-offset:2px}
+.verdict{display:inline-block;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:800;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
+.verdict-yes{background:#d8f3e4;color:#0d5c45}
+.verdict-no{background:#f3e0d4;color:#6b3414}
+.verdict-review{background:#f8efc6;color:#5c4a0a}
+.date{font-size:1.35rem;font-weight:700;margin:.2em 0}
+#gather{padding-left:1.2em}
+#gather li{margin:.35em 0}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1c2416;padding:.5rem .75rem;z-index:2;font-family:system-ui,sans-serif}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+#qa-notes{background:#fff8d8;border:1px solid #e0c56a;border-radius:12px;padding:12px 16px}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+#signup a.signup-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.85rem 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  color: #02060f;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+#signup a.signup-cta:hover,
+#signup a.signup-cta:focus-visible {
+  background: #16a34a;
+  color: #02060f;
+}
+.thanks{font-weight:700}
+footer{margin:8px 0 24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .noprint,.follow-bar,.site-nav,#signup,footer,#qa-notes{display:none !important}
+  #results{display:block !important;border:0;padding:0}
+  #print-root{position:static;width:100%}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> · <a href="/tools/">Tools</a> · <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+<h1>EU deforestation-free product scope check</h1>
+<p class="lede">Answer five questions. This page says whether the product class is in Annex I of Regulation (EU) 2023/1115, and which application date Regulation (EU) 2023/1115, as consolidated on EUR-Lex to 18 September 2026, gives.</p>
+<p>It runs in your browser. There is no sign-up for the check, nothing is uploaded, and the check itself does not call a server.</p>
+<p class="disclosure">Not affiliated with or endorsed by the EU or any customs authority. General guidance, not legal, tax or IT advice. Confirm on the EUR-Lex, Council, and Commission pages linked below; no guarantee of compliance or acceptance.</p>
+<p class="checked" id="checked-line">Checked Nov 21, 2026 CT</p>
+
+<section class="card" aria-labelledby="table-h">
+<h2 id="table-h">Product classes, dated from the EUR-Lex consolidated regulation</h2>
+<p>The classes below are grouped from Annex I of Regulation (EU) 2023/1115 as consolidated on EUR-Lex to 18 September 2026, the Council policy page, and the Commission Environment update of 13 July 2026. Combined Nomenclature codes are the headings in that annex. A code on an invoice can be narrower than the heading.</p>
+<div class="table-wrap">
+<table>
+<caption>Annex I classes used by this check</caption>
+<thead>
+<tr>
+<th scope="col">Class</th>
+<th scope="col">In the current annex</th>
+<th scope="col">When this class starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live cattle, fresh or frozen beef, edible offal other than frozen tongues, and prepared or preserved cattle meat</td>
+<td>Yes. Hides, skins, and leather were removed.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Frozen cattle tongues (ex 0206 21 00)</td>
+<td>Yes. Added 13 July 2026.</td>
+<td>30 December 2027</td>
+</tr>
+<tr>
+<td>Cocoa beans, shells, paste, butter, powder, and chocolate</td>
+<td>Yes. Cocoa waste as defined in the waste directive is excluded.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Coffee, whether or not roasted or decaffeinated, husks and skins, and coffee substitutes containing coffee (heading 0901)</td>
+<td>Yes</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Extracts, essences, and concentrates of coffee (2101 11 00)</td>
+<td>Yes. Added 13 July 2026. The Commission calls this soluble coffee.</td>
+<td>30 December 2027</td>
+</tr>
+<tr>
+<td>Palm nuts and kernels, palm oil not chemically modified, palm-kernel and babassu oil not chemically modified, palm oilcake, and the glycerol, fatty acids, and fatty alcohols already listed before July 2026</td>
+<td>Yes. The annex note says this is oil palm (Elaeis), not babassu oil from Attalea.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Palm-oil derivatives added on 13 July 2026: hydrogenated and chemically modified palm oils, crude glycerol from palm, listed alcohols, acetic esters, unsaturated acids, amines, quaternary salts, amides, palm soaps, other palm chemical preparations, and palm polyethers</td>
+<td>Yes. Added 13 July 2026. Medicinal-product and waste exclusions in the annex still apply.</td>
+<td>30 December 2027</td>
+</tr>
+<tr>
+<td>Natural rubber of Hevea brasiliensis and the rubber goods still listed, including new pneumatic tyres, tyre treads, inner tubes, and rubber apparel</td>
+<td>Yes. Retreaded tyres, conveyor and transmission belts, and other articles of vulcanised rubber were removed. Used goods are excluded where the annex says so.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Soya beans other than for sowing (1201 90 00), soya flour and meal, soya-bean oil, and soya oilcake</td>
+<td>Yes. Soya beans for sowing were removed.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Wood, charcoal, pulp and paper still listed, wooden seats still listed, wooden furniture, and prefabricated wooden buildings</td>
+<td>Yes. Not bamboo or rattan. Printed books, newspapers, and pictures were removed. Used goods and packing used only to carry another product are excluded where the annex says so.</td>
+<td>The operator or trader date below</td>
+</tr>
+<tr>
+<td>Removed on 13 July 2026: cattle hides, skins, and leather; retreaded tyres; soya beans for sowing; articles of vulcanised rubber; conveyor and transmission belts; aircraft and motor vehicle seats</td>
+<td>No</td>
+<td>Not in Annex I</td>
+</tr>
+<tr>
+<td>None of these classes</td>
+<td>No</td>
+<td>Not in Annex I</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Article 38 of the consolidated regulation, as amended by Regulation (EU) 2025/2650, is the date rule this check uses. 30 December 2026 likely applies per Article 38(2), check with a qualified adviser and the linked EUR-Lex text. 30 June 2027 likely applies per Article 38(3), check with a qualified adviser and the linked EUR-Lex text. Article 38(3) applies to operators only, never traders. Traders, including SME traders, stay on 30 December 2026. Article 38(3) is for an operator who was a natural person or a micro-undertaking or small undertaking by 31 December 2024, except for products in the Annex to Regulation (EU) No 995/2010 (the EU Timber Regulation). 30 December 2027 likely applies per the Annex I note '(This provision shall apply from 30 December 2027),' added by Commission Delegated Regulation (EU) 2026/2102. That delegated act entered into force on 18 September 2026 (Article 2: the day following publication in the Official Journal, OJ L 2102, 17.9.2026). Check with a qualified adviser and the linked EUR-Lex text.</p>
+</section>
+
+<section class="card noprint" id="quiz" aria-labelledby="quiz-h">
+<h2 id="quiz-h">Five questions</h2>
+<fieldset>
+<legend>1. Operator or trader?</legend>
+<p class="muted" id="role-help">Operator: in the course of a commercial activity you place a relevant product on the EU market or you export it, and you are not a downstream operator. Trader: you make a relevant product available on the EU market, and you are not the operator or a downstream operator. Downstream operator is a separate Article 2 category. If that is you, choose Not sure.</p>
+<label class="choice"><input type="radio" name="role" value="operator"> Operator</label>
+<label class="choice"><input type="radio" name="role" value="trader"> Trader</label>
+<label class="choice"><input type="radio" name="role" value="unsure"> Not sure</label>
+</fieldset>
+<fieldset>
+<legend>2. Micro or small, or larger?</legend>
+<p class="muted" id="size-help">Micro or small: a natural person, or an undertaking that is micro or small under Article 3(1) or Article 3(2), first subparagraph, of Directive 2013/34/EU. In plain words, you do not exceed at least two of the three tests in that directive: balance sheet total, net turnover, and the average number of employees during the year. Larger: you exceed the small-undertaking tests. The regulation treats that group as medium and large.</p>
+<label class="choice"><input type="radio" name="size" value="micro"> Micro or small, including a natural person</label>
+<label class="choice"><input type="radio" name="size" value="larger"> Larger (medium or large)</label>
+<label class="choice"><input type="radio" name="size" value="unsure"> Not sure</label>
+</fieldset>
+<fieldset>
+<legend>3. Established by 31 December 2024?</legend>
+<p class="muted" id="established-help">Yes means that on 31 December 2024 you were already a natural person operator, or already a micro-undertaking or small undertaking. Article 38(3) uses that date. A business that first became micro or small after that date does not get the later date.</p>
+<label class="choice"><input type="radio" name="established" value="yes"> Yes, by 31 December 2024</label>
+<label class="choice"><input type="radio" name="established" value="no"> No</label>
+<label class="choice"><input type="radio" name="established" value="unsure"> Not sure</label>
+</fieldset>
+<fieldset>
+<legend>4. Covered by the EU Timber Regulation?</legend>
+<p class="muted" id="eutr-help">Yes means the product is in the Annex to Regulation (EU) No 995/2010. That annex is timber and timber products. Cattle, cocoa, coffee, oil palm, rubber, and soya are not in it. Many wood classes in the table above are. For a micro or small operator established by 31 December 2024, a yes here keeps the date at 30 December 2026.</p>
+<label class="choice"><input type="radio" name="eutr" value="yes"> Yes, the product is in the EU Timber Regulation annex</label>
+<label class="choice"><input type="radio" name="eutr" value="no"> No</label>
+<label class="choice"><input type="radio" name="eutr" value="unsure"> Not sure</label>
+</fieldset>
+<fieldset>
+<legend>5. Product class</legend>
+<label for="product">Pick the closest class from the table</label>
+<select id="product" name="product">
+<option value="">Choose a class</option>
+<option value="cattle">Live cattle, beef, offal, and prepared cattle meat</option>
+<option value="tongues">Frozen cattle tongues (added July 2026)</option>
+<option value="cocoa">Cocoa</option>
+<option value="coffee">Coffee beans, husks, and coffee substitutes</option>
+<option value="coffee-extract">Coffee extracts, essences, and concentrates (added July 2026)</option>
+<option value="palm">Palm oil and the earlier palm products</option>
+<option value="palm-added">Palm derivatives added in July 2026</option>
+<option value="rubber">Rubber goods still listed</option>
+<option value="soya">Soya, other than seed for sowing</option>
+<option value="wood">Wood, pulp, paper, and wooden furniture</option>
+<option value="removed">Removed on 13 July 2026</option>
+<option value="none">None of these</option>
+</select>
+</fieldset>
+<button type="button" id="go">Show the scope result</button>
+</section>
+
+<section class="card" id="results" hidden aria-live="polite">
+<div id="print-root">
+<p><span class="verdict" id="verdict">Needs review</span></p>
+<p class="date" id="result-date"></p>
+<p id="result-reason"></p>
+<h2 id="gather-h">What to gather</h2>
+<ol id="gather"></ol>
+<p>Sources: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1115-20260918">Regulation (EU) 2023/1115, consolidated to 18 September 2026</a> · <a href="https://www.consilium.europa.eu/en/policies/deforestation-free-products/">Council: EU deforestation-free products</a> · <a href="https://ec.europa.eu/newsroom/env/items/948164/en">Commission Environment update, 13 July 2026</a></p>
+<p class="checked">Checked Nov 21, 2026 CT</p>
+<p class="disclosure">Not affiliated with or endorsed by the EU or any customs authority. General guidance, not legal, tax or IT advice. Confirm on the EUR-Lex, Council, and Commission pages linked below; no guarantee of compliance or acceptance.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+</div>
+<p class="noprint"><button type="button" class="sec" id="print-list">Print this one-page list</button></p>
+<div class="follow-bar" role="region" aria-label="Save and follow for 60-second deadline alerts">
+<p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="eudr-scope-check" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</section>
+
+<div class="follow-bar" role="region" aria-label="Save and follow for 60-second deadline alerts">
+<p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="eudr-scope-check" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+
+<section class="card noprint" id="sources" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02023R1115-20260918">Regulation (EU) 2023/1115 on EUR-Lex, consolidated to 18 September 2026</a>. Article 38 sets 30 December 2026, and 30 June 2027 for operators who were natural persons or micro or small undertakings by 31 December 2024, except for products in the Annex to Regulation (EU) No 995/2010. Annex I is the product list, including the 13 July 2026 additions marked 30 December 2027. The original Official Journal text, before the later amendments, used earlier years. This check uses the consolidated text.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj/eng">Original Regulation (EU) 2023/1115 in the Official Journal</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj/eng">Commission Delegated Regulation (EU) 2026/2102 of 13 July 2026</a>, which amends Annex I. The consolidated regulation above already includes it.</li>
+<li><a href="https://www.consilium.europa.eu/en/policies/deforestation-free-products/">Council of the European Union: EU deforestation-free products regulation</a>. The page says the regulation applies from 30 December 2026, and from 30 June 2027 for micro and small operators.</li>
+<li><a href="https://ec.europa.eu/newsroom/env/items/948164/en">European Commission, Environment, 13 July 2026: Delegated Act on the product scope and Implementing Act on the Information System</a>. It names the removals, the additions (soluble coffee, certain palm oil derivatives, and frozen cattle tongues), and 30 December 2027 for products added to the scope. It also says the Information System reopened at the end of June 2026.</li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2013/34/oj">Directive 2013/34/EU</a>, Article 3(1) and Article 3(2), for the micro and small tests.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2010/995/oj">Regulation (EU) No 995/2010</a>, the EU Timber Regulation, including its annex.</li>
+</ul>
+<p class="checked">Checked Nov 21, 2026 CT</p>
+</section>
+
+<section class="card noprint" aria-labelledby="faq-h">
+<h2 id="faq-h">FAQ</h2>
+<h3>Which date applies to a larger operator?</h3>
+<p>30 December 2026 likely applies per Article 38(2), check with a qualified adviser and the linked EUR-Lex text. That is the reading for medium and large operators, and for traders. Article 38(3) applies to operators only, never traders. Traders, including SME traders, stay on 30 December 2026. For a class added by Commission Delegated Regulation (EU) 2026/2102: 30 December 2027 likely applies per the Annex I note '(This provision shall apply from 30 December 2027),' added by Commission Delegated Regulation (EU) 2026/2102. That delegated act entered into force on 18 September 2026 (Article 2: the day following publication in the Official Journal, OJ L 2102, 17.9.2026). Check with a qualified adviser and the linked EUR-Lex text.</p>
+<h3>Which date applies to a micro or small operator?</h3>
+<p>30 June 2027 likely applies per Article 38(3), check with a qualified adviser and the linked EUR-Lex text, when the operator was a natural person or a micro or small undertaking by 31 December 2024 and the product is not in the Annex to the EU Timber Regulation. Article 38(3) applies to operators only, never traders. Traders, including SME traders, stay on 30 December 2026. Micro or small operators already covered by that timber annex, and micro or small operators who were not established as such by 31 December 2024: 30 December 2026 likely applies per Article 38(2), check with a qualified adviser and the linked EUR-Lex text.</p>
+<h3>Does this page upload the answers?</h3>
+<p>No. The five answers stay in this browser. Printing uses your own print dialog.</p>
+</section>
+
+<section class="signup" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Get the First Mover Projects Weekly Update</h2>
+<p><a href="https://05279842.sibforms.com/serve/MUIFAOl30i4SqBWIywYgwCK-R-JtXw9dFx8m5j-td4xmrSh6dXO-1ysXwauPn74aUR1704Woip5d-zVEij--7PVs3Ny9ANkpwvsp6zi8LQaPXra8EtECZfFOjzPBw1houYxtyGNprdB_IAejV4AHahfUP0AeeMyIpgcAFFaxNlyGv9PQhVHeo9NHrVFBHvcyJyn7qSpur2L10Tzt8A==" class="signup-cta" target="_blank" rel="noopener">Sign up for the weekly FMP email (1-click)</a></p>
+<p>One short weekly email covering our newest free 60-second browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our <a href="https://firstmoverprojects.com/privacy.html">Privacy Policy</a>.</p>
+</section>
+<p class="thanks noprint">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer class="noprint">
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice. Check the official sources for your case.</p>
+<p><a href="/privacy.html">Privacy</a> · <a href="/tools/">Tools</a> · <a href="/deadlines/">Deadlines</a></p>
+</footer>
+
+<section id="qa-notes" class="noprint" hidden>
+<h2>Browser checks for ?qa=1</h2>
+<ul>
+<li>Large or medium operator, cattle meat, not covered by the EU Timber Regulation: Yes, 30 December 2026.</li>
+<li>Micro or small operator, established by 31 December 2024, not covered by the EU Timber Regulation, coffee beans: Yes, 30 June 2027.</li>
+<li>Same operator, wood, covered by the EU Timber Regulation: Yes, 30 December 2026.</li>
+<li>Micro or small operator not established by 31 December 2024: Yes, 30 December 2026.</li>
+<li>Trader, any size: Yes, 30 December 2026, unless the class was added on 13 July 2026.</li>
+<li>Frozen cattle tongues, coffee extracts, or palm derivatives added in July 2026: Yes, 30 December 2027.</li>
+<li>Removed on 13 July 2026, or none of the classes: No.</li>
+<li>Not sure, when that answer can still change the date: Needs review.</li>
+<li>The result includes a one-page what-to-gather list, the three source links, and the line Checked Nov 21, 2026 CT.</li>
+<li>At 360px and 390px the page does not scroll sideways.</li>
+<li>The check does not upload answers.</li>
+</ul>
+</section>
+</main>
+<noscript><p>This check needs JavaScript in your browser. Nothing is uploaded.</p></noscript>
+<script id="eudr-scope">
+(function () {
+  "use strict";
+  var MAIN = "30 December 2026";
+  var SMALL = "30 June 2027";
+  var ADDED = "30 December 2027";
+  var PRODUCTS = {
+    cattle: { label: "Live cattle, beef, offal, and prepared cattle meat", added: false, out: false },
+    tongues: { label: "Frozen cattle tongues", added: true, out: false },
+    cocoa: { label: "Cocoa", added: false, out: false },
+    coffee: { label: "Coffee beans, husks, and coffee substitutes", added: false, out: false },
+    "coffee-extract": { label: "Coffee extracts, essences, and concentrates", added: true, out: false },
+    palm: { label: "Palm oil and the earlier palm products", added: false, out: false },
+    "palm-added": { label: "Palm derivatives added on 13 July 2026", added: true, out: false },
+    rubber: { label: "Rubber goods still listed", added: false, out: false },
+    soya: { label: "Soya, other than seed for sowing", added: false, out: false },
+    wood: { label: "Wood, pulp, paper, and wooden furniture", added: false, out: false },
+    removed: {
+      label: "Removed on 13 July 2026",
+      out: true,
+      outReason: "No. The Commission update of 13 July 2026 removed cattle hides, skins, and leather, retreaded tyres, soya beans for sowing, articles of vulcanised rubber, conveyor and transmission belts, and aircraft and motor vehicle seats from Annex I."
+    },
+    none: {
+      label: "None of these",
+      out: true,
+      outReason: "No. Regulation (EU) 2023/1115 applies to relevant products listed in Annex I. The class you picked is not in that table."
+    }
+  };
+  var NO_GATHER = [
+    "The product class you compared with Annex I, and the Combined Nomenclature code on the invoice if you have one.",
+    "If you handle hides, leather, retreaded tyres, soya beans for sowing, vulcanised rubber articles, conveyor or transmission belts, or aircraft or motor vehicle seats: the 13 July 2026 removal note.",
+    "The current Annex I, in case the goods are a part, a mixture, or a code narrower than the heading.",
+    "Whether you place anything else from the table on the EU market, make it available, or export it."
+  ];
+  var REVIEW_GATHER = [
+    "The question you marked Not sure, and the document that would answer it (accounts for size, the registration date, or the EU Timber Regulation annex).",
+    "The two dates that can still apply: 30 December 2026 and 30 June 2027, unless the class was added on 13 July 2026, in which case the product date is 30 December 2027.",
+    "The consolidated regulation, the Council policy page, and the Commission update of 13 July 2026, linked on this page."
+  ];
+
+  function dateFor(role, size, established, eutr, product) {
+    if (product.added) return ADDED;
+    if (role === "operator" && size === "micro" && established === "yes" && eutr === "no") return SMALL;
+    return MAIN;
+  }
+
+  function yesGather(product, date) {
+    return [
+      "Product class: " + product.label + ". Write the Combined Nomenclature code from the invoice or the tariff line.",
+      "Whether you place this product on the EU market, make it available there, or export it. If you do none of those, these duties do not attach.",
+      "Your Article 2 role: operator (you place it on the market or export it, and you are not a downstream operator) or trader (you make it available, and you are not the operator or a downstream operator).",
+      "Size evidence under Directive 2013/34/EU Article 3(1) or Article 3(2), first subparagraph: balance sheet total, net turnover, and average number of employees. Note whether you were a natural person or a micro or small undertaking by 31 December 2024.",
+      "Whether the product is in the Annex to Regulation (EU) No 995/2010. Timber and timber products are. Cattle, cocoa, coffee, oil palm, rubber, and soya are not.",
+      "Legal name and address. If the product enters or leaves the EU market, the EORI number.",
+      "Country of production, and the geolocation of every plot of land. For cattle, every establishment where the cattle were kept. A micro or small primary operator may use the postal address of the plots or the establishment (Article 4a).",
+      "For an operator: the due diligence statement items in Annex II. A micro or small primary operator uses the one-time simplified declaration in Annex III.",
+      dateSentence(date)
+    ];
+  }
+
+  var MAIN_REASON = "30 December 2026 likely applies per Article 38(2), check with a qualified adviser and the linked EUR-Lex text.";
+  var SMALL_REASON = "30 June 2027 likely applies per Article 38(3), check with a qualified adviser and the linked EUR-Lex text.";
+  var TRADER_NOTE = " Article 38(3) applies to operators only, never traders. Traders, including SME traders, stay on 30 December 2026.";
+  var ADDED_REASON = "30 December 2027 likely applies per the Annex I note '(This provision shall apply from 30 December 2027),' added by Commission Delegated Regulation (EU) 2026/2102. That delegated act entered into force on 18 September 2026 (Article 2: the day following publication in the Official Journal, OJ L 2102, 17.9.2026). Check with a qualified adviser and the linked EUR-Lex text.";
+
+  function dateSentence(date) {
+    if (date === ADDED) return ADDED_REASON;
+    if (date === SMALL) return SMALL_REASON;
+    return MAIN_REASON;
+  }
+
+  function reasonYes(answers, product, date) {
+    if (product.added) return ADDED_REASON;
+    if (date === SMALL) {
+      var small = SMALL_REASON + TRADER_NOTE;
+      if (answers.eutr === "unsure" && (answers.product === "coffee" || answers.product === "cocoa")) {
+        small += " Not sure on the EU Timber Regulation is read as no for coffee and cocoa, which are not in that annex.";
+      }
+      return small;
+    }
+    var why = MAIN_REASON;
+    if (answers.role === "trader" || answers.role === "unsure") why += TRADER_NOTE;
+    return why;
+  }
+
+  function pack(verdict, date, reason, gather) {
+    return {
+      verdict: verdict,
+      headline: verdict === "yes" ? "Yes" : (verdict === "no" ? "No" : "Needs review"),
+      date: date,
+      reason: reason,
+      gather: gather
+    };
+  }
+
+  function scopeCheck(input) {
+    var answers = input || {};
+    var product = PRODUCTS[answers.product];
+    if (!product) {
+      return pack("review", "", "Pick a product class from the table.", ["Pick a class from the dated table, then run the check again."]);
+    }
+    if (product.out) return pack("no", "", product.outReason, NO_GATHER.slice());
+    var allowed = { role: { operator: 1, trader: 1, unsure: 1 }, size: { micro: 1, larger: 1, unsure: 1 }, established: { yes: 1, no: 1, unsure: 1 }, eutr: { yes: 1, no: 1, unsure: 1 } };
+    var names = ["role", "size", "established", "eutr"];
+    var i;
+    for (i = 0; i < names.length; i++) {
+      if (!allowed[names[i]][answers[names[i]]]) {
+        return pack("review", "", "Answer every question. Choose Not sure if you do not know.", REVIEW_GATHER.slice());
+      }
+    }
+    var roles = answers.role === "unsure" ? ["operator", "trader"] : [answers.role];
+    var sizes = answers.size === "unsure" ? ["micro", "larger"] : [answers.size];
+    var established = answers.established === "unsure" ? ["yes", "no"] : [answers.established];
+    var eutrValue = answers.eutr;
+    if (eutrValue === "unsure" && (answers.product === "coffee" || answers.product === "cocoa")) eutrValue = "no";
+    var eutr = eutrValue === "unsure" ? ["yes", "no"] : [eutrValue];
+    var hit = {};
+    var r, s, e, u;
+    for (r = 0; r < roles.length; r++) {
+      for (s = 0; s < sizes.length; s++) {
+        for (e = 0; e < established.length; e++) {
+          for (u = 0; u < eutr.length; u++) {
+            hit[dateFor(roles[r], sizes[s], established[e], eutr[u], product)] = true;
+          }
+        }
+      }
+    }
+    var order = [MAIN, SMALL, ADDED];
+    var dates = [];
+    for (i = 0; i < order.length; i++) if (hit[order[i]]) dates.push(order[i]);
+    if (dates.length !== 1) {
+      return pack("review", "", "Needs review. More than one application date is still possible: " + dates.join(" or ") + ".", REVIEW_GATHER.slice());
+    }
+    return pack("yes", dates[0], reasonYes(answers, product, dates[0]), yesGather(product, dates[0]));
+  }
+
+  window.fmpEudrScope = scopeCheck;
+  if (typeof document === "undefined" || !document.getElementById) return;
+
+  var search = "";
+  try { search = location.search || ""; } catch (err) { search = ""; }
+  if (/(?:^|[?&])qa=1(?:&|$)/.test(search)) {
+    document.documentElement.setAttribute("data-qa", "1");
+    var notes = document.getElementById("qa-notes");
+    if (notes) notes.hidden = false;
+  }
+
+  function selected(name) {
+    var node = document.querySelector('input[name="' + name + '"]:checked');
+    return node ? node.value : "";
+  }
+
+  function show(result) {
+    var box = document.getElementById("results");
+    var verdict = document.getElementById("verdict");
+    var date = document.getElementById("result-date");
+    var reason = document.getElementById("result-reason");
+    var list = document.getElementById("gather");
+    box.hidden = false;
+    box.setAttribute("data-verdict", result.verdict);
+    verdict.textContent = result.headline;
+    verdict.className = "verdict verdict-" + result.verdict;
+    date.textContent = result.date;
+    reason.textContent = result.reason;
+    list.textContent = "";
+    result.gather.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+    if (box.scrollIntoView) box.scrollIntoView({ block: "start" });
+  }
+
+  document.getElementById("go").addEventListener("click", function () {
+    var product = document.getElementById("product");
+    show(scopeCheck({
+      role: selected("role"),
+      size: selected("size"),
+      established: selected("established"),
+      eutr: selected("eutr"),
+      product: product ? product.value : ""
+    }));
+  });
+  document.getElementById("print-list").addEventListener("click", function () {
+    window.print();
+  });
+})();
+</script>
+<script>
+(function () {
+  var q = location.search || "";
+  var testVisit = /(?:^|[?&])(?:fmp_test=1|utm_source=fmp_test_exclude)(?:&|$)/.test(q);
+  var kitClickBySlug = {
+    "amazon-1m-insurance-readiness-kit": "click-amazon-kit",
+    "lnfgc": "click-etsy-kit"
+  };
+  function prefixExcludedClick(ev) {
+    var node = ev.target && ev.target.closest ? ev.target.closest("[data-goatcounter-click]") : null;
+    if (!node || !node.getAttribute) return;
+    var cur = node.getAttribute("data-goatcounter-click") || "";
+    if (!cur || cur.indexOf("TEST-EXCLUDE") === 0) return;
+    node.setAttribute("data-goatcounter-click", "TEST-EXCLUDE/" + cur);
+  }
+  if (testVisit) {
+    window.goatcounter = { path: function (p) { return "TEST-EXCLUDE" + p; } };
+    document.addEventListener("click", prefixExcludedClick, true);
+    document.addEventListener("auxclick", prefixExcludedClick, true);
+  }
+  function sendGcEvent(path, title) {
+    if (!path) return;
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: path,
+        title: title,
+        event: true
+      });
+      return;
+    }
+    var gcCountUrl = "https://firstmoverprojects.goatcounter.com/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + "&e=true";
+    try {
+      if (typeof navigator !== "undefined" && navigator && typeof navigator.sendBeacon === "function" && navigator.sendBeacon(gcCountUrl)) {
+        return;
+      }
+    } catch (beaconErr) {}
+    try {
+      if (typeof fetch === "function") fetch(gcCountUrl, { keepalive: true, mode: "no-cors" });
+    } catch (fetchErr) {}
+  }
+  function trackGumroadClick(ev) {
+    if (ev.type === "auxclick" && ev.button !== 1) return;
+    var node = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+    if (!node || !node.getAttribute) return;
+    var ctaPath = node.getAttribute("data-goatcounter-click") || "";
+    if (ctaPath) {
+      var ctaTitle = node.getAttribute("data-goatcounter-title") || ("CTA click: " + ctaPath);
+      sendGcEvent(ctaPath, ctaTitle);
+    }
+    var href = node.getAttribute("href") || "";
+    var toolSlug = node.getAttribute("data-tool-slug") || "";
+    var className = node.getAttribute("class") || "";
+    var path = "";
+    var title = "";
+    if (className.indexOf("follow-tiktok") !== -1) {
+      if (!/^[a-z0-9-]{1,80}$/.test(toolSlug)) return;
+      if (node.target !== "_blank") node.target = "_blank";
+      if (typeof node.setAttribute === "function") {
+        var tiktokRel = node.getAttribute("rel") || "";
+        if (tiktokRel.indexOf("noopener") === -1) node.setAttribute("rel", (tiktokRel ? tiktokRel + " " : "") + "noopener");
+      }
+      path = (testVisit ? "TEST-EXCLUDE-" : "") + "event/tiktok-follow-click-" + toolSlug;
+      title = "TikTok follow click: " + toolSlug;
+      sendGcEvent(path, title);
+      return;
+    }
+    var parts = href.split("/");
+    if (parts[0] !== "https:" || parts[2] !== "firstmoverprojects.gumroad.com" || parts[3] !== "l") return;
+    if (href.indexOf("wanted=true") === -1) return;
+    var slug = parts[4] || "";
+    var cut = slug.search(/[?#]/);
+    if (cut !== -1) slug = slug.slice(0, cut);
+    if (!slug) return;
+    if (node.target !== "_blank") node.target = "_blank";
+    if (typeof node.setAttribute === "function") {
+      var rel = node.getAttribute("rel") || "";
+      if (rel.indexOf("noopener") === -1) node.setAttribute("rel", (rel ? rel + " " : "") + "noopener");
+    }
+    path = (testVisit ? "TEST-EXCLUDE/" : "") + "gumroad-click/" + slug;
+    title = "Gumroad checkout click: " + slug;
+    sendGcEvent(path, title);
+    var kitPath = kitClickBySlug[slug];
+    if (kitPath) {
+      sendGcEvent((testVisit ? "TEST-EXCLUDE/" : "") + kitPath, "Kit buy click: " + kitPath);
+    }
+  }
+  document.addEventListener("click", trackGumroadClick);
+  document.addEventListener("auxclick", trackGumroadClick);
+})();
+</script>
+<script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+</body>
+</html>
