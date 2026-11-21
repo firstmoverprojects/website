@@ -104,12 +104,16 @@ test("Heapwell card text and the page-level advice and thanks lines", () => {
   assert.equal(heap.includes(advice), false);
   assert.equal(heap.includes(thanks), false);
   assert.equal(card.split(advice).length - 1, 1);
-  assert.equal(card.split(thanks).length - 1, 1);
+  assert.equal(card.split('class="disclaimer"').length - 1, 1);
+  assert.equal(card.split('class="thanks"').length - 1, 1);
   const adviceAt = card.indexOf('class="disclaimer"');
   const thanksAt = card.indexOf('class="thanks"');
   const alsoAt = card.indexOf("Also from us");
   assert.ok(card.lastIndexOf("</section>") < adviceAt);
   assert.ok(adviceAt < thanksAt && thanksAt < alsoAt);
+  assert.equal(card.slice(thanksAt, alsoAt).includes(thanks), true);
+  assert.equal(card.includes("Seven short games"), true);
+  assert.equal(card.includes("Six short games"), false);
 });
 
 test("Heapwell boots cleanly, holds 30 fps, and fits 360x640", async () => {
