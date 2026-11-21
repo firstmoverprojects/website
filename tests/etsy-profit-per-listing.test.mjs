@@ -14,6 +14,8 @@ import {
   buildLines,
   buyerHeaders,
   dedupeFees,
+  defaultRates,
+  estimateFees,
   isBuyerHeader,
   normalizeFeeRows,
   normalizeOrderItems,
@@ -29,6 +31,8 @@ const Papa = require("../tools/etsy-profit-per-listing/papaparse.js");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const FIX = path.join(ROOT, "tests/fixtures/etsy");
 const OFFLINE = path.join(ROOT, "scripts/dist/etsy-profit-per-listing.html");
+const SHARE_HELP = "https://help.etsy.com/hc/en-us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-Program";
+const SHARE_SENTENCE = "From October 20, 2026 to January 4, 2027, sellers enrolled in Share & Save earn 6.5% back on eligible orders. After January 4, 2027 the rate returns to 4% (per Etsy's Community announcement).";
 
 const SECRETS = [
   "Nora Quinn",
@@ -207,9 +211,57 @@ test("the offline build stays out of the published site and removes the 5-listin
   const embedded = JSON.parse(/<script id="fee-defaults" type="application\/json">([\s\S]*?)<\/script>/.exec(web)[1]);
   assert.deepEqual(embedded, fees);
   for (const row of fees.defaults) {
-    assert.equal(row.source, "https://www.etsy.com/legal/fees");
+    if (row.id === "shareAndSave") assert.equal(row.source, SHARE_HELP);
+    else assert.equal(row.source, "https://www.etsy.com/legal/fees");
     assert.match(row.effective, /^\d{4}-\d{2}-\d{2}$/);
   }
+});
+
+test("Share & Save copy matches Etsy Help and the holiday window is 6.5% back, then 4%", () => {
+  const web = read("tools/etsy-profit-per-listing/index.html");
+  const fees = JSON.parse(read("tools/etsy-profit-per-listing/fees.json"));
+  const share = fees.defaults.find((row) => row.id === "shareAndSave");
+  assert.equal(share.label, "Share & Save, back on eligible orders");
+  assert.equal(share.source, SHARE_HELP);
+  assert.equal(share.sourceLabel, "Etsy Help: How to Save on Etsy Fees with the Share & Save Program");
+  assert.equal(share.note.includes(SHARE_SENTENCE), true);
+  assert.equal(share.note.includes("holiday credit"), false);
+  assert.equal(share.note.includes("of the eligible order total"), false);
+  assert.equal(web.includes(SHARE_SENTENCE.replace("Share & Save", "Share &amp; Save")), true);
+  assert.match(web, new RegExp('href="' + SHARE_HELP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"'));
+  assert.match(web, /6\.5% back on eligible orders from October 20, 2026 to January 4, 2027, then 4%/);
+  assert.equal(web.includes("holiday credit"), false);
+  assert.equal(web.includes("of the eligible order total"), false);
+  assert.match(web, /Thanks for your time\. If this isn't right for you, please share it with someone it could help\./);
+  assert.equal(web.includes("$19"), false);
+
+  const rates = {
+    ...defaultRates(fees),
+    shareByDate: true,
+    transactionPercent: 0,
+    processingPercent: 0,
+    processingFixed: 0,
+    listingFixed: 0,
+    offsitePercent: 0,
+    regulatoryPercent: 0
+  };
+  function feeFor(date, extra) {
+    const [row] = estimateFees([{
+      orderId: "o",
+      listingId: "L",
+      quantity: 1,
+      itemTotalCents: 10000,
+      revenueCents: 10000,
+      orderTaxCents: 0,
+      saleDate: date
+    }], { ...rates, ...extra });
+    return row.feeCents;
+  }
+  assert.equal(feeFor("2026-10-19"), -400);
+  assert.equal(feeFor("2026-10-20"), -650);
+  assert.equal(feeFor("2027-01-04"), -650);
+  assert.equal(feeFor("2027-01-05"), -400);
+  assert.equal(feeFor("2026-11-01", { shareByDate: false }), 0);
 });
 
 const MIME = {
@@ -337,9 +389,15 @@ test("the page keeps files local, matches the 10-order totals, and caps the free
   await open("/tools/etsy-profit-per-listing/?qa=1");
   assert.equal(await page.locator("html").getAttribute("data-qa"), "1");
   assert.match(await page.locator("#privacy-line").innerText(), /Your files never leave this device\./);
-  assert.match(await page.locator("#share-save-note").innerText(), /January 4, 2027/);
-  assert.match(await page.locator("#share-save-note").innerText(), /6\.5%/);
-  assert.match(await page.locator("#share-save-note").innerText(), /returns to 4%/);
+  const shareNote = await page.locator("#share-save-note").innerText();
+  assert.equal(shareNote.includes(SHARE_SENTENCE), true);
+  assert.equal(shareNote.includes("holiday credit"), false);
+  assert.equal(shareNote.includes("of the eligible order total"), false);
+  assert.equal(await page.locator("#share-save-note a").getAttribute("href"), SHARE_HELP);
+  assert.match(await page.locator("label[for='share-by-date']").innerText(), /6\.5% back on eligible orders/);
+  assert.match(await page.locator("#fee-rates").innerText(), /Percent back on eligible orders/);
+  assert.equal(await page.locator(`#fee-rates a[href="${SHARE_HELP}"]`).count(), 1);
+  assert.match(await page.locator("body").innerText(), /Thanks for your time\. If this isn't right for you, please share it with someone it could help\./);
   assert.match(await page.locator("body").innerText(), /Not affiliated with or endorsed by Etsy\. General guidance, not legal, tax or IT advice\./);
   assert.match(await page.locator("body").innerText(), /General guidance, not legal, tax or IT advice\./);
   assert.equal(await page.locator("img").count(), 0);
