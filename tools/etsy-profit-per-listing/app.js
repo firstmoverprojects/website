@@ -547,7 +547,7 @@ function render() {
 
 function renderRates() {
   els.rates.innerHTML = feeFile.defaults.map((row) => {
-    const source = `<a href="${esc(row.source)}">etsy.com/legal/fees</a>`;
+    const source = `<a href="${esc(row.source)}">${esc(row.sourceLabel || "etsy.com/legal/fees")}</a>`;
     let control = "";
     if (row.id === "processing") {
       control = `<label>Percent<input id="rate-processing-percent" data-rate="processingPercent" inputmode="decimal" value="${esc(state.rates.processingPercent)}"></label>
@@ -559,7 +559,7 @@ function renderRates() {
     } else if (row.id === "regulatory") {
       control = choiceSelect(row, "regulatoryPercent") + `<label>Percent<input id="rate-regulatory" data-rate="regulatoryPercent" inputmode="decimal" value="${esc(state.rates.regulatoryPercent)}"></label>`;
     } else if (row.id === "shareAndSave") {
-      control = `<label>Credit percent<input id="rate-share" data-rate="sharePercent" inputmode="decimal" value="${esc(state.rates.sharePercent)}"></label>`;
+      control = `<label>Percent back on eligible orders<input id="rate-share" data-rate="sharePercent" inputmode="decimal" value="${esc(state.rates.sharePercent)}"></label>`;
     } else {
       control = `<label>Percent<input id="rate-transaction" data-rate="transactionPercent" inputmode="decimal" value="${esc(state.rates.transactionPercent)}"></label>`;
     }

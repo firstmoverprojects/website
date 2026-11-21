@@ -87,7 +87,7 @@ footer{margin:8px 0 24px}
 <p>This page is for Etsy sellers.</p>
 <p>Not affiliated with or endorsed by Etsy. General guidance, not legal, tax or IT advice.</p>
 <p>Add the Sold Order Items CSV, and optionally one or more monthly statement CSVs. Profit is item revenue plus shipping charged, minus the fees on the statement for that order ID. Without a statement, the editable default rates below are used. Enter material cost and labor minutes per listing, or per variation.</p>
-<p id="share-save-note">Through January 4, 2027, the Share &amp; Save holiday credit is 6.5% of the eligible order total. After January 4, 2027, that credit returns to 4%. Listing fees and payment processing still apply. A statement shows the credit that was posted.</p>
+<p id="share-save-note">From October 20, 2026 to January 4, 2027, sellers enrolled in Share &amp; Save earn 6.5% back on eligible orders. After January 4, 2027 the rate returns to 4% (per Etsy's Community announcement). Listing fees and payment processing still apply. A statement shows the credit that was posted. Source: <a href="https://help.etsy.com/hc/en-us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-Program">Etsy Help: How to Save on Etsy Fees with the Share &amp; Save Program</a>.</p>
 <p>The free version covers 5 listings.</p>
 
 <section class="card noprint" aria-labelledby="files-h">
@@ -104,7 +104,7 @@ footer{margin:8px 0 24px}
 <section class="card noprint" id="rates-card" aria-labelledby="rates-h">
 <h2 id="rates-h">Default rates</h2>
 <p id="fee-source">These rates are used because no statement is loaded.</p>
-<label class="check" for="share-by-date"><input id="share-by-date" type="checkbox"> Apply Share &amp; Save by sale date (6.5% through January 4, 2027, then 4%)</label>
+<label class="check" for="share-by-date"><input id="share-by-date" type="checkbox"> Apply Share &amp; Save by sale date (6.5% back on eligible orders from October 20, 2026 to January 4, 2027, then 4%)</label>
 <div id="fee-rates"></div>
 </section>
 
@@ -256,12 +256,13 @@ footer{margin:8px 0 24px}
     },
     {
       "id": "shareAndSave",
-      "label": "Share & Save credit",
+      "label": "Share & Save, back on eligible orders",
       "effective": "2026-10-20",
-      "effectiveLabel": "Holiday rate effective October 20, 2026 through January 4, 2027",
-      "source": "https://www.etsy.com/legal/fees",
+      "effectiveLabel": "6.5% back on eligible orders from October 20, 2026 to January 4, 2027",
+      "source": "https://help.etsy.com/hc/en-us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-Program",
+      "sourceLabel": "Etsy Help: How to Save on Etsy Fees with the Share & Save Program",
       "percent": 0,
-      "note": "A credit, so it lowers fees. The usual credit is 4% of the eligible order total. From October 20, 2026 through January 4, 2027 the holiday credit is 6.5%. After January 4, 2027 it returns to 4%. The fallback stays at 0% until you turn Share & Save on, because only eligible orders get the credit."
+      "note": "A credit, so it lowers fees. From October 20, 2026 to January 4, 2027, sellers enrolled in Share & Save earn 6.5% back on eligible orders. After January 4, 2027 the rate returns to 4% (per Etsy's Community announcement). The fallback stays at 0% until you turn Share & Save on, because only eligible orders get the credit."
     },
     {
       "id": "regulatory",

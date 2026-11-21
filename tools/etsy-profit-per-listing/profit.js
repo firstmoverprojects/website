@@ -2,6 +2,7 @@
 
 export const FREE_LISTING_CAP = 5;
 export const LOW_MARGIN = 0.15;
+export const SHARE_SAVE_START = "2026-10-20";
 export const SHARE_SAVE_CHANGE = "2027-01-04";
 
 const MONTHS = {
@@ -411,7 +412,10 @@ export function estimateFees(lines, rates) {
     const quantity = group.reduce((sum, line) => sum + line.quantity, 0);
     let sharePercent = Number(rates.sharePercent) || 0;
     if (rates.shareByDate) {
-      sharePercent = group[0].saleDate <= SHARE_SAVE_CHANGE ? Number(rates.shareHolidayPercent) || 6.5 : Number(rates.shareStandardPercent) || 4;
+      const start = rates.shareHolidayStart || SHARE_SAVE_START;
+      const end = rates.shareHolidayThrough || SHARE_SAVE_CHANGE;
+      const onHoliday = group[0].saleDate >= start && group[0].saleDate <= end;
+      sharePercent = onHoliday ? Number(rates.shareHolidayPercent) || 6.5 : Number(rates.shareStandardPercent) || 4;
     }
     const pieces = [
       percentCents(base, rates.transactionPercent),
@@ -542,6 +546,8 @@ export function defaultRates(feeFile) {
     regulatoryPercent: byId.regulatory.percent,
     sharePercent: byId.shareAndSave.percent,
     shareByDate: false,
+    shareHolidayStart: feeFile.shareAndSave.holidayStart,
+    shareHolidayThrough: feeFile.shareAndSave.holidayThrough,
     shareHolidayPercent: feeFile.shareAndSave.holidayPercent,
     shareStandardPercent: feeFile.shareAndSave.standardPercent
   };
