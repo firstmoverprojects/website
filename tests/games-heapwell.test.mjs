@@ -88,8 +88,28 @@ test("Heapwell files stay local, licensed, and under 5 MB", () => {
   assert.ok(dirSize(HEAP) < 5 * 1024 * 1024);
   assert.match(card, /id="hw-h">Heapwell/);
   assert.match(card, /href="\/games\/heapwell\/"/);
-  assert.match(card, /General guidance, not legal, tax or IT advice\./);
-  assert.match(card, /Thanks for your time\. If this isn't right for you, please share it with someone it could help\./);
+});
+
+test("Heapwell card text and the page-level advice and thanks lines", () => {
+  const card = read("games/index.html");
+  const credit = "Made by First Mover Projects with AI coding tools. The pile and the names are made up. This is a game, not advice. Not affiliated with or endorsed by CrazyGames or itch.io.";
+  const advice = "General guidance, not legal, tax or IT advice.";
+  const thanks = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
+  const heapStart = card.indexOf('<section aria-labelledby="hw-h">');
+  const heapEnd = card.indexOf("</section>", heapStart);
+  const heap = card.slice(heapStart, heapEnd);
+  assert.ok(heapStart !== -1 && heapEnd !== -1);
+  assert.equal(heap.includes(credit), true);
+  assert.equal(card.split(credit).length - 1, 1);
+  assert.equal(heap.includes(advice), false);
+  assert.equal(heap.includes(thanks), false);
+  assert.equal(card.split(advice).length - 1, 1);
+  assert.equal(card.split(thanks).length - 1, 1);
+  const adviceAt = card.indexOf('class="disclaimer"');
+  const thanksAt = card.indexOf('class="thanks"');
+  const alsoAt = card.indexOf("Also from us");
+  assert.ok(card.lastIndexOf("</section>") < adviceAt);
+  assert.ok(adviceAt < thanksAt && thanksAt < alsoAt);
 });
 
 test("Heapwell boots cleanly, holds 30 fps, and fits 360x640", async () => {
