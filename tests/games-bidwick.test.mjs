@@ -155,6 +155,9 @@ test("Bidwick boots, finishes 50 auctions, saves, and stays inside 360x640", { t
       assert.ok(box.frameRight <= box.innerWidth + 1, name + " right " + box.frameRight);
       assert.ok(box.frameBottom <= box.innerHeight + 1, name + " bottom " + box.frameBottom);
       assert.equal(box.text.includes("$"), false, name + " shows a dollar sign");
+      if (name === "dayend") {
+        assert.ok(box.text.includes("Thanks for your time. If this isn't right for you, please share it with someone it could help."));
+      }
     }
 
     await page.evaluate(() => {

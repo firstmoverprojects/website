@@ -612,8 +612,8 @@
   function renderDayEnd() {
     screen.replaceChildren(el("div", { class: "stack" }, [
       el("h2", { text: "The gate is shut" }),
-      el("p", { text: "Eight lots. About ninety seconds each, plus the shelf. This is a natural place to stop. Thank you for working the row." }),
-      el("p", { text: "If this isn't right for you, please share it with someone it could help." }),
+      el("p", { text: "Eight lots. About ninety seconds each, plus the shelf. This is a natural place to stop." }),
+      el("p", { text: "Thanks for your time. If this isn't right for you, please share it with someone it could help." }),
       el("p", { text: "You have " + coinText(state.coins) + ". Wins " + state.stats.wins + " of " + state.stats.auctions + " lots." }),
       button("Another day", "another", "primary"),
       button("Leave the yard", "title", "ghost")
