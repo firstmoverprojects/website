@@ -529,7 +529,7 @@ function renderStatus() {
   if (state.omittedCount && !offline) {
     els.capNote.hidden = false;
     const count = state.omittedCount;
-    els.capNote.textContent = "The free page includes 5 listings. " + count + (count === 1 ? " listing was" : " listings were") + " left out. The offline file is the $19 download and it has no listing cap. This page does not open a checkout.";
+    els.capNote.textContent = "The free version covers 5 listings. " + count + (count === 1 ? " listing was" : " listings were") + " left out.";
   } else {
     els.capNote.hidden = true;
     els.capNote.textContent = "";

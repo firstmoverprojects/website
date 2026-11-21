@@ -340,7 +340,7 @@ test("the page keeps files local, matches the 10-order totals, and caps the free
   assert.match(await page.locator("#share-save-note").innerText(), /January 4, 2027/);
   assert.match(await page.locator("#share-save-note").innerText(), /6\.5%/);
   assert.match(await page.locator("#share-save-note").innerText(), /returns to 4%/);
-  assert.match(await page.locator("body").innerText(), /Not affiliated with or endorsed by Etsy\. General guidance, not tax or accounting advice\./);
+  assert.match(await page.locator("body").innerText(), /Not affiliated with or endorsed by Etsy\. General guidance, not legal, tax or IT advice\./);
   assert.match(await page.locator("body").innerText(), /General guidance, not legal, tax or IT advice\./);
   assert.equal(await page.locator("img").count(), 0);
   assert.match(await page.locator("#fee-rates").innerText(), /etsy\.com\/legal\/fees/);
@@ -435,7 +435,7 @@ test("the page keeps files local, matches the 10-order totals, and caps the free
   assert.equal(await page.locator("#profit-table tbody tr").count(), 5);
   assert.equal(await page.locator('tr[data-listing="C6"]').count(), 0);
   assert.equal((await page.locator("body").innerText()).includes("Cap Foxtrot"), false);
-  assert.match(await page.locator("#cap-note").innerText(), /free page includes 5 listings/i);
+  assert.match(await page.locator("#cap-note").innerText(), /The free version covers 5 listings\./);
   stored = await storageText(page);
   assertNoSecrets(stored);
   assert.equal(stored.includes("Cap Foxtrot"), false);
