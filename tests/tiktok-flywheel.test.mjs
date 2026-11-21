@@ -90,7 +90,7 @@ test("home and tools hub show the same six TikTok quick-jump chips", () => {
 
 test("every interactive checker has an embed snippet, license link, and embed-mode nav hide", () => {
   const pages = toolPages();
-  assert.equal(pages.length, 10, pages.join(","));
+  assert.equal(pages.length, 11, pages.join(","));
   for (const rel of pages) {
     const slug = rel.split("/")[1];
     const html = read(rel);
@@ -184,9 +184,10 @@ test("?embed=1 hides the site nav and keeps the powered-by link and kit button",
     assert.equal(await page.locator(".site-nav").first().isVisible(), false, rel);
     assert.equal(await page.locator(".fmp-powered").isVisible(), true, rel);
     assert.match(await page.innerText(".fmp-powered"), /Powered by First Mover Projects/, rel);
-    if (rel === "tools/eu-product-id-check/index.html") {
+    if (rel === "tools/eu-product-id-check/index.html" || rel === "tools/print-file-preflight/index.html") {
       assert.equal(await page.locator("#paid-link, #kit-result, a[href*='fetwsm'], a[href*='gumroad.com']").count(), 0, rel);
-      assert.equal(await page.locator(".follow-email").isVisible(), true, rel);
+      const follow = rel === "tools/print-file-preflight/index.html" ? page.locator(".follow-email").first() : page.locator(".follow-email");
+      assert.equal(await follow.isVisible(), true, rel);
     } else if (fireKit) {
       assert.equal(await page.locator("#paid-link").isVisible(), false, rel);
       assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), 0, rel);

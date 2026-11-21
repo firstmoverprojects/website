@@ -3,6 +3,7 @@
 // page's own arithmetic. The clock is America/Chicago on 2026-11-10 12:00.
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { uncompressedFlagsPdf } from "../../tools/print-file-preflight/fixtures/build-fixtures.mjs";
 import {
   assertLive,
   assertQuietLoad,
@@ -141,10 +142,15 @@ test("tools hub loads without a third-party call or a console error", async () =
       "/tools/amazon-coi-check/",
       "/tools/loom-seat-audit-calculator/",
       "/tools/1099-nec-or-1099-k-check/",
-      "/tools/fire-to-iris-check/"
+      "/tools/fire-to-iris-check/",
+      "/tools/eudr-scope-check/",
+      "/tools/print-file-preflight/"
     ]) {
       assert.ok(hrefs.includes(href), "missing hub link " + href);
     }
+    const lead = await page.locator(".hero p", { hasText: "Free in-browser checks" }).innerText();
+    assert.match(lead, /EU deforestation-free product scope check/);
+    assert.match(lead, /Sheet Trim Notes print-file check/);
   });
 });
 
@@ -863,6 +869,55 @@ test("EU deforestation scope check forks the three official dates", async () => 
     assert.equal(await page.locator("html").getAttribute("data-qa"), "1");
     assert.equal(await page.locator("#qa-notes").isHidden(), false);
     assert.match(await page.locator("#qa-notes").innerText(), /30 June 2027/);
+  });
+});
+
+test("Sheet Trim Notes reads a local PDF and lists a fix without a third-party call", async () => {
+  await check("/tools/print-file-preflight/", async (page) => {
+    assert.equal(await page.locator("h1").innerText(), "Sheet Trim Notes");
+    const pageText = await page.locator("main").innerText();
+    assert.match(pageText, /Not affiliated with or endorsed by Amazon\./);
+    assert.match(pageText, /Not affiliated with or endorsed by Printful\./);
+    assert.match(pageText, /Confirm in the printer's print preview\./);
+    assert.match(pageText, /Check the official sources for your case\./);
+    assert.equal(pageText.includes("Amazon, KDP or Etsy"), false);
+    assert.equal(await page.locator("#qa-notes").isHidden(), true);
+    await page.locator("#file").setInputFiles({
+      name: "kdp-flags.pdf",
+      mimeType: "application/pdf",
+      buffer: uncompressedFlagsPdf()
+    });
+    await page.locator("#page-count").fill("25");
+    await page.locator("#go").click();
+    // File reads schedule work on timers. The harness clock is frozen, so
+    // advance it, then let the page paint the notes.
+    await page.clock.runFor(3000);
+    await page.waitForTimeout(300);
+    const fixes = (await lines(page, "#fix-list li")).join("\n");
+    assert.match(fixes, /Helvetica/);
+    assert.match(fixes, /closer to the left edge/);
+    assert.doesNotMatch(fixes, /KDP-ready|will be accepted|guaranteed to print/);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const narrow = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth
+    }));
+    assert.equal(narrow.sw, narrow.cw, JSON.stringify(narrow));
+    await page.setViewportSize({ width: 390, height: 844 });
+    const phone = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth
+    }));
+    assert.equal(phone.sw, phone.cw, JSON.stringify(phone));
+    const qa = new URL(page.url());
+    qa.search = "qa=1";
+    await page.goto(qa.toString(), { waitUntil: "load" });
+    assert.equal(await page.locator("#qa-notes").isVisible(), true);
+    const qaWidth = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth
+    }));
+    assert.equal(qaWidth.sw, qaWidth.cw, JSON.stringify(qaWidth));
   });
 });
 

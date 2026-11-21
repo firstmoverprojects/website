@@ -1,0 +1,2089 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://gc.zgo.at; connect-src https://firstmoverprojects.goatcounter.com; img-src 'self' data: https://firstmoverprojects.goatcounter.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/print-file-preflight/">
+<title>Sheet Trim Notes: Free PDF Print-File Check</title>
+<meta name="description" content="Free browser check for a PDF print file. Compare page count, trim size, margins, embedded fonts, and image resolution. Nothing is uploaded.">
+<meta property="og:title" content="Sheet Trim Notes: Free PDF Print-File Check">
+<meta property="og:description" content="Free browser check for a PDF print file. Compare page count, trim size, margins, embedded fonts, and image resolution. Nothing is uploaded.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/print-file-preflight/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:width" content="460">
+<meta property="og:image:height" content="460">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sheet Trim Notes: Free PDF Print-File Check">
+<meta name="twitter:description" content="Free browser check for a PDF print file. Compare page count, trim size, margins, embedded fonts, and image resolution. Nothing is uploaded.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "dateModified": "2026-11-21",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Sheet Trim Notes upload the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The check reads the file in this browser. The PDF is not uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a short note list mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A short list means the measurements this page could read matched the figures cited on the page. Confirm in the printer's print preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the trim sizes come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The paperback rows come from the KDP trim size help page read on November 21, 2026. The poster rows are sizes named on Printful's custom posters page, also read on November 21, 2026. The short list is not every size a printer offers."
+      }
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%}
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9}
+main{max-width:42rem;margin:0 auto;padding:16px;min-width:0}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+h2{font-size:1.15rem;margin:1em 0 .4em}
+h3{font-size:1.02rem;margin:.8em 0 .3em}
+p,li,label,legend,h1,h2,h3,a{overflow-wrap:anywhere}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0}
+.muted{color:#5a636e}
+label{display:block;font-weight:700;margin-top:12px}
+.choice label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+input,select,button,textarea{font:inherit;max-width:100%}
+input[type="text"],input[type="number"],select{width:100%;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff}
+button,.sec{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:#0f3d32;color:#fff;cursor:pointer;margin:12px 8px 0 0}
+button.sec,.sec{background:#e4e8ee;color:#1b1f24}
+a{color:#0f3d32}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:2}
+fieldset{border:1px solid #dde1e6;border-radius:8px;margin:12px 0;padding:8px 12px;min-width:0}
+legend{font-weight:700;padding:0 4px}
+a:focus,button:focus,select:focus,input:focus,summary:focus{outline:3px solid #0f3d32;outline-offset:2px}
+[hidden]{display:none !important}
+#report{border-top:1px solid #dde1e6;margin-top:12px;padding-top:8px}
+#fix-list li,#confirm-list li{margin:.45em 0}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;box-sizing:border-box}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-block;padding:12px 14px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-tiktok:hover,.follow-tiktok:focus{color:#00d8ff !important;outline:3px solid #00d8ff;outline-offset:2px}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+.follow-email:hover,.follow-email:focus{background:#16a34a;color:#01060b !important;outline:3px solid #00d8ff;outline-offset:2px}
+html.fmp-embed .site-nav{display:none !important}
+.fmp-share{background:#fff;border:1px solid #dde1e6;border-radius:10px;margin:12px 0;padding:0;max-width:100%}
+.fmp-share summary{cursor:pointer;font-weight:800;padding:14px 16px;list-style:none}
+.fmp-share summary::-webkit-details-marker{display:none}
+.fmp-share summary:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.fmp-share-body{padding:0 16px 16px}
+textarea.fmp-snippet{width:100%;max-width:100%;min-height:8.5em;box-sizing:border-box;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #b9c0c8;border-radius:8px;background:#eef1f5;color:#1b1f24;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.fmp-license{margin:14px 0 0;padding-top:12px;border-top:1px solid #dde1e6}
+.fmp-powered{margin:8px 0 16px;font-size:.95rem}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea,#fmp-embed-snippet{font-size:16px}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,button{min-height:44px}
+nav a,.site-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:8px 6px}
+label:has(> input[type="checkbox"]),label:has(> input[type="radio"]){min-height:44px;box-sizing:border-box}
+.follow-tiktok,.follow-email,a.btn{box-sizing:border-box;min-height:44px}
+input[type="file"]{width:100%}
+#size-list{padding-left:1.2rem}
+@media (max-width:390px){main{padding-left:max(12px, env(safe-area-inset-left));padding-right:max(12px, env(safe-area-inset-right))}}
+@media print{
+  .site-nav,.follow-bar,#setup,.fmp-share,.fmp-powered,#qa-notes,#signup,footer,.skip,#print-report,#size-card{display:none !important}
+  body{background:#fff}
+  .card{border:0;padding:0}
+  #results{display:block !important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+<script id="fmp-embed-boot">
+(function () {
+  if (/(?:^|[?&])embed=1(?:&|$)/.test(location.search || "")) {
+    document.documentElement.classList.add("fmp-embed");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<p class="muted site-nav"><a href="https://firstmoverprojects.com/">First Mover Projects</a> · <a href="/tools/">All tools</a> · <a href="/deadlines/">Deadlines</a></p>
+<h1>Sheet Trim Notes</h1>
+<p>Sheet Trim Notes reads a PDF in this browser and writes a plain-language list you can print. Enter the trim size, the page count, the unit, and the channel. The check covers page-count parity and minimums, a short list of common paperback and poster sizes, margin and bleed flags, and embedded-font and image-resolution warnings. The PDF is not uploaded.</p>
+<p>Not affiliated with or endorsed by Amazon.</p>
+<p>Not affiliated with or endorsed by Printful.</p>
+<p>General guidance, not legal, tax or IT advice.</p>
+<p>Confirm in the printer's print preview.</p>
+
+<section class="card" id="setup" aria-labelledby="setup-h">
+<h2 id="setup-h">File and trim</h2>
+<label for="file">PDF file</label>
+<input id="file" type="file" accept="application/pdf,.pdf">
+<fieldset>
+<legend>Channel</legend>
+<div class="choice">
+<label><input type="radio" name="channel" value="kdp" checked> KDP paperback interior</label>
+<label><input type="radio" name="channel" value="pod"> Etsy or print-on-demand print file</label>
+</div>
+</fieldset>
+<label for="trim-w">Trim width</label>
+<input id="trim-w" type="number" inputmode="decimal" min="0" step="any" value="6">
+<label for="trim-h">Trim height</label>
+<input id="trim-h" type="number" inputmode="decimal" min="0" step="any" value="9">
+<label for="units">Units</label>
+<select id="units">
+<option value="in">Inches</option>
+<option value="mm">Millimeters</option>
+</select>
+<label for="page-count">Page count you intend to use</label>
+<input id="page-count" type="number" inputmode="numeric" min="1" step="1" value="24">
+<button id="go" type="button">Check this file</button>
+<p class="muted" id="status" role="status"></p>
+<noscript><p>This check needs JavaScript. The size list and the source links below are still on the page. Nothing is uploaded.</p></noscript>
+</section>
+
+<section class="card" id="size-card" aria-labelledby="sizes-h">
+<h2 id="sizes-h">Short size list</h2>
+<p>Each paperback row is a size from the KDP trim help. Each poster row is a size named on Printful's custom posters page. The short list is not every size those pages list. The paperback page-count ranges are the five ink and paper columns on the KDP trim help, in the same order: black ink and white paper, black ink and cream paper, black ink and groundwood paper, standard color ink and white paper, premium color ink and white paper. Read November 21, 2026.</p>
+<ul id="size-list"></ul>
+</section>
+
+<div class="follow-bar" role="region" aria-label="Save and follow for 60-second deadline alerts">
+<p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="print-file-preflight" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+
+<section class="card" id="results" hidden aria-live="polite">
+<h2 id="result-h">Notes for this file</h2>
+<p id="report-meta"></p>
+<article id="report">
+<h3>What to change</h3>
+<ol id="fix-list"></ol>
+<h3>What to confirm</h3>
+<ul id="confirm-list"></ul>
+<p>Not affiliated with or endorsed by Amazon.</p>
+<p>Not affiliated with or endorsed by Printful.</p>
+<p>General guidance, not legal, tax or IT advice.</p>
+<p>Confirm in the printer's print preview.</p>
+</article>
+<button id="print-report" type="button">Print this report</button>
+<div class="follow-bar" role="region" aria-label="Save and follow for 60-second deadline alerts">
+<p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="print-file-preflight" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</section>
+
+<details class="fmp-share" id="fmp-share">
+<summary>Share, Embed, or License This Tool</summary>
+<div class="fmp-share-body">
+<p><strong>Free embed snippet.</strong> Bookkeepers, CPAs, seller communities, and newsletters can place this free checker on their site. The check still runs in the visitor's browser.</p>
+<label for="fmp-embed-snippet">Copy this embed code</label>
+<textarea id="fmp-embed-snippet" class="fmp-snippet" readonly rows="6">&lt;iframe src=&quot;https://firstmoverprojects.com/tools/print-file-preflight/?embed=1&quot; title=&quot;Sheet Trim Notes&quot; width=&quot;100%&quot; height=&quot;720&quot; style=&quot;border:0;max-width:100%&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Powered by &lt;a href=&quot;https://firstmoverprojects.com/tools/print-file-preflight/&quot;&gt;First Mover Projects&lt;/a&gt;&lt;/p&gt;</textarea>
+<button type="button" class="sec" id="fmp-copy-embed">Copy embed snippet</button>
+<p id="fmp-copy-status" class="muted" role="status"></p>
+<p class="fmp-license">Commercial white-label / agency license: CPAs, agencies, and trade newsletters can license a custom-branded or white-label copy of this calculator for their clients. <a href="mailto:firstmoverprojects@gmail.com?subject=White-Label%20Tool%20License">Request a white-label tool license</a>.</p>
+</div>
+</details>
+<p class="fmp-powered">Powered by <a href="https://firstmoverprojects.com/">First Mover Projects</a></p>
+
+<section class="card" id="sources" aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<p>Read November 21, 2026. This page uses the figures those pages gave that day.</p>
+<ul>
+<li><a href="https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6">KDP: Set Trim Size, Bleed, and Margins</a>. Paperback trim sizes, page-count ranges, the 0.125 in bleed addition, and the margin table.</li>
+<li><a href="https://kdp.amazon.com/en_US/help/topic/G202145060">KDP: Save Your Manuscript File</a>. Even-number page count, embed all fonts, images at least 300 DPI, and do not lock or encrypt the file.</li>
+<li><a href="https://kdp.amazon.com/en_US/help/topic/G201857950">KDP: Paperback Submission Guidelines</a>. Minimum font size of 7 points, and images at least 300 DPI.</li>
+<li><a href="https://www.printful.com/custom-posters">Printful: Custom posters</a>. Named poster sizes from 5 x 7 in to 30 x 40 in, including 18 x 24 in and 24 x 36 in, and 21 x 30 cm to 70 x 100 cm.</li>
+<li><a href="https://www.printful.com/create-digital-print-file">Printful: Create the perfect wall art print file</a>. Printful's wall-art page accepts 75 DPI and recommends 300.</li>
+<li><a href="https://help.printful.com/hc/en-us/articles/50264019148177-How-should-I-prepare-my-print-file-for-the-best-results">Printful Help: How should I prepare my print file for the best results?</a>. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. A PDF can carry fonts and other elements that render differently. PNG or JPEG is the recommendation for a poster.</li>
+<li><a href="https://help.printful.com/hc/en-us/articles/50264024409233-What-is-the-safe-print-area">Printful Help: What is the safe print area?</a>. Keep text inside the product template. That article does not publish one inch measurement for every poster.</li>
+</ul>
+</section>
+
+<section class="card" id="qa-notes" hidden aria-labelledby="qa-h">
+<h2 id="qa-h">QA notes</h2>
+<p>These notes are on the page when the address includes <code>?qa=1</code>. They are for review of this check.</p>
+<ul>
+<li>The reader is the script in this page. It stays in the browser. The house content security policy allows inline scripts, so the reader is inline rather than a separate worker file.</li>
+<li>A locked or unreadable PDF produces a note and does not count as a clear file.</li>
+<li><a href="fixtures/kdp-clean.pdf">kdp-clean.pdf</a> is 24 pages at 6 x 9 in, with an embedded font and text inset 0.75 in. Enter 6, 9, inches, 24 pages, KDP paperback interior.</li>
+<li><a href="fixtures/kdp-flags.pdf">kdp-flags.pdf</a> is 25 pages at 6 x 9 in. Page 1 has Helvetica with no embedded font file, text 10 points from the left edge, and a 100 by 100 pixel image drawn at 2 in (about 50 DPI).</li>
+<li><a href="fixtures/pod-poster.pdf">pod-poster.pdf</a> is one 18 x 24 in page with a 90 by 120 pixel image drawn at full page size (about 5 DPI). Choose the Etsy or print-on-demand channel.</li>
+<li><a href="fixtures/xref-stream.pdf">xref-stream.pdf</a> is a one-page 6 x 9 in file with a compressed cross-reference stream, for the reader.</li>
+<li>This check does not read cover files, spellings, color profiles, or a printer account. Confirm in the printer's print preview.</li>
+</ul>
+</section>
+
+<section class="card" id="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions</h2>
+<h3>Does Sheet Trim Notes upload the PDF?</h3>
+<p>No. The check reads the file in this browser. The PDF is not uploaded.</p>
+<h3>What does a short note list mean?</h3>
+<p>A short list means the measurements this page could read matched the figures cited on the page. Confirm in the printer's print preview.</p>
+<h3>Where do the trim sizes come from?</h3>
+<p>The paperback rows come from the KDP trim size help page read on November 21, 2026. The poster rows are sizes named on Printful's custom posters page, also read on November 21, 2026. The short list is not every size a printer offers.</p>
+</section>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>Deadline reminders are on the <a href="/deadlines/#signup">deadlines page</a>. This check does not collect an email address.</p>
+</section>
+
+<p>Related: <a href="/tools/">All tools</a> · <a href="/deadlines/">All deadlines</a></p>
+<footer>
+<p>Not affiliated with or endorsed by Amazon.</p>
+<p>Not affiliated with or endorsed by Printful.</p>
+<p>General guidance, not legal, tax or IT advice.</p>
+<p>Check the official sources for your case.</p>
+<p>Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<p>Made by First Mover Projects with AI coding tools.</p>
+</footer>
+</main>
+<script id="pdf-read">
+(function (root) {
+  "use strict";
+
+  var MAX_INFLATE = 32 * 1024 * 1024;
+  var MAX_PAGE_CONTENT = 8 * 1024 * 1024;
+
+  function isRef(v) {
+    return !!v && typeof v === "object" && v.k === "ref";
+  }
+
+  function skipWs(b, i) {
+    var n = b.length;
+    while (i < n) {
+      var c = b[i];
+      if (c === 37) {
+        i += 1;
+        while (i < n && b[i] !== 10 && b[i] !== 13) i += 1;
+        continue;
+      }
+      if (c === 0 || c === 9 || c === 10 || c === 12 || c === 13 || c === 32) {
+        i += 1;
+        continue;
+      }
+      break;
+    }
+    return i;
+  }
+
+  function isDelim(c) {
+    return c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37;
+  }
+
+  function isWsByte(c) {
+    return c === 0 || c === 9 || c === 10 || c === 12 || c === 13 || c === 32;
+  }
+
+  function hexVal(c) {
+    if (c >= 48 && c <= 57) return c - 48;
+    if (c >= 65 && c <= 70) return c - 55;
+    if (c >= 97 && c <= 102) return c - 87;
+    return -1;
+  }
+
+  function readToken(b, i) {
+    i = skipWs(b, i);
+    if (i >= b.length) return { t: "eof", i: i };
+    var c = b[i];
+    if (c === 47) {
+      i += 1;
+      var start = i;
+      while (i < b.length && !isWsByte(b[i]) && !isDelim(b[i])) i += 1;
+      return { t: "name", v: decodeName(b, start, i), i: i };
+    }
+    if (c === 40) return readLiteral(b, i);
+    if (c === 60) {
+      if (b[i + 1] === 60) return { t: "ldict", i: i + 2 };
+      return readHexString(b, i);
+    }
+    if (c === 62 && b[i + 1] === 62) return { t: "rdict", i: i + 2 };
+    if (c === 91) return { t: "larr", i: i + 1 };
+    if (c === 93) return { t: "rarr", i: i + 1 };
+    if (c === 62 || c === 41 || c === 123 || c === 125) return { t: "punct", v: c, i: i + 1 };
+    var j = i;
+    if (c === 43 || c === 45 || c === 46 || (c >= 48 && c <= 57)) {
+      var num = readNumber(b, i);
+      if (num) return num;
+    }
+    while (j < b.length && !isWsByte(b[j]) && !isDelim(b[j])) j += 1;
+    var word = latin1(b.subarray(i, j));
+    if (word === "true") return { t: "bool", v: true, i: j };
+    if (word === "false") return { t: "bool", v: false, i: j };
+    if (word === "null") return { t: "null", v: null, i: j };
+    return { t: "word", v: word, i: j };
+  }
+
+  function readNumber(b, i) {
+    var j = i;
+    var s = "";
+    if (b[j] === 43 || b[j] === 45) {
+      s += String.fromCharCode(b[j]);
+      j += 1;
+    }
+    var saw = false;
+    while (j < b.length && b[j] >= 48 && b[j] <= 57) {
+      s += String.fromCharCode(b[j]);
+      j += 1;
+      saw = true;
+    }
+    if (j < b.length && b[j] === 46) {
+      s += ".";
+      j += 1;
+      while (j < b.length && b[j] >= 48 && b[j] <= 57) {
+        s += String.fromCharCode(b[j]);
+        j += 1;
+        saw = true;
+      }
+    }
+    if (!saw) return null;
+    if (j < b.length && (b[j] === 101 || b[j] === 69)) {
+      var k = j + 1;
+      var exp = "";
+      if (b[k] === 43 || b[k] === 45) {
+        exp += String.fromCharCode(b[k]);
+        k += 1;
+      }
+      var expDigits = false;
+      while (k < b.length && b[k] >= 48 && b[k] <= 57) {
+        exp += String.fromCharCode(b[k]);
+        k += 1;
+        expDigits = true;
+      }
+      if (expDigits) {
+        s += "e" + exp;
+        j = k;
+      }
+    }
+    var n = Number(s);
+    if (!isFinite(n)) return null;
+    return { t: "num", v: n, i: j };
+  }
+
+  function decodeName(b, start, end) {
+    var out = "";
+    for (var i = start; i < end; i += 1) {
+      if (b[i] === 35 && i + 2 < end) {
+        var h = hexVal(b[i + 1]);
+        var l = hexVal(b[i + 2]);
+        if (h >= 0 && l >= 0) {
+          out += String.fromCharCode((h << 4) + l);
+          i += 2;
+          continue;
+        }
+      }
+      out += String.fromCharCode(b[i]);
+    }
+    return out;
+  }
+
+  function readLiteral(b, i) {
+    var bytes = [];
+    var depth = 1;
+    i += 1;
+    while (i < b.length && depth > 0) {
+      var c = b[i];
+      if (c === 92) {
+        var n = b[i + 1];
+        if (n === 110) bytes.push(10);
+        else if (n === 114) bytes.push(13);
+        else if (n === 116) bytes.push(9);
+        else if (n === 98) bytes.push(8);
+        else if (n === 102) bytes.push(12);
+        else if (n === 40 || n === 41 || n === 92) bytes.push(n);
+        else if (n === 13 && b[i + 2] === 10) {
+          i += 3;
+          continue;
+        } else if (n === 13 || n === 10) {
+          i += 2;
+          continue;
+        } else if (n >= 48 && n <= 55) {
+          var code = n - 48;
+          var take = 1;
+          if (b[i + 2] >= 48 && b[i + 2] <= 55) {
+            code = code * 8 + (b[i + 2] - 48);
+            take = 2;
+            if (b[i + 3] >= 48 && b[i + 3] <= 55) {
+              code = code * 8 + (b[i + 3] - 48);
+              take = 3;
+            }
+          }
+          bytes.push(code & 255);
+          i += 1 + take;
+          continue;
+        } else if (n === undefined) break;
+        else bytes.push(n);
+        i += 2;
+        continue;
+      }
+      if (c === 40) depth += 1;
+      else if (c === 41) {
+        depth -= 1;
+        if (depth === 0) {
+          i += 1;
+          break;
+        }
+      }
+      if (depth > 0) bytes.push(c);
+      i += 1;
+    }
+    return { t: "str", v: new Uint8Array(bytes), i: i };
+  }
+
+  function readHexString(b, i) {
+    var hex = [];
+    i += 1;
+    while (i < b.length && b[i] !== 62) {
+      var h = hexVal(b[i]);
+      if (h >= 0) hex.push(h);
+      i += 1;
+    }
+    if (b[i] === 62) i += 1;
+    if (hex.length % 2 === 1) hex.push(0);
+    var out = new Uint8Array(hex.length / 2);
+    for (var k = 0; k < out.length; k += 1) out[k] = (hex[k * 2] << 4) + hex[k * 2 + 1];
+    return { t: "str", v: out, i: i };
+  }
+
+  function latin1(bytes) {
+    var s = "";
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return s;
+  }
+
+  function lastIndexOfBytes(b, needle, from) {
+    var start = from == null ? 0 : from;
+    var last = -1;
+    outer: for (var i = start; i <= b.length - needle.length; i += 1) {
+      for (var j = 0; j < needle.length; j += 1) {
+        if (b[i + j] !== needle[j]) continue outer;
+      }
+      last = i;
+    }
+    return last;
+  }
+
+  function parseValue(b, i) {
+    var tok = readToken(b, i);
+    if (tok.t === "num") {
+      var n2 = readToken(b, tok.i);
+      if (n2.t === "num") {
+        var n3 = readToken(b, n2.i);
+        if (n3.t === "word" && n3.v === "R") return { v: { k: "ref", n: tok.v, g: n2.v }, i: n3.i };
+        return { v: tok.v, i: tok.i };
+      }
+      return { v: tok.v, i: tok.i };
+    }
+    if (tok.t === "name" || tok.t === "str" || tok.t === "bool" || tok.t === "null") return { v: tok.v, i: tok.i };
+    if (tok.t === "larr") {
+      var arr = [];
+      i = tok.i;
+      while (true) {
+        var peek = readToken(b, i);
+        if (peek.t === "rarr") return { v: arr, i: peek.i };
+        if (peek.t === "eof") throw new Error("Unclosed array");
+        var item = parseValue(b, i);
+        arr.push(item.v);
+        i = item.i;
+      }
+    }
+    if (tok.t === "ldict") {
+      var dict = {};
+      i = tok.i;
+      while (true) {
+        var key = readToken(b, i);
+        if (key.t === "rdict") return { v: dict, i: key.i };
+        if (key.t !== "name") throw new Error("Dictionary key was not a name");
+        var val = parseValue(b, key.i);
+        dict[key.v] = val.v;
+        i = val.i;
+      }
+    }
+    throw new Error("Unexpected token " + tok.t + (tok.v ? " " + tok.v : ""));
+  }
+
+  async function inflate(bytes) {
+    if (typeof DecompressionStream !== "function") throw new Error("This browser cannot inflate the PDF stream");
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    var out = new Uint8Array(await new Response(stream).arrayBuffer());
+    if (out.length > MAX_INFLATE) throw new Error("A compressed stream is larger than this check reads");
+    return out;
+  }
+
+  function hexDecode(bytes) {
+    var text = latin1(bytes).replace(/[^\da-fA-F]/g, "");
+    if (text.length % 2) text += "0";
+    var out = new Uint8Array(text.length / 2);
+    for (var i = 0; i < out.length; i += 1) out[i] = parseInt(text.substr(i * 2, 2), 16);
+    return out;
+  }
+
+  function ascii85Decode(bytes) {
+    var text = latin1(bytes).replace(/\s+/g, "");
+    var end = text.indexOf("~>");
+    if (end !== -1) text = text.slice(0, end);
+    var out = [];
+    var group = 0;
+    var count = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var c = text.charCodeAt(i);
+      if (c === 122) {
+        if (count !== 0) throw new Error("ASCII85 z inside a group");
+        out.push(0, 0, 0, 0);
+        continue;
+      }
+      if (c < 33 || c > 117) continue;
+      group = group * 85 + (c - 33);
+      count += 1;
+      if (count === 5) {
+        out.push((group >>> 24) & 255, (group >>> 16) & 255, (group >>> 8) & 255, group & 255);
+        group = 0;
+        count = 0;
+      }
+    }
+    if (count > 0) {
+      for (var pad = count; pad < 5; pad += 1) group = group * 85 + 84;
+      var tmp = [(group >>> 24) & 255, (group >>> 16) & 255, (group >>> 8) & 255, group & 255];
+      for (var k = 0; k < count - 1; k += 1) out.push(tmp[k]);
+    }
+    return new Uint8Array(out);
+  }
+
+  function paeth(a, b2, c) {
+    var p = a + b2 - c;
+    var pa = Math.abs(p - a);
+    var pb = Math.abs(p - b2);
+    var pc = Math.abs(p - c);
+    if (pa <= pb && pa <= pc) return a;
+    if (pb <= pc) return b2;
+    return c;
+  }
+
+  function unpredict(data, predictor, columns, colors) {
+    if (!predictor || predictor === 1) return data;
+    if (predictor < 10) throw new Error("Predictor " + predictor + " is not read by this check");
+    var comps = colors || 1;
+    var cols = columns * comps;
+    var rowIn = cols + 1;
+    var rows = Math.floor(data.length / rowIn);
+    var out = new Uint8Array(rows * cols);
+    var prev = new Uint8Array(cols);
+    for (var r = 0; r < rows; r += 1) {
+      var filter = data[r * rowIn];
+      var cur = new Uint8Array(cols);
+      for (var i = 0; i < cols; i += 1) {
+        var left = i >= comps ? cur[i - comps] : 0;
+        var up = prev[i];
+        var ul = i >= comps ? prev[i - comps] : 0;
+        var v = data[r * rowIn + 1 + i];
+        if (filter === 0) cur[i] = v;
+        else if (filter === 1) cur[i] = (v + left) & 255;
+        else if (filter === 2) cur[i] = (v + up) & 255;
+        else if (filter === 3) cur[i] = (v + ((left + up) >> 1)) & 255;
+        else if (filter === 4) cur[i] = (v + paeth(left, up, ul)) & 255;
+        else throw new Error("PNG filter " + filter + " is not read by this check");
+      }
+      out.set(cur, r * cols);
+      prev = cur;
+    }
+    return out;
+  }
+
+  async function applyFilters(dict, raw) {
+    var filter = dict.Filter;
+    if (!filter) return raw;
+    var filters = Array.isArray(filter) ? filter : [filter];
+    var parms = dict.DecodeParms || dict.DP || null;
+    var list = Array.isArray(parms) ? parms : null;
+    var data = raw;
+    for (var i = 0; i < filters.length; i += 1) {
+      var name = filters[i];
+      if (isRef(name)) throw new Error("A filter name was indirect");
+      var parm = list ? list[i] : (i === 0 ? parms : null);
+      if (isRef(parm)) throw new Error("Decode parameters were indirect");
+      if (name === "FlateDecode" || name === "Fl") data = await inflate(data);
+      else if (name === "ASCIIHexDecode" || name === "AHx") data = hexDecode(data);
+      else if (name === "ASCII85Decode" || name === "A85") data = ascii85Decode(data);
+      else throw new Error("Filter " + name + " is not read by this check");
+      if (parm && parm.Predictor > 1) {
+        data = unpredict(data, parm.Predictor, parm.Columns || 1, parm.Colors || 1);
+      }
+    }
+    return data;
+  }
+
+  function readStreamBytes(b, dict, i) {
+    var tok = readToken(b, i);
+    if (!(tok.t === "word" && tok.v === "stream")) return null;
+    var p = tok.i;
+    if (b[p] === 13 && b[p + 1] === 10) p += 2;
+    else if (b[p] === 10 || b[p] === 13) p += 1;
+    var len = dict.Length;
+    if (typeof len !== "number") throw new Error("Stream length was not a number");
+    if (p + len > b.length) throw new Error("Stream runs past the end of the file");
+    return { bytes: b.subarray(p, p + len), i: p + len };
+  }
+
+  function Reader(bytes) {
+    this.b = bytes;
+    this.xref = new Map();
+    this.cache = new Map();
+    this.inflight = new Map();
+    this.objStm = new Map();
+    this.trailer = null;
+  }
+
+  Reader.prototype.findStart = function () {
+    var marker = [115, 116, 97, 114, 116, 120, 114, 101, 102];
+    var from = Math.max(0, this.b.length - 4096);
+    var at = lastIndexOfBytes(this.b, marker, from);
+    if (at < 0) throw new Error("No startxref");
+    var num = readToken(this.b, at + marker.length);
+    if (num.t !== "num") throw new Error("startxref had no offset");
+    return num.v;
+  };
+
+  Reader.prototype.parseAt = function (offset) {
+    var tok = readToken(this.b, offset);
+    if (tok.t === "word" && tok.v === "xref") return this.parseClassic(tok.i);
+    if (tok.t !== "num") throw new Error("xref offset did not land on an object");
+    var gen = readToken(this.b, tok.i);
+    var word = readToken(this.b, gen.i);
+    if (word.t !== "word" || word.v !== "obj") throw new Error("Expected obj");
+    var value = parseValue(this.b, word.i);
+    var stream = readStreamBytes(this.b, value.v, value.i);
+    return { n: tok.v, g: gen.v, dict: value.v, stream: stream, i: stream ? stream.i : value.i };
+  };
+
+  Reader.prototype.parseClassic = function (i) {
+    var map = new Map();
+    var trailer = null;
+    while (true) {
+      var tok = readToken(this.b, i);
+      if (tok.t === "word" && tok.v === "trailer") {
+        var tr = parseValue(this.b, tok.i);
+        trailer = tr.v;
+        break;
+      }
+      if (tok.t !== "num") throw new Error("xref subsection did not start with a number");
+      var countTok = readToken(this.b, tok.i);
+      var startNum = tok.v;
+      var count = countTok.v;
+      i = countTok.i;
+      for (var k = 0; k < count; k += 1) {
+        var off = readToken(this.b, i);
+        var gen = readToken(this.b, off.i);
+        var use = readToken(this.b, gen.i);
+        i = use.i;
+        if (use.v === "n") map.set(startNum + k, { off: off.v });
+      }
+    }
+    return { map: map, trailer: trailer };
+  };
+
+  Reader.prototype.loadXref = async function (offset) {
+    var seen = {};
+    var guard = 0;
+    while (offset && !seen[offset] && guard < 16) {
+      seen[offset] = true;
+      guard += 1;
+      var parsed = this.parseAt(offset);
+      if (parsed.map) {
+        parsed.map.forEach(function (loc, num) {
+          if (!this.xref.has(num)) this.xref.set(num, loc);
+        }, this);
+        if (!this.trailer) this.trailer = parsed.trailer;
+        offset = parsed.trailer && parsed.trailer.Prev;
+        continue;
+      }
+      var raw = parsed.stream ? parsed.stream.bytes : null;
+      if (!raw) throw new Error("xref object had no stream");
+      var data = await applyFilters(parsed.dict, raw);
+      this.readXrefStream(parsed.dict, data);
+      if (!this.trailer) this.trailer = parsed.dict;
+      offset = parsed.dict.Prev;
+    }
+    if (!this.trailer || !this.trailer.Root) throw new Error("PDF trailer had no catalog");
+  };
+
+  Reader.prototype.readXrefStream = function (dict, data) {
+    var w = dict.W;
+    if (!Array.isArray(w) || w.length < 3) throw new Error("xref stream has no W");
+    var width = w[0] + w[1] + w[2];
+    var index = dict.Index;
+    var ranges = Array.isArray(index) && index.length ? index : [0, dict.Size];
+    var pos = 0;
+    for (var r = 0; r < ranges.length; r += 2) {
+      var start = ranges[r];
+      var count = ranges[r + 1];
+      for (var n = 0; n < count; n += 1) {
+        if (pos + width > data.length) throw new Error("xref stream ended early");
+        var type = w[0] ? readField(data, pos, w[0]) : 1;
+        var a = readField(data, pos + w[0], w[1]);
+        var b2 = readField(data, pos + w[0] + w[1], w[2]);
+        pos += width;
+        var num = start + n;
+        if (this.xref.has(num)) continue;
+        if (type === 1) this.xref.set(num, { off: a });
+        else if (type === 2) this.xref.set(num, { stm: a, idx: b2 });
+      }
+    }
+  };
+
+  function readField(data, pos, len) {
+    var n = 0;
+    for (var i = 0; i < len; i += 1) n = n * 256 + data[pos + i];
+    return n;
+  }
+
+  Reader.prototype.resolve = async function (v) {
+    if (!isRef(v)) return v;
+    var num = v.n;
+    if (this.cache.has(num)) return this.cache.get(num);
+    if (this.inflight.has(num)) return this.inflight.get(num);
+    var self = this;
+    var job = (async function () {
+      var loc = self.xref.get(num);
+      if (!loc) throw new Error("Missing object " + num);
+      if (loc.stm != null) {
+        var packed = await self.loadObjStm(loc.stm);
+        if (loc.idx < 0 || loc.idx >= packed.length) throw new Error("Object stream index is outside the stream");
+        return packed[loc.idx].v;
+      }
+      var tok = readToken(self.b, loc.off);
+      var gen = readToken(self.b, tok.i);
+      var word = readToken(self.b, gen.i);
+      if (word.t !== "word" || word.v !== "obj") throw new Error("Object " + num + " was not at its xref offset");
+      var value = parseValue(self.b, word.i);
+      if (value.v && typeof value.v === "object" && !Array.isArray(value.v) && !isRef(value.v) && !value.v.k) {
+        var stream = null;
+        try {
+          stream = readStreamBytes(self.b, value.v, value.i);
+        } catch (err) {
+          if (isRef(value.v.Length)) {
+            var len = await self.resolve(value.v.Length);
+            value.v.Length = len;
+            stream = readStreamBytes(self.b, value.v, value.i);
+          } else throw err;
+        }
+        if (stream) {
+          var decoded = await applyFilters(value.v, stream.bytes);
+          return { dict: value.v, bytes: decoded };
+        }
+      }
+      return value.v;
+    })();
+    this.inflight.set(num, job);
+    try {
+      var got = await job;
+      this.cache.set(num, got);
+      this.inflight.delete(num);
+      return got;
+    } catch (err) {
+      this.inflight.delete(num);
+      throw err;
+    }
+  };
+
+  Reader.prototype.loadObjStm = async function (num) {
+    if (this.objStm.has(num)) return this.objStm.get(num);
+    var obj = await this.resolve(num);
+    if (!obj || !obj.bytes) throw new Error("Object stream " + num + " had no bytes");
+    var dict = obj.dict;
+    var n = dict.N;
+    var first = dict.First;
+    var header = latin1(obj.bytes.subarray(0, first)).trim().split(/\s+/);
+    var packed = [];
+    for (var i = 0; i < n; i += 1) {
+      var start = first + Number(header[i * 2 + 1]);
+      var end = i + 1 < n ? first + Number(header[(i + 1) * 2 + 1]) : obj.bytes.length;
+      var parsed = parseValue(obj.bytes, start);
+      if (parsed.i > end + 2) throw new Error("Object inside an object stream ran long");
+      packed.push({ n: Number(header[i * 2]), v: parsed.v });
+    }
+    this.objStm.set(num, packed);
+    return packed;
+  };
+
+  Reader.prototype.box = async function (v) {
+    var b = await this.resolve(v);
+    if (!Array.isArray(b) || b.length < 4) return null;
+    var out = [];
+    for (var i = 0; i < 4; i += 1) out.push(Number(await this.resolve(b[i])));
+    if (out.some(function (n) { return !isFinite(n); })) return null;
+    return out;
+  };
+
+  function boxInches(arr, rotate) {
+    var w = Math.abs(arr[2] - arr[0]) / 72;
+    var h = Math.abs(arr[3] - arr[1]) / 72;
+    var r = ((Number(rotate) % 360) + 360) % 360;
+    if (r === 90 || r === 270) return { w: h, h: w };
+    return { w: w, h: h };
+  }
+
+  Reader.prototype.fontFact = async function (font) {
+    font = await this.resolve(font);
+    if (!font || typeof font !== "object") return null;
+    var base = font.BaseFont || font.Name || "";
+    var desc = font.FontDescriptor ? await this.resolve(font.FontDescriptor) : null;
+    var descendant = null;
+    if (font.Subtype === "Type0" && Array.isArray(font.DescendantFonts) && font.DescendantFonts.length) {
+      descendant = await this.resolve(font.DescendantFonts[0]);
+      if (descendant) {
+        base = base || descendant.BaseFont || "";
+        if (!desc && descendant.FontDescriptor) desc = await this.resolve(descendant.FontDescriptor);
+      }
+    }
+    if (desc && desc.FontName && !base) base = desc.FontName;
+    var embedded = false;
+    if (desc && (desc.FontFile || desc.FontFile2 || desc.FontFile3)) embedded = true;
+    var name = String(base || "unnamed font");
+    var subset = /^[A-Z]{6}\+/.test(name);
+    var widths = null;
+    var firstChar = font.FirstChar;
+    if (typeof font.FirstChar === "number" && Array.isArray(font.Widths)) {
+      widths = { simple: font.Widths, first: font.FirstChar, missing: desc && desc.MissingWidth };
+    } else if (descendant && Array.isArray(descendant.W)) {
+      widths = { cid: descendant.W, missing: (descendant.DW != null ? descendant.DW : 1000) };
+    }
+    return {
+      name: name,
+      embedded: embedded,
+      subset: subset,
+      type0: font.Subtype === "Type0",
+      widths: widths,
+      firstChar: firstChar
+    };
+  };
+
+  function widthUnits(font, code) {
+    var w = font.widths;
+    if (!w) return 500;
+    if (w.simple) {
+      var idx = code - w.first;
+      if (idx >= 0 && idx < w.simple.length && typeof w.simple[idx] === "number") return w.simple[idx];
+      return typeof w.missing === "number" ? w.missing : 500;
+    }
+    var arr = w.cid;
+    var i = 0;
+    while (i < arr.length) {
+      var start = arr[i];
+      var next = arr[i + 1];
+      if (Array.isArray(next)) {
+        if (code >= start && code < start + next.length && typeof next[code - start] === "number") return next[code - start];
+        i += 2;
+      } else {
+        var last = next;
+        var one = arr[i + 2];
+        if (code >= start && code <= last && typeof one === "number") return one;
+        i += 3;
+      }
+    }
+    return typeof w.missing === "number" ? w.missing : 1000;
+  }
+
+  function codesOf(font, bytes) {
+    if (font.type0 && bytes.length % 2 === 0) {
+      var out = [];
+      for (var i = 0; i < bytes.length; i += 2) out.push((bytes[i] << 8) + bytes[i + 1]);
+      return out;
+    }
+    return Array.from(bytes);
+  }
+
+  var OPS = {
+    q: 0, Q: 0, BT: 0, ET: 0, "T*": 0, EMC: 0,
+    S: 0, s: 0, f: 0, F: 0, "f*": 0, B: 0, "B*": 0, b: 0, "b*": 0, n: 0, h: 0, W: 0, "W*": 0,
+    Tc: 1, Tw: 1, Tz: 1, TL: 1, Ts: 1, Tr: 1, w: 1, J: 1, j: 1, M: 1, i: 1, gs: 1, ri: 1, CS: 1, cs: 1, sh: 1, MP: 1, BMC: 1, Do: 1, Tj: 1, "'": 1, g: 1, G: 1,
+    Td: 2, TD: 2, m: 2, l: 2, d: 2, d0: 2, Tf: 2, DP: 2, BDC: 2,
+    rg: 3, RG: 3, "\"": 3,
+    k: 4, K: 4, re: 4, v: 4, y: 4,
+    sc: -1, SC: -1, scn: -1, SCN: -1,
+    cm: 6, Tm: 6, c: 6, d1: 6
+  };
+
+  function ident() {
+    return [1, 0, 0, 1, 0, 0];
+  }
+
+  function mul(m, n) {
+    return [
+      m[0] * n[0] + m[1] * n[2],
+      m[0] * n[1] + m[1] * n[3],
+      m[2] * n[0] + m[3] * n[2],
+      m[2] * n[1] + m[3] * n[3],
+      m[4] * n[0] + m[5] * n[2] + n[4],
+      m[4] * n[1] + m[5] * n[3] + n[5]
+    ];
+  }
+
+  function apply(m, x, y) {
+    return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  }
+
+  Reader.prototype.paint = async function (bytes, resources, ctm, depth, acc) {
+    if (!bytes || depth > 4) return;
+    if (bytes.length > MAX_PAGE_CONTENT) {
+      acc.partial = true;
+      return;
+    }
+    resources = resources ? await this.resolve(resources) : {};
+    var fontRes = resources && resources.Font ? await this.resolve(resources.Font) : {};
+    var xres = resources && resources.XObject ? await this.resolve(resources.XObject) : {};
+    var fonts = {};
+    var stack = [];
+    var gs = {
+      ctm: ctm.slice(),
+      font: null,
+      size: 12,
+      leading: 0,
+      charSpace: 0,
+      wordSpace: 0,
+      hScale: 100,
+      tm: ident(),
+      tlm: ident()
+    };
+    var ops = [];
+    var i = 0;
+    while (i < bytes.length) {
+      var tok = readToken(bytes, i);
+      if (tok.t === "eof") break;
+      if (tok.t === "word" && tok.v === "BI") {
+        acc.inlineImages += 1;
+        var found = latin1(bytes.subarray(tok.i)).search(/(?:^|\n|\r)EI(?:\s|$)/);
+        if (found < 0) {
+          acc.partial = true;
+          break;
+        }
+        i = tok.i + found + 3;
+        continue;
+      }
+      if (tok.t === "word") {
+        if (!OPS.hasOwnProperty(tok.v)) {
+          acc.partial = true;
+          ops.length = 0;
+          i = tok.i;
+          continue;
+        }
+        var need = OPS[tok.v];
+        if (need < 0) {
+          acc.partial = true;
+          ops.length = 0;
+          i = tok.i;
+          continue;
+        }
+        if (ops.length < need) {
+          acc.partial = true;
+          ops.length = 0;
+          i = tok.i;
+          continue;
+        }
+        var args = ops.splice(ops.length - need, need);
+        await applyOp(this, tok.v, args, gs, stack, fontRes, fonts, xres, acc, depth);
+        i = tok.i;
+        continue;
+      }
+      var val = parseValue(bytes, i);
+      ops.push(val.v);
+      i = val.i;
+    }
+  };
+
+  async function applyOp(reader, op, args, gs, stack, fontRes, fonts, xres, acc, depth) {
+    if (op === "q") {
+      stack.push({
+        ctm: gs.ctm.slice(),
+        font: gs.font,
+        size: gs.size,
+        leading: gs.leading,
+        charSpace: gs.charSpace,
+        wordSpace: gs.wordSpace,
+        hScale: gs.hScale
+      });
+      return;
+    }
+    if (op === "Q") {
+      var prev = stack.pop();
+      if (!prev) return;
+      gs.ctm = prev.ctm;
+      gs.font = prev.font;
+      gs.size = prev.size;
+      gs.leading = prev.leading;
+      gs.charSpace = prev.charSpace;
+      gs.wordSpace = prev.wordSpace;
+      gs.hScale = prev.hScale;
+      return;
+    }
+    if (op === "cm") {
+      gs.ctm = mul(args, gs.ctm);
+      return;
+    }
+    if (op === "BT") {
+      gs.tm = ident();
+      gs.tlm = ident();
+      return;
+    }
+    if (op === "Tm") {
+      gs.tm = args.slice();
+      gs.tlm = args.slice();
+      return;
+    }
+    if (op === "Td" || op === "TD") {
+      var tx = Number(args[0]) || 0;
+      var ty = Number(args[1]) || 0;
+      if (op === "TD") gs.leading = -ty;
+      gs.tlm = mul([1, 0, 0, 1, tx, ty], gs.tlm);
+      gs.tm = gs.tlm.slice();
+      return;
+    }
+    if (op === "T*") {
+      gs.tlm = mul([1, 0, 0, 1, 0, -gs.leading], gs.tlm);
+      gs.tm = gs.tlm.slice();
+      return;
+    }
+    if (op === "Tc") {
+      gs.charSpace = Number(args[0]) || 0;
+      return;
+    }
+    if (op === "Tw") {
+      gs.wordSpace = Number(args[0]) || 0;
+      return;
+    }
+    if (op === "Tz") {
+      gs.hScale = Number(args[0]) || 100;
+      return;
+    }
+    if (op === "TL") {
+      gs.leading = Number(args[0]) || 0;
+      return;
+    }
+    if (op === "Tf") {
+      var key = args[0];
+      gs.size = Number(args[1]) || 0;
+      if (!fonts[key] && fontRes && fontRes[key]) fonts[key] = await reader.fontFact(fontRes[key]);
+      gs.font = fonts[key] || { name: String(key || "unnamed font"), embedded: false, subset: false, type0: false, widths: null };
+      acc.fonts[gs.font.name] = gs.font;
+      return;
+    }
+    if (op === "'" || op === '"') {
+      if (op === '"') {
+        gs.wordSpace = Number(args[0]) || 0;
+        gs.charSpace = Number(args[1]) || 0;
+      }
+      gs.tlm = mul([1, 0, 0, 1, 0, -gs.leading], gs.tlm);
+      gs.tm = gs.tlm.slice();
+      showText(gs, op === "'" ? args[0] : args[2], acc);
+      return;
+    }
+    if (op === "Tj") {
+      showText(gs, args[0], acc);
+      return;
+    }
+    if (op === "TJ") {
+      var arr = args[0];
+      if (!Array.isArray(arr)) return;
+      for (var i = 0; i < arr.length; i += 1) {
+        if (typeof arr[i] === "number") {
+          var shift = (-arr[i] / 1000) * gs.size * (gs.hScale / 100);
+          gs.tm = mul([1, 0, 0, 1, shift, 0], gs.tm);
+        } else if (arr[i] && arr[i].byteLength != null) showText(gs, arr[i], acc);
+      }
+      return;
+    }
+    if (op === "Do") {
+      var name = args[0];
+      if (!xres || !xres[name]) return;
+      acc.drawn[name] = true;
+      var xo = await reader.resolve(xres[name]);
+      if (!xo || !xo.dict) return;
+      if (xo.dict.Subtype === "Image") {
+        recordImage(gs, name, xo.dict, acc);
+        return;
+      }
+      if (xo.dict.Subtype === "Form") {
+        var matrix = Array.isArray(xo.dict.Matrix) && xo.dict.Matrix.length === 6 ? xo.dict.Matrix : ident();
+        var next = mul(matrix, gs.ctm);
+        var formRes = xo.dict.Resources || resourcesOf(xres);
+        await reader.paint(xo.bytes, formRes, next, depth + 1, acc);
+      }
+    }
+  }
+
+  function resourcesOf() {
+    return null;
+  }
+
+  function showText(gs, bytes, acc) {
+    if (!bytes || !bytes.length) return;
+    var font = gs.font || { name: "unnamed font", embedded: false, subset: false, type0: false, widths: null };
+    acc.fonts[font.name] = font;
+    var codes = codesOf(font, bytes);
+    var units = 0;
+    var spaces = 0;
+    for (var i = 0; i < codes.length; i += 1) {
+      units += widthUnits(font, codes[i]);
+      if (!font.type0 && codes[i] === 32) spaces += 1;
+    }
+    var em = units / 1000;
+    var advance = (em * gs.size + gs.charSpace * codes.length + gs.wordSpace * spaces) * (gs.hScale / 100);
+    var scale = [gs.size * (gs.hScale / 100), 0, 0, gs.size, 0, 0];
+    var trm = mul(scale, mul(gs.tm, gs.ctm));
+    var p0 = apply(trm, 0, 0);
+    var p1 = apply(trm, em + ((gs.charSpace * codes.length + gs.wordSpace * spaces) / (gs.size || 1)), 0);
+    var p2 = apply(trm, 0, 1);
+    var xs = [p0[0], p1[0], p2[0], p1[0] + (p2[0] - p0[0])];
+    var ys = [p0[1], p1[1], p2[1], p1[1] + (p2[1] - p0[1])];
+    acc.texts.push({
+      minX: Math.min.apply(null, xs),
+      maxX: Math.max.apply(null, xs),
+      minY: Math.min.apply(null, ys),
+      maxY: Math.max.apply(null, ys),
+      fontSizePt: gs.size,
+      approx: !font.widths
+    });
+    gs.tm = mul([1, 0, 0, 1, advance, 0], gs.tm);
+  }
+
+  function recordImage(gs, name, dict, acc) {
+    var w = Number(dict.Width) || 0;
+    var h = Number(dict.Height) || 0;
+    var corners = [apply(gs.ctm, 0, 0), apply(gs.ctm, 1, 0), apply(gs.ctm, 0, 1), apply(gs.ctm, 1, 1)];
+    var xs = corners.map(function (p) { return p[0]; });
+    var ys = corners.map(function (p) { return p[1]; });
+    var minX = Math.min.apply(null, xs);
+    var maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys);
+    var maxY = Math.max.apply(null, ys);
+    var dw = maxX - minX;
+    var dh = maxY - minY;
+    acc.images.push({
+      name: String(name),
+      pixelW: w,
+      pixelH: h,
+      minX: minX,
+      maxX: maxX,
+      minY: minY,
+      maxY: maxY,
+      dpiX: dw > 0 ? w / (dw / 72) : 0,
+      dpiY: dh > 0 ? h / (dh / 72) : 0
+    });
+  }
+
+  Reader.prototype.readPage = async function (page, inherited, number) {
+    var media = page.MediaBox ? await this.box(page.MediaBox) : inherited.media;
+    var crop = page.CropBox ? await this.box(page.CropBox) : inherited.crop;
+    var bleed = page.BleedBox ? await this.box(page.BleedBox) : null;
+    var trim = page.TrimBox ? await this.box(page.TrimBox) : null;
+    var rotate = page.Rotate != null ? Number(await this.resolve(page.Rotate)) : inherited.rotate;
+    var resources = page.Resources || inherited.resources;
+    var used = crop || media;
+    if (!used) throw new Error("Page " + number + " has no page box");
+    var size = boxInches(used, rotate);
+    var acc = { fonts: {}, images: [], texts: [], drawn: {}, partial: false, inlineImages: 0 };
+    var measured = ((Number(rotate) % 360) + 360) % 360 === 0;
+    if (page.Contents && measured) {
+      var contents = await this.resolve(page.Contents);
+      var streams = Array.isArray(contents) ? contents : [contents];
+      var chunks = [];
+      var total = 0;
+      for (var s = 0; s < streams.length; s += 1) {
+        var stream = await this.resolve(streams[s]);
+        if (stream && stream.bytes) {
+          chunks.push(stream.bytes);
+          total += stream.bytes.length + 1;
+        }
+      }
+      if (total) {
+        var all = new Uint8Array(total);
+        var at = 0;
+        for (var c = 0; c < chunks.length; c += 1) {
+          all.set(chunks[c], at);
+          at += chunks[c].length;
+          all[at] = 10;
+          at += 1;
+        }
+        await this.paint(all, resources, ident(), 0, acc);
+      }
+    } else if (page.Contents && !measured) {
+      acc.partial = true;
+    }
+    var res = resources ? await this.resolve(resources) : null;
+    if (res && res.Font) {
+      var fontDict = await this.resolve(res.Font);
+      var names = Object.keys(fontDict || {});
+      for (var f = 0; f < names.length; f += 1) {
+        var fact = await this.fontFact(fontDict[names[f]]);
+        if (fact) acc.fonts[fact.name] = fact;
+      }
+    }
+    var undrawn = [];
+    if (res && res.XObject) {
+      var xdict = await this.resolve(res.XObject);
+      var xnames = Object.keys(xdict || {});
+      for (var x = 0; x < xnames.length; x += 1) {
+        if (acc.drawn[xnames[x]]) continue;
+        var xo = await this.resolve(xdict[xnames[x]]);
+        if (xo && xo.dict && xo.dict.Subtype === "Image") undrawn.push(String(xnames[x]));
+      }
+    }
+    function edges(minX, maxX, minY, maxY) {
+      return {
+        leftIn: (minX - used[0]) / 72,
+        rightIn: (used[2] - maxX) / 72,
+        bottomIn: (minY - used[1]) / 72,
+        topIn: (used[3] - maxY) / 72
+      };
+    }
+    return {
+      number: number,
+      rotate: Number(rotate) || 0,
+      widthIn: size.w,
+      heightIn: size.h,
+      mediaIn: media ? boxInches(media, rotate) : null,
+      trimIn: trim ? boxInches(trim, rotate) : null,
+      bleedIn: bleed ? boxInches(bleed, rotate) : null,
+      marginMeasured: measured,
+      partial: acc.partial,
+      inlineImages: acc.inlineImages,
+      undrawnImages: undrawn,
+      fonts: Object.keys(acc.fonts).map(function (key) {
+        var font = acc.fonts[key];
+        return { name: font.name, embedded: !!font.embedded, subset: !!font.subset };
+      }),
+      images: acc.images.map(function (img) {
+        var edge = edges(img.minX, img.maxX, img.minY, img.maxY);
+        return {
+          name: img.name,
+          pixelW: img.pixelW,
+          pixelH: img.pixelH,
+          dpiX: img.dpiX,
+          dpiY: img.dpiY,
+          leftIn: edge.leftIn,
+          rightIn: edge.rightIn,
+          bottomIn: edge.bottomIn,
+          topIn: edge.topIn
+        };
+      }),
+      texts: acc.texts.map(function (text) {
+        var edge = edges(text.minX, text.maxX, text.minY, text.maxY);
+        return {
+          fontSizePt: text.fontSizePt,
+          approx: text.approx,
+          leftIn: edge.leftIn,
+          rightIn: edge.rightIn,
+          bottomIn: edge.bottomIn,
+          topIn: edge.topIn
+        };
+      })
+    };
+  };
+
+  Reader.prototype.walk = async function (node, inherited, out) {
+    node = await this.resolve(node);
+    if (!node || typeof node !== "object") throw new Error("Page tree node was empty");
+    var media = node.MediaBox ? await this.box(node.MediaBox) : inherited.media;
+    var crop = node.CropBox ? await this.box(node.CropBox) : inherited.crop;
+    var resources = node.Resources || inherited.resources;
+    var rotate = node.Rotate != null ? Number(await this.resolve(node.Rotate)) : inherited.rotate;
+    var next = { media: media, crop: crop, resources: resources, rotate: rotate };
+    if (node.Kids && node.Type !== "Page") {
+      for (var i = 0; i < node.Kids.length; i += 1) await this.walk(node.Kids[i], next, out);
+      return;
+    }
+    out.push(await this.readPage(node, next, out.length + 1));
+  };
+
+  async function readPdf(input) {
+    var bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+    var base = { byteLength: bytes.length, encrypted: false, readError: "", pageCount: 0, pages: [] };
+    try {
+      if (bytes.length < 5 || latin1(bytes.subarray(0, 5)) !== "%PDF-") {
+        base.readError = "The file does not start with a PDF header.";
+        return base;
+      }
+      var reader = new Reader(bytes);
+      await reader.loadXref(reader.findStart());
+      if (reader.trailer.Encrypt) {
+        base.encrypted = true;
+        base.readError = "This file is encrypted.";
+        return base;
+      }
+      var catalog = await reader.resolve(reader.trailer.Root);
+      if (!catalog || !catalog.Pages) throw new Error("The catalog has no page tree");
+      var pages = [];
+      await reader.walk(catalog.Pages, { media: null, crop: null, resources: null, rotate: 0 }, pages);
+      base.pageCount = pages.length;
+      base.pages = pages;
+      return base;
+    } catch (err) {
+      base.readError = err && err.message ? err.message : "The PDF could not be read.";
+      return base;
+    }
+  }
+
+  root.SheetTrimNotes = root.SheetTrimNotes || {};
+  root.SheetTrimNotes.readPdf = readPdf;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script id="preflight">
+(function (root) {
+  "use strict";
+
+  var READ_ON = "November 21, 2026";
+  var TOL = 0.02;
+  var KDP_TRIM = "https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6";
+  var KDP_FILE = "https://kdp.amazon.com/en_US/help/topic/G202145060";
+  var KDP_SUBMIT = "https://kdp.amazon.com/en_US/help/topic/G201857950";
+  var POD_POSTERS = "https://www.printful.com/custom-posters";
+  var POD_WALL = "https://www.printful.com/create-digital-print-file";
+  var POD_PREP = "https://help.printful.com/hc/en-us/articles/50264019148177-How-should-I-prepare-my-print-file-for-the-best-results";
+  var POD_SAFE = "https://help.printful.com/hc/en-us/articles/50264024409233-What-is-the-safe-print-area";
+
+  var COMMON = [
+    { min: 24, max: 828 },
+    { min: 24, max: 776 },
+    { min: 24, max: 812 },
+    { min: 72, max: 600 },
+    { min: 24, max: 828 }
+  ];
+  var SQUARE_800 = [
+    { min: 24, max: 800 },
+    { min: 24, max: 750 },
+    { min: 24, max: 784 },
+    { min: 72, max: 600 },
+    { min: 24, max: 800 }
+  ];
+  var LARGE_590 = [
+    { min: 24, max: 590 },
+    { min: 24, max: 550 },
+    { min: 24, max: 578 },
+    { min: 72, max: 600 },
+    { min: 24, max: 590 }
+  ];
+  var INK = [
+    "Black ink and white paper",
+    "Black ink and cream paper",
+    "Black ink and groundwood paper",
+    "Standard color ink and white paper",
+    "Premium color ink and white paper"
+  ];
+
+  function kdp(w, h, ranges) {
+    return { channel: "kdp", w: w, h: h, ranges: ranges || COMMON };
+  }
+
+  var KDP_SIZES = [
+    kdp(5, 8),
+    kdp(5.06, 7.81),
+    kdp(5.25, 8),
+    kdp(5.5, 8.5),
+    kdp(6, 9),
+    kdp(6.14, 9.21),
+    kdp(6.69, 9.61),
+    kdp(7, 10),
+    kdp(7.44, 9.69),
+    kdp(7.5, 9.25),
+    kdp(8, 10),
+    kdp(8.25, 6, SQUARE_800),
+    kdp(8.25, 8.25, SQUARE_800),
+    kdp(8.5, 8.5, LARGE_590),
+    kdp(8.5, 11, LARGE_590)
+  ];
+
+  var POD_SIZES = [
+    { channel: "pod", w: 5, h: 7, name: "5 x 7 in" },
+    { channel: "pod", w: 18, h: 24, name: "18 x 24 in" },
+    { channel: "pod", w: 24, h: 36, name: "24 x 36 in" },
+    { channel: "pod", w: 30, h: 40, name: "30 x 40 in" },
+    { channel: "pod", w: 21 / 2.54, h: 30 / 2.54, name: "21 x 30 cm" },
+    { channel: "pod", w: 70 / 2.54, h: 100 / 2.54, name: "70 x 100 cm" }
+  ];
+
+  function fmt(n) {
+    var r = Math.round(Number(n) * 1000) / 1000;
+    return r.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+  }
+
+  function joinAnd(items) {
+    if (!items.length) return "";
+    if (items.length === 1) return items[0];
+    if (items.length === 2) return items[0] + " and " + items[1];
+    return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+  }
+
+  function pagePhrase(nums) {
+    var seen = [];
+    nums.forEach(function (n) {
+      if (seen.indexOf(n) === -1) seen.push(n);
+    });
+    seen.sort(function (a, b) { return a - b; });
+    var label = seen.length === 1 ? "Page " : "Pages ";
+    if (seen.length > 12) return label + seen.slice(0, 12).join(", ") + ", and " + (seen.length - 12) + " more";
+    return label + joinAnd(seen.map(function (n) { return String(n); }));
+  }
+
+  function near(a, b) {
+    return Math.abs(a - b) <= TOL;
+  }
+
+  function sizeLabel(row) {
+    if (row.name) return row.name;
+    return fmt(row.w) + " x " + fmt(row.h) + " in";
+  }
+
+  function matchSize(rows, w, h) {
+    for (var i = 0; i < rows.length; i += 1) {
+      var row = rows[i];
+      if (near(w, row.w) && near(h, row.h)) return { row: row, swapped: false };
+      if (near(w, row.h) && near(h, row.w) && !near(row.w, row.h)) return { row: row, swapped: true };
+    }
+    return null;
+  }
+
+  function bleedSize(w, h) {
+    return { w: w + 0.125, h: h + 0.25 };
+  }
+
+  function roundedEven(count) {
+    return count % 2 === 0 ? count : count + 1;
+  }
+
+  function insideMargin(count) {
+    var n = roundedEven(count);
+    if (n <= 150) return 0.375;
+    if (n <= 300) return 0.5;
+    if (n <= 500) return 0.625;
+    if (n <= 700) return 0.75;
+    return 0.875;
+  }
+
+  function rangeText(range) {
+    return range.min + " to " + range.max;
+  }
+
+  function inkLines(row) {
+    return row.ranges.map(function (range, i) {
+      return INK[i] + ": " + rangeText(range) + " pages";
+    });
+  }
+
+  function tableRows() {
+    var rows = KDP_SIZES.map(function (row) {
+      return "KDP paperback, " + sizeLabel(row) + ". " + inkLines(row).join(". ") + ". Source: " + KDP_TRIM + ", read " + READ_ON + ".";
+    });
+    POD_SIZES.forEach(function (row) {
+      rows.push("Etsy or print-on-demand poster, " + row.name + ". Named on " + POD_POSTERS + ", read " + READ_ON + ".");
+    });
+    return rows;
+  }
+
+  function sources() {
+    return [
+      { name: "KDP trim size, bleed, margins, and page-count ranges", url: KDP_TRIM, read: READ_ON },
+      { name: "KDP manuscript file rules for page-count rounding, embedded fonts, 300 DPI, and encryption", url: KDP_FILE, read: READ_ON },
+      { name: "KDP paperback submission guidelines for the 7 point font minimum and 300 DPI", url: KDP_SUBMIT, read: READ_ON },
+      { name: "Printful custom poster sizes", url: POD_POSTERS, read: READ_ON },
+      { name: "Printful wall-art file guidance. The page accepts 75 DPI and recommends 300", url: POD_WALL, read: READ_ON },
+      { name: "Printful prep-file article. It says 150-300 depending on the product, with some papers needing 300", url: POD_PREP, read: READ_ON },
+      { name: "Printful help on the safe print area", url: POD_SAFE, read: READ_ON }
+    ];
+  }
+
+  function checkPrintFile(input, facts) {
+    var fixes = [];
+    var confirms = [];
+    input = input || {};
+    facts = facts || {};
+    var channel = input.channel === "pod" ? "pod" : (input.channel === "kdp" ? "kdp" : "");
+    var units = input.units === "mm" ? "mm" : (input.units === "in" ? "in" : "");
+    var width = Number(input.width);
+    var height = Number(input.height);
+    var pagesIn = Number(input.pageCount);
+    if (!channel) fixes.push("Choose the KDP paperback interior channel or the Etsy or print-on-demand print file channel.");
+    if (!units) fixes.push("Choose inches or millimeters.");
+    if (!(width > 0) || !(height > 0)) fixes.push("Enter a trim width and a trim height greater than zero.");
+    if (!isFinite(pagesIn) || pagesIn < 1 || Math.floor(pagesIn) !== pagesIn) fixes.push("Enter a whole page count of at least 1.");
+    if (fixes.length && !facts.pageCount && !facts.pages) return { fixes: fixes, confirms: confirms };
+
+    var widthIn = units === "mm" ? width / 25.4 : width;
+    var heightIn = units === "mm" ? height / 25.4 : height;
+    var entered = "The trim size you entered is " + fmt(width) + (units === "mm" ? " x " : " x ") + fmt(height) + (units === "mm" ? " mm" : " in") + ".";
+    if (units === "mm" && width > 0 && height > 0) entered += " That is " + fmt(widthIn) + " x " + fmt(heightIn) + " in.";
+
+    if (facts.readError) {
+      if (facts.encrypted) {
+        fixes.push("This file is encrypted. The manuscript file page says not to lock or encrypt the file. This check did not read the pages. " + KDP_FILE + ", read " + READ_ON + ".");
+      } else {
+        fixes.push("This file could not be read (" + facts.readError + "). Page size, margins, fonts, and images were not measured. Open an unlocked PDF and run the check again.");
+      }
+      if (width > 0 && height > 0 && units) confirms.push(entered);
+      return { fixes: fixes, confirms: confirms };
+    }
+
+    var pdfCount = facts.pageCount || (facts.pages ? facts.pages.length : 0);
+    var pdfPages = facts.pages || [];
+    if (pdfCount !== pdfPages.length) pdfCount = pdfPages.length;
+
+    if (isFinite(pagesIn) && pagesIn >= 1 && pagesIn !== pdfCount) {
+      fixes.push("The page count you entered is " + pagesIn + ". The page count in the file is " + pdfCount + ".");
+    } else if (pdfCount > 0 && pagesIn === pdfCount) {
+      confirms.push("The file has " + pdfCount + " " + (pdfCount === 1 ? "page" : "pages") + ", the same count you entered.");
+    }
+
+    if (facts.byteLength > 650 * 1024 * 1024) {
+      fixes.push("This file is over 650 MB. The manuscript file page says the maximum file size for conversion is 650 MB. " + KDP_FILE + ", read " + READ_ON + ".");
+    }
+
+    var rows = channel === "pod" ? POD_SIZES : KDP_SIZES;
+    var found = channel && width > 0 && height > 0 ? matchSize(rows, widthIn, heightIn) : null;
+    if (channel === "kdp" && width > 0 && height > 0) {
+      if (!found) {
+        fixes.push("This trim size is not in the short list of KDP paperback sizes on this page. The KDP trim help has the full paperback table. " + KDP_TRIM + ", read " + READ_ON + ".");
+      } else if (found.swapped) {
+        confirms.push("The short list has this size as " + sizeLabel(found.row) + ". The width and height you entered are swapped relative to that row.");
+      } else {
+        confirms.push("This trim size matches the " + sizeLabel(found.row) + " row in the KDP paperback short list.");
+      }
+    }
+    if (channel === "pod" && width > 0 && height > 0) {
+      if (!found) {
+        fixes.push("This trim size is not in the short list of poster sizes on this page. Printful's custom posters page names ten poster options and is not limited to the sizes listed here.");
+      } else if (found.swapped) {
+        confirms.push("Printful's custom posters page names " + found.row.name + ". The width and height you entered are swapped relative to that line. " + POD_POSTERS + ", read " + READ_ON + ".");
+      } else {
+        confirms.push("This trim size matches " + found.row.name + " on Printful's custom posters page, read " + READ_ON + ".");
+      }
+    }
+
+    if (channel === "kdp" && pdfCount > 0) {
+      if (pdfCount % 2 === 1) {
+        confirms.push("This file has " + pdfCount + " pages. The manuscript file page says KDP calculates the page count from the file and rounds up to an even number. " + KDP_FILE + ", read " + READ_ON + ".");
+      }
+      if (pdfCount < 24) {
+        fixes.push("This file has " + pdfCount + " pages. The minimum on the trim table is 24 pages. " + KDP_TRIM + ", read " + READ_ON + ".");
+      }
+      var used = roundedEven(pdfCount);
+      if (found) {
+        var outside = [];
+        var inside = [];
+        found.row.ranges.forEach(function (range, i) {
+          var line = INK[i] + " (" + rangeText(range) + " pages)";
+          if (used < range.min || used > range.max) outside.push(line);
+          else inside.push(line);
+        });
+        if (outside.length) {
+          var where = used === pdfCount ? used + " pages" : used + " pages, the even count KDP would use after rounding this file up";
+          var sentence = "For the " + sizeLabel(found.row) + " row, " + where + " falls outside " + joinAnd(outside) + ".";
+          if (inside.length) sentence += " That count is inside " + joinAnd(inside) + ".";
+          sentence += " " + KDP_TRIM + ", read " + READ_ON + ".";
+          if (inside.length) confirms.push(sentence);
+          else fixes.push(sentence);
+        }
+      }
+    }
+
+    if (channel === "pod" && pdfCount > 1) {
+      confirms.push("The poster sizes on Printful's custom posters page are single prints. This file has " + pdfCount + " pages. Confirm the page count on the product template. " + POD_POSTERS + ", read " + READ_ON + ".");
+    }
+    if (channel === "pod") {
+      confirms.push("Printful's safe-area article, read " + READ_ON + ", does not give one inch measurement for every poster. This check does not apply the KDP margin table on this channel. Keep text inside the product template's safe area. " + POD_SAFE);
+    }
+
+    var bleedMode = "unknown";
+    if (channel === "kdp" && width > 0 && height > 0 && pdfPages.length) {
+      var targetW = found && found.swapped ? heightIn : widthIn;
+      var targetH = found && found.swapped ? widthIn : heightIn;
+      if (!found) {
+        targetW = widthIn;
+        targetH = heightIn;
+      }
+      var bleed = bleedSize(targetW, targetH);
+      var modes = pdfPages.map(function (page) {
+        if (near(page.widthIn, targetW) && near(page.heightIn, targetH)) return "none";
+        if (near(page.widthIn, bleed.w) && near(page.heightIn, bleed.h)) return "bleed";
+        if (near(page.widthIn, targetH) && near(page.heightIn, targetW)) return "swapped";
+        return "other";
+      });
+      var unique = modes.filter(function (mode, idx) { return modes.indexOf(mode) === idx; });
+      if (unique.length === 1 && unique[0] === "none") {
+        bleedMode = "none";
+        confirms.push("Each PDF page is " + fmt(targetW) + " x " + fmt(targetH) + " in, the trim size with no added bleed. The trim help says a file with no bleed uses the trim size as the page size.");
+      } else if (unique.length === 1 && unique[0] === "bleed") {
+        bleedMode = "bleed";
+        confirms.push("Each PDF page is " + fmt(bleed.w) + " x " + fmt(bleed.h) + " in. That is the trim size plus the bleed addition on the trim help: 0.125 in on the width and 0.25 in on the height. The 6 x 9 in example on that page is 6.125 x 9.25 in. " + KDP_TRIM + ", read " + READ_ON + ".");
+      } else if (unique.length === 1 && unique[0] === "swapped") {
+        fixes.push("The PDF pages match the trim numbers with width and height swapped. The manuscript file page says all pages and content are oriented the same way. " + KDP_FILE + ", read " + READ_ON + ".");
+      } else {
+        var sample = pdfPages[0];
+        fixes.push("The PDF page size does not match the trim size or the trim size plus KDP bleed. Page 1 is " + fmt(sample.widthIn) + " x " + fmt(sample.heightIn) + " in. For this trim, a no-bleed page is " + fmt(targetW) + " x " + fmt(targetH) + " in and a bleed page is " + fmt(bleed.w) + " x " + fmt(bleed.h) + " in. " + KDP_TRIM + ", read " + READ_ON + ".");
+        modes.forEach(function (mode, idx) {
+          if (mode !== modes[0]) {
+            fixes.push("Page " + pdfPages[idx].number + " is " + fmt(pdfPages[idx].widthIn) + " x " + fmt(pdfPages[idx].heightIn) + " in, which differs from page 1.");
+          }
+        });
+      }
+      pdfPages.forEach(function (page) {
+        if (page.trimIn && (!near(page.trimIn.w, targetW) || !near(page.trimIn.h, targetH)) && (!near(page.trimIn.w, targetH) || !near(page.trimIn.h, targetW))) {
+          fixes.push("Page " + page.number + " has a TrimBox of " + fmt(page.trimIn.w) + " x " + fmt(page.trimIn.h) + " in, which differs from the trim size you entered.");
+        }
+        if (near(page.widthIn, targetW * 2) && near(page.heightIn, targetH)) {
+          fixes.push("Page " + page.number + " is about twice the trim width. The manuscript file page says KDP requires single pages, not spreads. " + KDP_FILE + ", read " + READ_ON + ".");
+        }
+      });
+    }
+
+    if (channel === "pod" && width > 0 && height > 0 && pdfPages.length) {
+      var podW = found && found.swapped ? heightIn : widthIn;
+      var podH = found && found.swapped ? widthIn : heightIn;
+      var offPages = pdfPages.filter(function (page) {
+        return !(near(page.widthIn, podW) && near(page.heightIn, podH));
+      });
+      if (!offPages.length) {
+        confirms.push("Each PDF page matches the trim size you entered. Printful's custom posters page names trim sizes. A product template can still add its own safe area. " + POD_POSTERS + ", read " + READ_ON + ".");
+      } else {
+        fixes.push(pagePhrase(offPages.map(function (page) { return page.number; })) + " " + (offPages.length === 1 ? "is" : "are") + " " + fmt(offPages[0].widthIn) + " x " + fmt(offPages[0].heightIn) + " in, which differs from the trim size you entered.");
+      }
+    }
+
+    if (channel === "kdp" && (bleedMode === "none" || bleedMode === "bleed") && pdfPages.length) {
+      var inside = insideMargin(pdfCount);
+      var outside = bleedMode === "bleed" ? 0.375 : 0.25;
+      var edgeNames = { leftIn: "left", rightIn: "right", topIn: "top", bottomIn: "bottom" };
+      var hard = { leftIn: [], rightIn: [], topIn: [], bottomIn: [] };
+      var soft = { leftIn: [], rightIn: [] };
+      var bleedCut = { topIn: [], bottomIn: [], leftIn: [], rightIn: [] };
+      var smallType = [];
+      var unmeasured = [];
+      pdfPages.forEach(function (page) {
+        if (!page.marginMeasured || page.partial) unmeasured.push(page.number);
+        if (!page.marginMeasured) return;
+        (page.texts || []).forEach(function (text) {
+          if (text.fontSizePt > 0 && text.fontSizePt < 7) smallType.push(page.number);
+          ["topIn", "bottomIn"].forEach(function (key) {
+            if (text[key] < outside - 0.005) hard[key].push(page.number);
+            if (bleedMode === "bleed" && text[key] < 0.125 - 0.005) bleedCut[key].push(page.number);
+          });
+          ["leftIn", "rightIn"].forEach(function (key) {
+            if (text[key] < outside - 0.005) hard[key].push(page.number);
+            else if (text[key] < inside - 0.005) soft[key].push(page.number);
+            if (bleedMode === "bleed" && text[key] < 0.125 - 0.005) bleedCut[key].push(page.number);
+          });
+        });
+        if (bleedMode === "none") {
+          (page.images || []).forEach(function (img) {
+            var touch = img.leftIn < 0.02 || img.rightIn < 0.02 || img.topIn < 0.02 || img.bottomIn < 0.02;
+            if (touch) hard.imageEdge = hard.imageEdge || [];
+            if (touch) hard.imageEdge.push(page.number);
+          });
+        }
+      });
+      Object.keys(edgeNames).forEach(function (key) {
+        if (!hard[key].length) return;
+        var min = key === "topIn" || key === "bottomIn" || bleedMode === "none" ? outside : outside;
+        fixes.push(pagePhrase(hard[key]) + " " + (hard[key].length === 1 ? "has" : "have") + " text closer to the " + edgeNames[key] + " edge than " + fmt(min) + " in. For " + roundedEven(pdfCount) + " pages, the trim help lists an inside margin of " + fmt(inside) + " in and an outside margin of " + fmt(outside) + " in " + (bleedMode === "bleed" ? "with bleed" : "with no bleed") + ". " + KDP_TRIM + ", read " + READ_ON + ".");
+      });
+      ["leftIn", "rightIn"].forEach(function (key) {
+        if (!soft[key].length) return;
+        confirms.push(pagePhrase(soft[key]) + " " + (soft[key].length === 1 ? "has" : "have") + " text closer to the " + edgeNames[key] + " edge than the " + fmt(inside) + " in inside margin, and farther than the " + fmt(outside) + " in outside margin. The inside margin applies to the gutter. Confirm which side is the gutter in the print preview.");
+      });
+      if (bleedMode === "bleed") {
+        Object.keys(bleedCut).forEach(function (key) {
+          if (!bleedCut[key].length) return;
+          fixes.push(pagePhrase(bleedCut[key]) + " " + (bleedCut[key].length === 1 ? "has" : "have") + " text inside the outer 0.125 in. The trim help says 0.125 in is trimmed from the top, the bottom, and the outside edge. " + KDP_TRIM + ", read " + READ_ON + ".");
+        });
+      }
+      if (hard.imageEdge && hard.imageEdge.length) {
+        confirms.push(pagePhrase(hard.imageEdge) + " " + (hard.imageEdge.length === 1 ? "has an image that reaches" : "have an image that reaches") + " the page edge. The page size matches the trim size, and the trim help says to add 0.125 in of bleed on the top, bottom, and outside when an image should reach the edge of the paper.");
+      }
+      if (smallType.length) {
+        fixes.push(pagePhrase(smallType) + " " + (smallType.length === 1 ? "has" : "have") + " text smaller than 7 points. The paperback submission guidelines say the minimum font size is 7 points. " + KDP_SUBMIT + ", read " + READ_ON + ".");
+      }
+      if (unmeasured.length) {
+        confirms.push(pagePhrase(unmeasured) + " " + (unmeasured.length === 1 ? "was" : "were") + " not fully measured for margins. A rotated page, or a content operator this check does not read, leaves that page out of the margin flags.");
+      }
+      var anyText = pdfPages.some(function (page) { return page.texts && page.texts.length; });
+      if (!anyText && !unmeasured.length) {
+        confirms.push("No text positions were read, so margin distances were not measured.");
+      }
+    }
+
+    var fontMap = {};
+    var imageNotes = [];
+    pdfPages.forEach(function (page) {
+      (page.fonts || []).forEach(function (font) {
+        var prev = fontMap[font.name] || { name: font.name, embedded: false, subset: false };
+        prev.embedded = prev.embedded || font.embedded;
+        prev.subset = prev.subset || font.subset;
+        fontMap[font.name] = prev;
+      });
+      (page.images || []).forEach(function (img) {
+        var dpi = Math.min(img.dpiX || 0, img.dpiY || 0);
+        imageNotes.push({ page: page.number, dpi: dpi, name: img.name });
+      });
+      if (page.inlineImages) {
+        confirms.push("Page " + page.number + " has an inline image. This check does not measure inline-image resolution.");
+      }
+      if (page.undrawnImages && page.undrawnImages.length) {
+        confirms.push("Page " + page.number + " has an image in its resources that this check did not see drawn, so its resolution was not measured.");
+      }
+    });
+    var fontNames = Object.keys(fontMap);
+    var missing = fontNames.filter(function (name) { return !fontMap[name].embedded; });
+    var subsets = fontNames.filter(function (name) { return fontMap[name].embedded && fontMap[name].subset; });
+    if (channel === "kdp" && missing.length) {
+      fixes.push("These fonts have no embedded font file: " + joinAnd(missing) + ". The manuscript file page says to embed all fonts. " + KDP_FILE + ", read " + READ_ON + ".");
+    }
+    if (channel === "pod" && missing.length) {
+      confirms.push("These fonts have no embedded font file: " + joinAnd(missing) + ". Printful's print-file article says a PDF can carry fonts that render differently in production, and it recommends PNG or JPEG for a poster. " + POD_PREP + ", read " + READ_ON + ".");
+    }
+    if (channel === "kdp" && subsets.length) {
+      confirms.push("KDP recommends embedding a font in full rather than as a subset. These names look like subsets: " + joinAnd(subsets) + ". " + KDP_FILE + ", read " + READ_ON + ".");
+    }
+    if (!fontNames.length && pdfPages.length) {
+      confirms.push("No font dictionary was read, so embedded fonts were not checked.");
+    }
+
+    if (!imageNotes.length && pdfPages.length) {
+      confirms.push("No drawn images were measured, so image resolution was not checked.");
+    }
+    imageNotes.forEach(function (img) {
+      var shown = Math.round(img.dpi);
+      if (!(img.dpi > 0)) {
+        confirms.push("Page " + img.page + " has an image whose drawn size could not be measured, so DPI was not calculated.");
+        return;
+      }
+      if (channel === "kdp" && img.dpi < 300) {
+        fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. The manuscript file page says images should be at least 300 DPI. " + KDP_FILE + ", read " + READ_ON + ".");
+      }
+      if (channel === "pod" && img.dpi < 75) {
+        fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's wall-art page accepts 75 DPI and recommends 300. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. " + POD_WALL + " " + POD_PREP + ", read " + READ_ON + ".");
+      } else if (channel === "pod") {
+        confirms.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's wall-art page accepts 75 DPI and recommends 300. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. " + POD_WALL + " " + POD_PREP + ", read " + READ_ON + ".");
+      }
+    });
+
+    if (!fixes.length) {
+      confirms.unshift("Nothing in these checks disagreed with the figures on this page. Confirm in the printer's print preview.");
+    }
+    return { fixes: fixes, confirms: confirms };
+  }
+
+  root.SheetTrimNotes = root.SheetTrimNotes || {};
+  root.SheetTrimNotes.checkPrintFile = checkPrintFile;
+  root.SheetTrimNotes.tableRows = tableRows;
+  root.SheetTrimNotes.sources = sources;
+  root.SheetTrimNotes.KDP_SIZES = KDP_SIZES;
+  root.SheetTrimNotes.POD_SIZES = POD_SIZES;
+  root.SheetTrimNotes.READ_ON = READ_ON;
+  root.SheetTrimNotes.INK = INK;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+(function () {
+  var api = window.SheetTrimNotes;
+  var list = document.getElementById("size-list");
+  if (list && api && api.tableRows) {
+    api.tableRows().forEach(function (row) {
+      var li = document.createElement("li");
+      li.textContent = row;
+      list.appendChild(li);
+    });
+  }
+  if (/(?:^|[?&])qa=1(?:&|$)/.test(location.search || "")) {
+    var notes = document.getElementById("qa-notes");
+    if (notes) notes.hidden = false;
+  }
+  function fill(el, items, empty) {
+    if (!el) return;
+    while (el.firstChild) el.removeChild(el.firstChild);
+    var rows = items.length ? items : [empty];
+    rows.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      el.appendChild(li);
+    });
+  }
+  function show(result, input, facts) {
+    var results = document.getElementById("results");
+    var meta = document.getElementById("report-meta");
+    var channel = input.channel === "pod" ? "Etsy or print-on-demand print file" : (input.channel === "kdp" ? "KDP paperback interior" : "channel not chosen");
+    var unit = input.units === "mm" ? "mm" : (input.units === "in" ? "in" : "");
+    var filePages = facts && facts.pageCount ? facts.pageCount : 0;
+    if (meta) {
+      meta.textContent = "Sheet Trim Notes report. Channel: " + channel + ". Trim: " + input.width + " x " + input.height + " " + unit + ". Page count entered: " + input.pageCount + ". Pages read from the file: " + filePages + ".";
+    }
+    fill(document.getElementById("fix-list"), result.fixes, "No change was flagged by the checks on this page.");
+    fill(document.getElementById("confirm-list"), result.confirms, "No extra confirmation was added.");
+    if (results) results.hidden = false;
+    var status = document.getElementById("status");
+    if (status) status.textContent = "Check finished. The notes are below.";
+  }
+  var go = document.getElementById("go");
+  if (go) {
+    go.addEventListener("click", function () {
+      var status = document.getElementById("status");
+      var chosen = document.querySelector('input[name="channel"]:checked');
+      var input = {
+        channel: chosen ? chosen.value : "",
+        units: document.getElementById("units").value,
+        width: document.getElementById("trim-w").value,
+        height: document.getElementById("trim-h").value,
+        pageCount: document.getElementById("page-count").value
+      };
+      var fileInput = document.getElementById("file");
+      var file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) {
+        show(api.checkPrintFile({
+          channel: input.channel,
+          units: input.units,
+          width: Number(input.width),
+          height: Number(input.height),
+          pageCount: Number(input.pageCount)
+        }, { readError: "Choose a PDF.", pageCount: 0, pages: [], byteLength: 0, encrypted: false }), input, { pageCount: 0 });
+        return;
+      }
+      if (status) status.textContent = "Reading the file in this browser.";
+      file.arrayBuffer().then(function (buf) {
+        return api.readPdf(new Uint8Array(buf));
+      }).then(function (facts) {
+        var result = api.checkPrintFile({
+          channel: input.channel,
+          units: input.units,
+          width: Number(input.width),
+          height: Number(input.height),
+          pageCount: Number(input.pageCount)
+        }, facts);
+        show(result, input, facts);
+      }).catch(function () {
+        show(api.checkPrintFile({
+          channel: input.channel,
+          units: input.units,
+          width: Number(input.width),
+          height: Number(input.height),
+          pageCount: Number(input.pageCount)
+        }, { readError: "The file could not be opened in this browser.", pageCount: 0, pages: [], byteLength: 0, encrypted: false }), input, { pageCount: 0 });
+      });
+    });
+  }
+  var printBtn = document.getElementById("print-report");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+})();
+</script>
+<script>
+(function () {
+  var q = location.search || "";
+  var testVisit = /(?:^|[?&])(?:fmp_test=1|utm_source=fmp_test_exclude)(?:&|$)/.test(q);
+  var kitClickBySlug = {
+    "amazon-1m-insurance-readiness-kit": "click-amazon-kit",
+    "lnfgc": "click-etsy-kit"
+  };
+  function prefixExcludedClick(ev) {
+    var node = ev.target && ev.target.closest ? ev.target.closest("[data-goatcounter-click]") : null;
+    if (!node || !node.getAttribute) return;
+    var cur = node.getAttribute("data-goatcounter-click") || "";
+    if (!cur || cur.indexOf("TEST-EXCLUDE") === 0) return;
+    node.setAttribute("data-goatcounter-click", "TEST-EXCLUDE/" + cur);
+  }
+  if (testVisit) {
+    window.goatcounter = { path: function (p) { return "TEST-EXCLUDE" + p; } };
+    document.addEventListener("click", prefixExcludedClick, true);
+    document.addEventListener("auxclick", prefixExcludedClick, true);
+  }
+  function sendGcEvent(path, title) {
+    if (!path) return;
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: path,
+        title: title,
+        event: true
+      });
+      return;
+    }
+    var gcCountUrl = "https://firstmoverprojects.goatcounter.com/count?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) + "&e=true";
+    try {
+      if (typeof navigator !== "undefined" && navigator && typeof navigator.sendBeacon === "function" && navigator.sendBeacon(gcCountUrl)) {
+        return;
+      }
+    } catch (beaconErr) {}
+    try {
+      if (typeof fetch === "function") fetch(gcCountUrl, { keepalive: true, mode: "no-cors" });
+    } catch (fetchErr) {}
+  }
+  function trackGumroadClick(ev) {
+    if (ev.type === "auxclick" && ev.button !== 1) return;
+    var node = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+    if (!node || !node.getAttribute) return;
+    var ctaPath = node.getAttribute("data-goatcounter-click") || "";
+    if (ctaPath) {
+      var ctaTitle = node.getAttribute("data-goatcounter-title") || ("CTA click: " + ctaPath);
+      sendGcEvent(ctaPath, ctaTitle);
+    }
+    var href = node.getAttribute("href") || "";
+    var toolSlug = node.getAttribute("data-tool-slug") || "";
+    var className = node.getAttribute("class") || "";
+    var path = "";
+    var title = "";
+    if (className.indexOf("follow-tiktok") !== -1) {
+      if (!/^[a-z0-9-]{1,80}$/.test(toolSlug)) return;
+      if (node.target !== "_blank") node.target = "_blank";
+      if (typeof node.setAttribute === "function") {
+        var tiktokRel = node.getAttribute("rel") || "";
+        if (tiktokRel.indexOf("noopener") === -1) node.setAttribute("rel", (tiktokRel ? tiktokRel + " " : "") + "noopener");
+      }
+      path = (testVisit ? "TEST-EXCLUDE-" : "") + "event/tiktok-follow-click-" + toolSlug;
+      title = "TikTok follow click: " + toolSlug;
+      sendGcEvent(path, title);
+      return;
+    }
+    var parts = href.split("/");
+    if (parts[0] !== "https:" || parts[2] !== "firstmoverprojects.gumroad.com" || parts[3] !== "l") return;
+    if (href.indexOf("wanted=true") === -1) return;
+    var slug = parts[4] || "";
+    var cut = slug.search(/[?#]/);
+    if (cut !== -1) slug = slug.slice(0, cut);
+    if (!slug) return;
+    if (node.target !== "_blank") node.target = "_blank";
+    if (typeof node.setAttribute === "function") {
+      var rel = node.getAttribute("rel") || "";
+      if (rel.indexOf("noopener") === -1) node.setAttribute("rel", (rel ? rel + " " : "") + "noopener");
+    }
+    path = (testVisit ? "TEST-EXCLUDE/" : "") + "gumroad-click/" + slug;
+    title = "Gumroad checkout click: " + slug;
+    sendGcEvent(path, title);
+    var kitPath = kitClickBySlug[slug];
+    if (kitPath) {
+      sendGcEvent((testVisit ? "TEST-EXCLUDE/" : "") + kitPath, "Kit buy click: " + kitPath);
+    }
+  }
+  document.addEventListener("click", trackGumroadClick);
+  document.addEventListener("auxclick", trackGumroadClick);
+})();
+</script>
+<script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("fmp-copy-embed");
+  var box = document.getElementById("fmp-embed-snippet");
+  var status = document.getElementById("fmp-copy-status");
+  if (!btn || !box) return;
+  function showFallback() {
+    box.focus();
+    if (status) status.textContent = "Select the snippet above and copy it from there.";
+  }
+  btn.addEventListener("click", function () {
+    var text = box.value || "";
+    var clip = navigator.clipboard;
+    if (!clip || !clip.writeText) {
+      showFallback();
+      return;
+    }
+    try {
+      var pending = clip.writeText(text);
+      if (!pending || !pending.then) {
+        if (status) status.textContent = "Embed snippet copied.";
+        return;
+      }
+      pending.then(function () {
+        if (status) status.textContent = "Embed snippet copied.";
+      }, showFallback);
+    } catch (err) {
+      showFallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
