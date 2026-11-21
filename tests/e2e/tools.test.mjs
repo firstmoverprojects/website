@@ -816,10 +816,13 @@ test("EU deforestation scope check forks the three official dates", async () => 
     await run({ role: "operator", size: "larger", established: "yes", eutr: "no", product: "cattle" });
     assert.equal(await page.locator("#verdict").innerText(), "Yes");
     assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
+    assert.match(await page.locator("#result-reason").innerText(), /30 December 2026 likely applies per Article 38\(2\)/);
     assert.match((await lines(page, "#gather li")).join("\n"), /EORI number/);
 
     await run({ size: "micro", established: "yes", eutr: "no", product: "coffee" });
     assert.equal(await page.locator("#result-date").innerText(), "30 June 2027");
+    assert.match(await page.locator("#result-reason").innerText(), /30 June 2027 likely applies per Article 38\(3\)/);
+    assert.match(await page.locator("#result-reason").innerText(), /operators only, never traders/);
 
     await run({ eutr: "yes", product: "wood" });
     assert.equal(await page.locator("#result-date").innerText(), "30 December 2026");
@@ -833,6 +836,12 @@ test("EU deforestation scope check forks the three official dates", async () => 
     await run({ role: "operator", size: "micro", established: "yes", eutr: "no", product: "coffee-extract" });
     assert.equal(await page.locator("#verdict").innerText(), "Yes");
     assert.equal(await page.locator("#result-date").innerText(), "30 December 2027");
+    assert.match(await page.locator("#result-reason").innerText(), /likely applies per the Annex I note/);
+    assert.match(await page.locator("#result-reason").innerText(), /OJ L 2102, 17\.9\.2026/);
+
+    await run({ role: "operator", size: "micro", established: "yes", eutr: "unsure", product: "cocoa" });
+    assert.equal(await page.locator("#verdict").innerText(), "Yes");
+    assert.equal(await page.locator("#result-date").innerText(), "30 June 2027");
 
     await run({ product: "removed" });
     assert.equal(await page.locator("#verdict").innerText(), "No");
