@@ -427,7 +427,9 @@
       if (channel === "kdp" && img.dpi < 300) {
         fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. The manuscript file page says images should be at least 300 DPI. " + KDP_FILE + ", read " + READ_ON + ".");
       }
-      if (channel === "pod") {
+      if (channel === "pod" && img.dpi < 75) {
+        fixes.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's wall-art page accepts 75 DPI and recommends 300. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. " + POD_WALL + " " + POD_PREP + ", read " + READ_ON + ".");
+      } else if (channel === "pod") {
         confirms.push("Page " + img.page + " has an image at about " + shown + " DPI. Printful's wall-art page accepts 75 DPI and recommends 300. Printful's prep-file article says 150-300 depending on the product, with some papers needing 300. " + POD_WALL + " " + POD_PREP + ", read " + READ_ON + ".");
       }
     });

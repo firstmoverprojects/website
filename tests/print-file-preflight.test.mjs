@@ -141,10 +141,11 @@ test("the poster file flags low image resolution and keeps the named size", asyn
   const result = api.checkPrintFile({ channel: "pod", units: "in", width: 18, height: 24, pageCount: 1 }, facts);
   const fixes = result.fixes.join("\n");
   const confirms = result.confirms.join("\n");
-  assert.equal(/about 5 DPI/.test(fixes), false);
-  assert.match(confirms, /about 5 DPI/);
-  assert.match(confirms, /Printful's wall-art page accepts 75 DPI and recommends 300/);
-  assert.match(confirms, /Printful's prep-file article says 150-300 depending on the product, with some papers needing 300/);
+  assert.match(fixes, /about 5 DPI/);
+  assert.match(fixes, /Printful's wall-art page accepts 75 DPI and recommends 300/);
+  assert.match(fixes, /Printful's prep-file article says 150-300 depending on the product, with some papers needing 300/);
+  assert.equal(/about 5 DPI/.test(confirms), false);
+  assert.equal(/Nothing in these checks disagreed/.test(fixes + confirms), false);
   assert.equal(/at least 150 DPI/.test(fixes + confirms), false);
   assert.match(confirms, /18 x 24 in/);
   assert.match(confirms, /does not apply the KDP margin table/);
