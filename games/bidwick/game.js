@@ -46,6 +46,11 @@
 
   var COLORS = { nessa: "#7eb6d6", bram: "#e0a15a", ida: "#c98ad4" };
 
+  function givenName(full) {
+    var part = String(full || "").split(" ")[0];
+    return part || String(full || "");
+  }
+
   function coinText(n) {
     var v = Sim.finiteInt(n, 0, 0, 10000000);
     return v.toLocaleString("en-US") + (v === 1 ? " coin" : " coins");
@@ -235,9 +240,9 @@
     return loadScript("https://sdk.crazygames.com/crazygames-sdk-v3.js").then(function () {
       var SDK = window.CrazyGames && window.CrazyGames.SDK;
       if (!SDK || !SDK.init) return null;
-      if (SDK.game && SDK.game.loadingStart) portalCall(function () { SDK.game.loadingStart(); });
       return SDK.init().then(function () {
         portalSdk = SDK;
+        if (SDK.game && SDK.game.loadingStart) portalCall(function () { SDK.game.loadingStart(); });
         if (SDK.game && SDK.game.loadingStop) portalCall(function () { SDK.game.loadingStop(); });
         applySdkMute();
         if (SDK.game && SDK.game.addSettingsChangeListener) {
@@ -415,13 +420,10 @@
       return;
     }
     var rivals = session.auction.rivals.map(function (rival) {
-      var extra = rival.personality === "collector" ? " Watching for " + rival.favoredName + "." : "";
       return el("div", { class: "rival" }, [
         el("span", { class: "dot", style: "background:" + (COLORS[rival.id] || "#e2b15a") }),
         el("p", null, [
-          el("span", { class: "who", text: rival.name + " · " + rival.personality }),
-          document.createElement("br"),
-          el("span", { class: "fine", text: rival.line + extra })
+          el("span", { class: "who", text: givenName(rival.name) })
         ])
       ]);
     });
@@ -452,7 +454,7 @@
     var early = session.elapsed < Sim.PEEK_MS;
     if (phase) {
       var bidWord = session.leader ? "high " + coinText(session.high) : "ask " + coinText(session.auction.opening);
-      phase.textContent = (early ? "Lock's on" : "Bidding") + " · " + left + "s"
+      phase.textContent = (early ? "Peeking" : "Bidding") + " · " + left + "s"
         + (session.extensions ? " · held" : "")
         + " · " + bidWord;
     }
@@ -474,8 +476,9 @@
       peekBtn.disabled = session.peeksLeft <= 0;
     }
     if (log) {
-      var lines = session.log.slice(-2).map(function (entry) {
+      var lines = session.log.slice(-1).map(function (entry) {
         var name = Sim.whoName(session, entry.who);
+        if (entry.who !== "player") name = givenName(name);
         if (entry.pass) return name + " passes.";
         return name + " bids " + coinText(entry.price) + ".";
       });
@@ -515,8 +518,7 @@
       ["Era", item.eraClue]
     ];
     var stack = [
-      el("h2", { text: item.name + " · " + (index + 1) + " of " + run.items.length }),
-      el("p", { class: "hint", text: "Halve, drop a fifth, keep, or add a quarter. Eras drop a fifth, stay, or add a fifth." })
+      el("h2", { text: item.name + " · " + (index + 1) + " of " + run.items.length })
     ];
     cards.forEach(function (card, i) {
       stack.push(button(flipped[i] ? card[1] : card[0], "flip", "paper", i));
@@ -528,7 +530,7 @@
       });
       stack.push(grid);
     } else {
-      stack.push(el("p", { class: "hint", text: "Turn all three cards, then pick a band." }));
+      stack.push(el("p", { class: "hint", text: "Turn all three cards first." }));
     }
     screen.replaceChildren(el("div", { class: "stack" }, stack));
   }
@@ -611,6 +613,7 @@
     screen.replaceChildren(el("div", { class: "stack" }, [
       el("h2", { text: "The gate is shut" }),
       el("p", { text: "Eight lots. About ninety seconds each, plus the shelf. This is a natural place to stop. Thank you for working the row." }),
+      el("p", { text: "If this isn't right for you, please share it with someone it could help." }),
       el("p", { text: "You have " + coinText(state.coins) + ". Wins " + state.stats.wins + " of " + state.stats.auctions + " lots." }),
       button("Another day", "another", "primary"),
       button("Leave the yard", "title", "ghost")

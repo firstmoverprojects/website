@@ -45,7 +45,7 @@
     family("quilt", "Patch quilts", "Nine-barn stitch", [["running stitch", 20], ["cross stitch", 45], ["feather stitch", 80]], ["Barn quilt", "River quilt", "Star quilt", "Path quilt", "Night quilt", "Garden quilt"]),
     family("book", "Village books", "Otterbind Press", [["otter one", 15], ["otter two", 40], ["gilt otter", 70]], ["Field notes", "Recipe book", "Poem book", "Tide book", "Bird book", "Workshop book"]),
     family("camera", "Box cameras", "Lumen & Odd", [["one lens ring", 30], ["two lens rings", 60], ["brass lens", 100]], ["Box camera", "Folding camera", "Street camera", "Pocket camera", "Studio camera", "Travel camera"]),
-    family("radio", "Cabinet radios", "Hearthwave", [["cloth grill", 25], ["wood grill", 55], ["inlay grill", 90]], ["Kitchen radio", "Parlor radio", "Shelf radio", "Bedside radio", "Shop radio", "Porch radio"]),
+    family("radio", "Cabinet radios", "Porchcoil", [["cloth grill", 25], ["wood grill", 55], ["inlay grill", 90]], ["Kitchen radio", "Parlor radio", "Shelf radio", "Bedside radio", "Shop radio", "Porch radio"]),
     family("copper", "Copper pans", "Kettleford", [["one rivet row", 20], ["two rivet rows", 45], ["braided handle", 75]], ["Sauce pan", "Stew pot", "Fry pan", "Kettle", "Jelly mold", "Ladle set"]),
     family("lure", "River lures", "Minnow & Reed", [["tin scale", 15], ["paint scale", 35], ["glass eye", 60]], ["Spoon lure", "Plug lure", "Fly card", "Willow creel", "Rod wrap", "Float set"]),
     family("stone", "Stone animals", "Quarry cousins", [["chisel nick", 25], ["smooth nick", 55], ["polished nick", 90]], ["Stone hare", "Stone owl", "Stone fish", "Stone fox", "Stone wren", "Stone toad"]),
@@ -82,7 +82,7 @@
     var lo = 1;
     while (lo <= 150) {
       var hi = Math.min(150, lo + width - 1);
-      bands.push({ lo: lo, hi: hi, label: lo + "\u2013" + hi });
+      bands.push({ lo: lo, hi: hi, label: lo + " to " + hi });
       lo = hi + 1;
     }
     return bands;

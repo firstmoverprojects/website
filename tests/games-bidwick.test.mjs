@@ -78,10 +78,7 @@ test("the games index card uses the house lines", () => {
   const html = readFileSync(path.join(ROOT, "games/index.html"), "utf8");
   assert.match(html, /href="\/games\/bidwick\/"/);
   assert.match(html, />Play Bidwick<\/a>/);
-  assert.match(html, /General guidance, not legal, tax or IT advice/);
-  assert.match(html, /Not affiliated with or endorsed by any auction house or game portal/);
-  assert.match(html, /Thank you for playing/);
-  assert.match(html, /the coins are not money/);
+  assert.match(html, /Made by First Mover Projects with AI coding tools\. Thanks for your time\. If this isn't right for you, please share it with someone it could help\. Not affiliated with or endorsed by CrazyGames or itch\.io\./);
   const card = html.slice(html.indexOf('id="bw-h"'), html.indexOf('id="sc-h"'));
   assert.equal(card.includes("$"), false);
 });
