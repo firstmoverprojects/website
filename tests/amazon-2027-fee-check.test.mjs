@@ -80,6 +80,22 @@ test("the page is indexable and cites the official Amazon pages", () => {
   assert.equal(html.includes("utm_content=result-bridge\""), false);
   assert.equal(html.includes("utm_content=result-bridge&"), false);
   assert.match(html, /The buy button appears only after you say you sell with FBA and that Amazon has asked you for a \$1 million liability certificate\./);
+  const kitLinkAt = html.indexOf('id="result-bridge-link"');
+  const buyerFaqAt = html.indexOf('id="buyer-faq"');
+  const yesEmailAt = html.indexOf('id="bridge-yes-email"');
+  assert.ok(kitLinkAt > 0 && buyerFaqAt > kitLinkAt && yesEmailAt > buyerFaqAt, "buyer FAQ sits after the kit link and before the email reminder");
+  const buyerFaq = html.slice(html.lastIndexOf("<section", buyerFaqAt), html.indexOf("</section>", buyerFaqAt) + "</section>".length);
+  assert.match(buyerFaq, /<h2 id="buyer-faq-h">Before you buy<\/h2>/);
+  assert.equal(buyerFaq.includes("<details"), false);
+  assert.equal(buyerFaq.includes("<summary"), false);
+  assert.equal(/gumroad\.com/i.test(buyerFaq), false);
+  assert.equal(buyerFaq.includes("class=\"card\""), false);
+  assert.match(buyerFaq, /<h3>What exactly is the \$19 kit\?<\/h3>\s*<p>The Amazon \$1M Insurance Readiness Kit is a downloadable ZIP of checklists and templates for Amazon's \$1 million commercial liability certificate\. It does not calculate 2027 fees\. A ZIP with 12 files: a policy-terms checklist that quotes Amazon word for word, a COI pre-submission checker, a category screen, a copy-paste broker email, and a spreadsheet workbook \(\.xlsx\)\. Price: \$19, one-time download\.<\/p>/);
+  assert.match(buyerFaq, /<h3>Is this Amazon's advice\?<\/h3>\s*<p>No\. General guidance, not legal, tax or IT advice\. Not affiliated with or endorsed by Amazon\. This page shows the dated changes we could confirm on Amazon's own pages, and skips the rest\.<\/p>/);
+  assert.match(buyerFaq, /<h3>How does delivery work\?<\/h3>\s*<p>Checkout opens on Gumroad, and the ZIP downloads right after payment\.<\/p>/);
+  assert.match(buyerFaq, /<h3>Is there a refund on the \$19 kit\?<\/h3>\s*<p>Refunds: within 30 days if a file is corrupt or materially not as described\.<\/p>/);
+  assert.match(buyerFaq, /<a href="\/refund-policy.html">Refund Policy<\/a>/);
+  assert.equal(html.includes('id="buyer-faq-jsonld"'), false);
   assert.equal(html.includes("\u2014") || html.includes("\u2013"), false);
   const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const feeBlock = sitemap.split("https://firstmoverprojects.com/tools/amazon-2027-fee-check/")[1] || "";
@@ -175,6 +191,7 @@ test("none apply and some apply at phone and desktop widths", async () => {
       assert.equal(await page.getAttribute("#bridge-yes", "aria-expanded"), "false", width + " yes collapsed");
       assert.equal(await page.getAttribute("#bridge-unsure", "aria-expanded"), "false", width + " unsure collapsed");
       assert.equal(await page.locator("#result-bridge-link").isHidden(), true, width + " kit hidden");
+      assert.equal(await page.locator("#buyer-faq").isHidden(), true, width + " faq hidden with kit");
       assert.equal(await page.locator("#bridge-coi-link").isHidden(), true, width + " certificate hidden");
       assert.equal(await page.locator("#result-bridge-free").innerText(), "Not a fit? The checker stays free.");
       const questionTop = await page.locator("#bridge-question").evaluate((el) => el.offsetTop);
@@ -216,6 +233,26 @@ test("none apply and some apply at phone and desktop widths", async () => {
       assert.equal(url.searchParams.get("utm_content"), "result-bridge-yes");
       assert.equal(await page.getAttribute("#bridge-yes-email", "href"), "/deadlines/#signup");
       assert.match(await page.locator("#bridge-yes-panel").innerText(), /Get Free Email Deadline Reminders/);
+      assert.equal(await page.locator("#buyer-faq").isVisible(), true, width + " buyer faq");
+      assert.equal(await page.locator("#buyer-faq details, #buyer-faq summary").count(), 0, width + " faq is plain text");
+      const buyFit = await page.evaluate(() => {
+        document.getElementById("bridge-question").scrollIntoView({ block: "start" });
+        const question = document.getElementById("bridge-question").getBoundingClientRect();
+        const link = document.getElementById("result-bridge-link").getBoundingClientRect();
+        const faq = document.getElementById("buyer-faq").getBoundingClientRect();
+        return {
+          questionTop: question.top,
+          linkTop: link.top,
+          linkBottom: link.bottom,
+          faqTop: faq.top,
+          ih: window.innerHeight,
+          sw: document.documentElement.scrollWidth,
+          cw: document.documentElement.clientWidth
+        };
+      });
+      assert.ok(buyFit.linkBottom <= buyFit.ih + 1, width + " buy button stays on the first screen " + JSON.stringify(buyFit));
+      assert.ok(buyFit.linkBottom <= buyFit.faqTop + 1, width + " faq follows the buy button " + JSON.stringify(buyFit));
+      assert.equal(buyFit.sw, buyFit.cw, width + " buyer faq scroll " + JSON.stringify(buyFit));
       assert.equal(await page.locator("#bridge-question").evaluate((el) => el.offsetTop), questionTop, width + " yes shift");
       await scrollOk("yes");
       const yesEvents = await page.evaluate(() => window.__gc.slice());
@@ -232,6 +269,7 @@ test("none apply and some apply at phone and desktop widths", async () => {
       assert.equal(await page.getAttribute("#bridge-unsure", "aria-expanded"), "true", width);
       assert.equal(await page.locator("#bridge-yes-panel").isHidden(), true, width + " kit closed");
       assert.equal(await page.locator("#result-bridge-link").isHidden(), true, width + " kit link closed");
+      assert.equal(await page.locator("#buyer-faq").isHidden(), true, width + " faq closed");
       assert.equal(await page.locator("#bridge-unsure-panel").isVisible(), true, width + " unsure panel");
       assert.equal(await page.locator("#bridge-coi-link").innerText(), "Free certificate check");
       const coi = new URL(await page.getAttribute("#bridge-coi-link", "href"), "https://firstmoverprojects.com");
@@ -265,6 +303,7 @@ test("none apply and some apply at phone and desktop widths", async () => {
       assert.equal(await page.locator("#result-bridge").isVisible(), true, width + " asked again");
       assert.equal(await page.getAttribute("#bridge-yes", "aria-expanded"), "false", width + " reset");
       assert.equal(await page.locator("#result-bridge-link").isHidden(), true, width + " reset kit");
+      assert.equal(await page.locator("#buyer-faq").isHidden(), true, width + " reset faq");
       assert.equal(await page.locator("#bridge-coi-link").isHidden(), true, width + " reset certificate");
       await page.locator("#bridge-yes").focus();
       await page.keyboard.press("Space");
@@ -274,6 +313,7 @@ test("none apply and some apply at phone and desktop widths", async () => {
       await page.keyboard.press("Enter");
       assert.equal(await page.getAttribute("#bridge-unsure", "aria-expanded"), "true", width + " keyboard unsure");
       assert.equal(await page.locator("#result-bridge-link").isHidden(), true, width + " keyboard kit hidden");
+      assert.equal(await page.locator("#buyer-faq").isHidden(), true, width + " keyboard faq hidden");
       assert.equal(await page.locator("#bridge-coi-link").isVisible(), true, width + " keyboard certificate");
 
       await page.locator("#fba").uncheck();
@@ -281,6 +321,7 @@ test("none apply and some apply at phone and desktop widths", async () => {
       assert.match(await page.locator("#result-headline").innerText(), /These changes apply to you\./);
       assert.equal(await page.locator("#result-bridge").isHidden(), true, width + " non-fba bridge");
       assert.equal(await page.locator("#result-bridge-link").isHidden(), true, width + " non-fba kit");
+      assert.equal(await page.locator("#buyer-faq").isHidden(), true, width + " non-fba faq");
       const someScroll = await page.evaluate(() => ({
         sw: document.documentElement.scrollWidth,
         cw: document.documentElement.clientWidth
