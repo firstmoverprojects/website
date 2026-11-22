@@ -91,7 +91,7 @@ test("the page is indexable and cites the official Amazon pages", () => {
   assert.equal(/gumroad\.com/i.test(buyerFaq), false);
   assert.equal(buyerFaq.includes("class=\"card\""), false);
   assert.match(buyerFaq, /<h3>What exactly is the \$19 kit\?<\/h3>\s*<p>The Amazon \$1M Insurance Readiness Kit is a downloadable ZIP of checklists and templates for Amazon's \$1 million commercial liability certificate\. It does not calculate 2027 fees\. A ZIP with 12 files: a policy-terms checklist that quotes Amazon word for word, a COI pre-submission checker, a category screen, a copy-paste broker email, and a spreadsheet workbook \(\.xlsx\)\. Price: \$19, one-time download\.<\/p>/);
-  assert.match(buyerFaq, /<h3>Is this official Amazon advice\?<\/h3>\s*<p>No\. General guidance, not legal, tax or IT advice\. Not affiliated with or endorsed by Amazon\. This page shows the dated changes we could confirm on Amazon's own pages, and skips the rest\.<\/p>/);
+  assert.match(buyerFaq, /<h3>Is this Amazon's advice\?<\/h3>\s*<p>No\. General guidance, not legal, tax or IT advice\. Not affiliated with or endorsed by Amazon\. This page shows the dated changes we could confirm on Amazon's own pages, and skips the rest\.<\/p>/);
   assert.match(buyerFaq, /<h3>How does delivery work\?<\/h3>\s*<p>Checkout opens on Gumroad, and the ZIP downloads right after payment\.<\/p>/);
   assert.match(buyerFaq, /<h3>Is there a refund on the \$19 kit\?<\/h3>\s*<p>Refunds: within 30 days if a file is corrupt or materially not as described\.<\/p>/);
   assert.match(buyerFaq, /<a href="\/refund-policy.html">Refund Policy<\/a>/);
