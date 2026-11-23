@@ -343,7 +343,10 @@ assert(deadline.indexOf("Amazon Insurance Certificate Checklist: What to Review 
 assert(deadline.indexOf("Can the newer requirement apply below $10,000 in monthly sales?") !== -1, "deadline sales question");
 assert(deadline.indexOf("SAMPLE SCENARIO: FICTIONAL DATA") !== -1, "deadline fictional sample label");
 assert(deadline.indexOf('src="/assets/previews/amazon-coi-kit-preview-1280x720.png"') !== -1, "deadline kit preview");
-assert(html.indexOf("Free Browser Check vs. $19 Readiness Kit") !== -1, "comparison heading");
+assert(html.indexOf("Free Browser Check vs. $19 COI Preparation Kit") !== -1, "comparison heading");
+assert(html.indexOf("Amazon COI Preparation Kit") !== -1, "checkout product name");
+assert(html.indexOf("Readiness Kit") === -1, "no Readiness Kit name");
+assert(html.indexOf("Amazon $1M insurance kit") === -1, "no Amazon $1M insurance kit name");
 assert(html.indexOf("Before you upload your Amazon insurance certificate, here is how to organize the questions you need to ask your broker") !== -1, "demo hook");
 assert(html.indexOf("SAMPLE SCENARIO: FICTIONAL DATA") !== -1, "fictional sample label");
 assert(html.indexOf("PRODUCT DEMONSTRATION: SAMPLE SCENARIO") !== -1, "product demonstration label");
