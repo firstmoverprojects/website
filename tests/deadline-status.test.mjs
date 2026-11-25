@@ -128,8 +128,11 @@ test("detail pages and the finder use the same status wording", () => {
   for (const stale of ["Next: Nov 1, 2026", "Next: Nov 2, 2026", "Next: Nov 3, 2026", "Next: Nov 4, 2026", "Next: Nov 9, 2026", "Next: Nov 10, 2026", "Next: Jan 1, 2027", "Until Jan 31, 2027"]) {
     assert.equal(finder.includes(stale), false, stale);
   }
-  // Finder snapshot as of Nov 20, 2026. finder.js labels the next key date
-  // "Next:" and drops a card once its status is expired.
+  // Finder snapshot as of Nov 30, 2026. finder.js labels the next key date
+  // "Next:" and drops a card once its status is expired. A key date stays
+  // upcoming on its own calendar day, including ZenBusiness on Nov 30.
+  assert.match(finder, /Dates as of Nov 30, 2026\./);
+  assert.match(finder, /"today":"2026-11-30"/);
   assert.match(finder, /Took effect Nov 1/);
   assert.match(finder, /Next: Dec 31, 2026/);
   assert.match(finder, /Expired\. Passed on Nov 19, 2026, 3 p\.m\. ET, what to do now/);
