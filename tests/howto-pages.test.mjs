@@ -11,7 +11,8 @@ const PAGES = [
   {
     file: "deadlines/etsy-listing-photo-requirements.html",
     loc: "https://firstmoverprojects.com/deadlines/etsy-listing-photo-requirements.html",
-    question: "What do Etsy sellers need to know about the unedited listing photo rule?",
+    question: "Etsy listing photo size and requirements: what Etsy Help says",
+    dateModified: "2026-11-25",
     offer: "/tools/etsy-photo-audit-check/",
     product: "https://firstmoverprojects.gumroad.com/l/lnfgc",
     sources: [
