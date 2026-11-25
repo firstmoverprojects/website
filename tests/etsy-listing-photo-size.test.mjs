@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "What is the Etsy thumbnail size and shape?",
-    a: "Etsy crops your first photo into square, portrait and landscape thumbnails in different places on the site. Etsy Help says to use a landscape or square first photo, keep the item centered with space around it, and check it with the thumbnail adjustment tool when you edit the listing."
+    a: "Etsy Help says thumbnails can be cropped to square, portrait, and landscape. Etsy Help says to use a landscape or square first photo, keep the item centered with space around it, and check it with the thumbnail adjustment tool when you edit the listing."
   },
   {
     q: "What file types does Etsy accept for listing photos?",
