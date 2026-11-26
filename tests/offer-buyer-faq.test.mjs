@@ -86,23 +86,40 @@ for (const page of PAGES) {
     assert.equal(faq.includes("\u2014") || faq.includes("\u2013") || faq.includes("&mdash;"), false);
     assert.equal(fit.includes("\u2014") || fit.includes("\u2013") || fit.includes("&mdash;"), false);
 
-    const block = html.match(/<script type="application\/ld\+json" id="buyer-faq-jsonld">([\s\S]*?)<\/script>/);
-    assert.ok(block, "missing buyer FAQ JSON-LD");
-    const data = JSON.parse(block[1]);
-    assert.equal(data["@context"], "https://schema.org");
-    assert.equal(data["@type"], "FAQPage");
-    assert.equal(data.mainEntity.length, visible.length);
-    data.mainEntity.forEach((item, index) => {
-      assert.equal(item["@type"], "Question");
-      assert.equal(item.name, visible[index].q);
-      assert.equal(item.acceptedAnswer["@type"], "Answer");
-      assert.equal(item.acceptedAnswer.text, visible[index].a);
-    });
-
     const pages = jsonBlocks(html).filter((item) => item["@type"] === "FAQPage");
-    assert.equal(pages.length, 2);
-    assert.equal(pages[0].dateModified, "2026-11-10");
-    assert.notEqual(pages[0], data);
+    if (page.rel === "tools/amazon-coi-check/index.html") {
+      const seller = pairs(section(html, "faq"));
+      const visibleAll = visible.concat(seller);
+      assert.equal(pages.length, 1);
+      assert.equal((html.match(/"@type": "FAQPage"/g) || []).length, 1);
+      assert.equal(html.includes('id="buyer-faq-jsonld"'), false);
+      const data = pages[0];
+      assert.equal(data["@context"], "https://schema.org");
+      assert.equal(data.dateModified, "2026-11-26");
+      assert.equal(data.mainEntity.length, visibleAll.length);
+      data.mainEntity.forEach((item, index) => {
+        assert.equal(item["@type"], "Question");
+        assert.equal(item.name, visibleAll[index].q);
+        assert.equal(item.acceptedAnswer["@type"], "Answer");
+        assert.equal(item.acceptedAnswer.text, visibleAll[index].a);
+      });
+    } else {
+      const block = html.match(/<script type="application\/ld\+json" id="buyer-faq-jsonld">([\s\S]*?)<\/script>/);
+      assert.ok(block, "missing buyer FAQ JSON-LD");
+      const data = JSON.parse(block[1]);
+      assert.equal(data["@context"], "https://schema.org");
+      assert.equal(data["@type"], "FAQPage");
+      assert.equal(data.mainEntity.length, visible.length);
+      data.mainEntity.forEach((item, index) => {
+        assert.equal(item["@type"], "Question");
+        assert.equal(item.name, visible[index].q);
+        assert.equal(item.acceptedAnswer["@type"], "Answer");
+        assert.equal(item.acceptedAnswer.text, visible[index].a);
+      });
+      assert.equal(pages.length, 2);
+      assert.equal(pages[0].dateModified, "2026-11-10");
+      assert.notEqual(pages[0], data);
+    }
 
     const hrefs = [...html.matchAll(/\bhref="([^"]*gumroad\.com[^"]*)"/g)].map((match) => match[1]);
     assert.deepEqual(hrefs, page.hrefs);

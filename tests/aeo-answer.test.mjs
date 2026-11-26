@@ -12,7 +12,7 @@ const PAGES = [
   "tools/amazon-coi-check/index.html",
   "tools/etsy-photo-audit-check/index.html"
 ];
-const AMAZON_SENTENCE = "Amazon's November 2 announcement says sellers with products in categories with enhanced safety listing requirements need USD 1 million commercial liability coverage per occurrence and in aggregate, regardless of sales. Paste your certificate text and get a question list to take to your broker before you upload it.";
+const AMAZON_SENTENCE = "Since November 2, 2026, Amazon.com sellers with products in enhanced safety categories need commercial liability insurance of at least USD 1 million per occurrence and in aggregate, at any sales level. Other sellers need it within 30 days of a month over USD 10,000. Paste your certificate text to check it against Amazon's quoted terms before you upload.";
 
 function read(rel) {
   return readFileSync(path.join(ROOT, rel), "utf8");
