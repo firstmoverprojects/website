@@ -106,13 +106,13 @@ test("amazon-coi-check has one FAQPage and its questions match the visible FAQ",
   const requirements = visible.find((item) => item.q === REQUIREMENTS_Q);
   assert.ok(requirements, "requirements question is visible");
   assert.equal(names.filter((name) => name === REQUIREMENTS_Q).length, 1);
-  assert.match(requirements.a, /commercial general, umbrella, or excess liability/);
-  assert.match(requirements.a, /\u201Coccurrence basis\u201D/);
+  assert.match(requirements.a, /^Amazon's November 2 announcement says /);
   assert.match(requirements.a, /at least USD 1 million per occurrence and in aggregate/);
-  assert.match(requirements.a, /products, products\/completed operations and bodily injury/);
-  assert.match(requirements.a, /must not be greater than \$10,000/);
-  assert.match(requirements.a, /listed on your Certificate of Insurance/);
-  assert.match(requirements.a, /Amazon\.com Services LLC and its affiliates and assignees/);
+  assert.match(requirements.a, /regardless of the USD 10,000 monthly threshold/);
+  assert.match(requirements.a, /exceed USD 10,000 in any month needs that coverage within 30 days/);
+  assert.match(requirements.a, /include, but are not limited to, children's products, cosmetic and ingestible products, and lithium battery products/);
+  // Nov 24 rule (eb919694): G200386300 is login-walled, so no terms that only it carries.
+  assert.equal(/additional insured|affiliates and assignees|deductible|occurrence basis|completed operations/i.test(requirements.a), false);
   assert.equal(visible.some((item) => /certificate holder/i.test(item.q)), false);
   assert.equal(/P\.O\. Box|PO Box|410 Terry/i.test(requirements.a), false);
   const sitemap = read("sitemap.xml");
