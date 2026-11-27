@@ -106,8 +106,8 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
     assert.equal(html.includes(phrase), false, phrase);
   }
   html.split("\n").forEach((line, index) => {
-    // IRS publication PDFs are source links, not the retired checklist download.
-    const withoutIrsPdf = line.replace(/https:\/\/www\.irs\.gov\/\S*?\.pdf/gi, "");
+    // The IRS Publication 5903 PDF is a source link, not the retired checklist download.
+    const withoutIrsPdf = line.replace(/https:\/\/www\.irs\.gov\/pub\/irs-pdf\/p5903\.pdf/gi, "");
     if (!/PDF/i.test(withoutIrsPdf)) return;
     assert.match(withoutIrsPdf, /ZIP/, "line " + (index + 1) + " names a PDF without ZIP");
   });
