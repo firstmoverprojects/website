@@ -66,7 +66,7 @@ function loadSale() {
     nodes[id] = { id, hidden };
     return nodes[id];
   }
-  make("sale", false);
+  make("sale", true);
   make("sale-ended", true);
   const sandbox = {
     document: {
@@ -164,13 +164,29 @@ test("each kit states a limit, and the page keeps the house lines", () => {
   assert.match(html, /href="https:\/\/x\.com\/FirstMoverProj">@FirstMoverProj<\/a>/);
 });
 
-test("the sale stays open through 11:59 PM Central and then points at the free checks", () => {
+test("the sale offer is hidden in the HTML and the script shows it only while the code is active", () => {
+  assert.match(html, /<section id="sale" hidden\b/);
+  assert.match(html, /<noscript><p>The Cyber Monday code ends Monday, Nov 30 at 11:59 PM CT\.<\/p><\/noscript>/);
+  const open = html.indexOf('<section id="sale"');
+  const close = html.indexOf("</section>", open);
+  const sale = html.slice(open, close);
+  assert.match(sale, /code CYBER26 takes 25% off the listed price/);
+  for (const kit of KITS) {
+    assert.equal(sale.includes(`id="${kit.id}"`), false, kit.id);
+    assert.equal(sale.includes("gumroad.com"), false, kit.id);
+    assert.ok(html.includes(`id="${kit.id}"`), kit.id);
+  }
+  const checks = html.slice(html.indexOf('id="free-checks"'), open);
+  assert.ok(checks.includes('href="/tools/etsy-photo-audit-check/"'));
+
   const { api, nodes } = loadSale();
   assert.equal(api.END, END_MS);
   assert.equal(api.saleOpen(Date.parse("2026-11-28T12:00:00.000Z")), true);
   assert.equal(api.saleOpen(Date.parse("2026-12-01T05:59:59.000Z")), true);
   assert.equal(api.saleOpen(END_MS), false);
 
+  nodes.sale.hidden = true;
+  nodes["sale-ended"].hidden = true;
   api.apply(Date.parse("2026-11-30T23:59:00-06:00"));
   assert.equal(nodes.sale.hidden, false);
   assert.equal(nodes["sale-ended"].hidden, true);
@@ -178,12 +194,11 @@ test("the sale stays open through 11:59 PM Central and then points at the free c
   api.apply(END_MS);
   assert.equal(nodes.sale.hidden, true);
   assert.equal(nodes["sale-ended"].hidden, false);
-  const sale = html.slice(html.indexOf('id="sale"'), html.indexOf('id="sale-ended"'));
-  assert.match(sale, /code CYBER26 takes 25% off the listed price/);
   const ended = html.slice(html.indexOf('id="sale-ended"'), html.indexOf("</section>", html.indexOf('id="sale-ended"')));
   assert.match(ended, /This sale ended Monday, November 30, 2026 at 11:59 PM Central\./);
   assert.match(ended, /href="#free-checks"/);
   assert.equal(/gumroad\.com/i.test(ended), false);
+  assert.match(html, /Monday, November 30, 2026 at 11:59 PM Central/);
 });
 
 test("the page is in the sitemap", () => {
