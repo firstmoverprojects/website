@@ -51,6 +51,7 @@ function pageSlug(rel) {
   if (rel === "deadlines/index.html") return "deadlines";
   if (rel === "deadlines/finder/index.html") return "deadline-finder";
   if (rel === "games/index.html") return "games";
+  if (rel === "cyber-monday/index.html") return "cyber-monday";
   if (rel === "privacy.html") return "privacy";
   if (rel === "terms.html") return "terms";
   if (rel === "refund-policy.html") return "refund-policy";
