@@ -130,6 +130,14 @@ test("every Gumroad product link carries source, medium, campaign, and content",
       const medium = url.searchParams.get("utm_medium");
       const content = url.searchParams.get("utm_content");
       const campaign = url.searchParams.get("utm_campaign");
+      if (rel === "tools/1099-nec-or-1099-k-check/index.html" && url.pathname.endsWith("/qzkgfo")) {
+        assert.equal(url.searchParams.get("utm_source"), "site", raw);
+        assert.equal(medium, "checker_result", raw);
+        assert.equal(campaign, "1099-nec-check", raw);
+        assert.equal(content === "result-bridge" || content === "paid-kit", true, rel + " " + content);
+        assert.equal(url.searchParams.get("wanted"), "true", raw);
+        continue;
+      }
       const internalKitCampaigns = new Set([
         "fire-to-iris-switch-checklist",
         "amazon-1m-insurance-readiness-kit",

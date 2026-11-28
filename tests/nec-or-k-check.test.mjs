@@ -206,7 +206,8 @@ test("each outcome sets its own checklist offer on the existing $9 product", () 
   assert.equal(html.includes('id="kit-refund"'), false);
   assert.equal(html.includes("Not affiliated with the IRS."), false);
   const slugs = [...html.matchAll(/firstmoverprojects\.gumroad\.com\/l\/([A-Za-z0-9_-]+)/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 0);
+  assert.deepEqual(slugs, ["qzkgfo", "qzkgfo", "qzkgfo"]);
+  assert.equal(html.includes("fire-to-iris-switch-checklist"), false);
 });
 
 test("a no-fit none result keeps the backup withholding exception in the visible lead", () => {

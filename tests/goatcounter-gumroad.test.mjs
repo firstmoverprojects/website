@@ -184,7 +184,18 @@ test("tracking pages load the test-exclude helper before count.js", () => {
       assert.equal(html.split('src="https://gc.zgo.at/count.js"').length - 1, 0, rel);
       continue;
     }
-    assert.equal(comparableHelper(html), comparableHelper(read("tools/amazon-coi-check/index.html")), rel);
+    const amazonHelper = comparableHelper(read("tools/amazon-coi-check/index.html"));
+    const mine = comparableHelper(html);
+    const normalized = mine.replace(
+      /"lnfgc": "click-etsy-kit",\n"qzkgfo": "click-workbook-kit"/,
+      '"lnfgc": "click-etsy-kit"'
+    );
+    assert.equal(normalized, amazonHelper, rel);
+    if (rel === "tools/1099-nec-or-1099-k-check/index.html") {
+      assert.match(mine, /"qzkgfo": "click-workbook-kit"/);
+    } else {
+      assert.equal(mine.includes('"qzkgfo"'), false, rel);
+    }
     const helperAt = html.indexOf("function trackGumroadClick");
     const countAt = html.indexOf(COUNT);
     assert.ok(helperAt !== -1 && countAt !== -1 && helperAt < countAt, rel);

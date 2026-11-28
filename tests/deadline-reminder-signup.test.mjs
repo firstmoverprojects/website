@@ -183,7 +183,15 @@ test("each tool result has one accessible reminder form on the existing list", (
       assert.equal(kitClicks.length, 0, page.rel + " kit buttons " + kitClicks.length);
       assert.equal(html.includes("fetwsm"), false, page.rel);
       assert.equal(html.includes('id="kit-result"'), false, page.rel);
-    } else if (page.rel === "tools/fire-to-iris-check/index.html" || page.rel === "tools/1099-nec-or-1099-k-check/index.html") {
+    } else if (page.rel === "tools/1099-nec-or-1099-k-check/index.html") {
+      assert.equal(kitClicks.length, 2, page.rel + " kit buttons " + kitClicks.length);
+      assert.equal(html.includes("gumroad.com/l/" + "fire-to-iris-switch-checklist"), false, page.rel);
+      const decoded = kitClicks.map((tag) => tag.replace(/&amp;/g, "&")).join("\n");
+      assert.match(decoded, /data-goatcounter-click="cta\/1099-result-workbook"/);
+      assert.match(decoded, /data-goatcounter-click="cta\/1099-paidkit-workbook"/);
+      assert.match(decoded, /utm_content=result-bridge/);
+      assert.match(decoded, /utm_content=paid-kit/);
+    } else if (page.rel === "tools/fire-to-iris-check/index.html") {
       assert.equal(kitClicks.length, 0, page.rel + " kit buttons " + kitClicks.length);
       assert.equal(html.includes("gumroad.com/l/" + "fire-to-iris-switch-checklist"), false, page.rel);
     } else {

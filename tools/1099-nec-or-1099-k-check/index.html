@@ -44,12 +44,17 @@ button.sec{background:#e4e8ee;color:#1b1f24}
 a.btn{display:inline-block;max-width:100%;box-sizing:border-box;font-weight:700;line-height:1.3;text-decoration:none;background:#0055ff;color:#fff;padding:12px 18px;border-radius:8px;margin:12px 0 0}
 a.btn:hover{background:#0044cc;color:#fff}
 a{color:#0055ff}
-#result-cta h2,#result-cta h3,#result-cta .next-steps,#result-cta .date-list,#result-cta .disclaimer,#result-cta #result-deadline{color:#071b31}
+#result-cta h2,#result-cta h3,#result-cta .next-steps,#result-cta .date-list,#result-cta .disclaimer,#result-cta #result-deadline,#result-cta .thanks,#result-cta .next-step-invite,#result-cta .cant-line{color:#071b31}
 #result-cta h3{font-size:1rem;margin:1em 0 .3em}
 .next-steps,.date-list{margin:.2em 0 .6em;padding-left:1.25em}
 .next-steps li,.date-list li{margin:8px 0}
-.disclaimer{font-weight:700;margin:12px 0 0}
-#kit-top-free[hidden]{display:none !important}
+.disclaimer,.thanks{font-weight:700;margin:12px 0 0}
+.cant-line{font-weight:700;margin:.4em 0 0}
+#kit-top-free[hidden],#result-bridge[hidden]{display:none !important}
+.result-bridge{box-sizing:border-box;max-width:100%;margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;overflow-wrap:anywhere}
+.result-bridge p{margin:.4em 0;max-width:100%;overflow-wrap:anywhere}
+#result-bridge-link,#paid-kit-link{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:100%;min-height:48px;margin:8px 0 0;padding:12px;background:#0055ff;color:#fff;font-weight:800;line-height:1.3;text-align:center;text-decoration:none;border-radius:8px;white-space:normal;overflow-wrap:anywhere}
+#result-bridge-link:hover,#result-bridge-link:focus,#paid-kit-link:hover,#paid-kit-link:focus{background:#0044cc;color:#fff}
 a.free-next{display:inline-block;max-width:100%;box-sizing:border-box;min-height:44px;padding:12px 0;color:#0055ff;font-weight:700;line-height:1.3;text-decoration:underline;white-space:normal;overflow-wrap:anywhere}
 #results,#result-cta{overflow-wrap:anywhere;max-width:100%}
 a:focus,button:focus,textarea:focus,input:focus{outline:3px solid #1f5fbf;outline-offset:2px}
@@ -85,9 +90,10 @@ a.runway-pill:hover,a.runway-pill:focus{background:#0c1520;color:#00d8ff !import
 .follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;box-sizing:border-box}
 .follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
 .follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-block;padding:12px 14px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.follow-tiktok,.follow-email,.follow-x{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-block;padding:12px 14px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere;min-height:44px}
 .follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
-.follow-tiktok:hover,.follow-tiktok:focus{color:#00d8ff !important;outline:3px solid #00d8ff;outline-offset:2px}
+.follow-tiktok:hover,.follow-tiktok:focus,.follow-x:hover,.follow-x:focus{color:#00d8ff !important;outline:3px solid #00d8ff;outline-offset:2px}
+.follow-x{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
 .follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
 .follow-email:hover,.follow-email:focus{background:#16a34a;color:#01060b !important;outline:3px solid #00d8ff;outline-offset:2px}
 
@@ -108,7 +114,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.input
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.input--hidden),select,button{min-height:44px}
 nav a,.site-nav a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:8px 6px}
 label:has(> input[type="checkbox"]),label:has(> input[type="radio"]){min-height:44px;box-sizing:border-box}
-.follow-tiktok,.follow-email,a.btn,a.btn-buy-now,a.btn-email-cap{box-sizing:border-box;min-height:44px}
+.follow-tiktok,.follow-email,.follow-x,a.btn,a.btn-buy-now,a.btn-email-cap{box-sizing:border-box;min-height:44px}
 picture:has(> img){display:block;max-width:100%}
 
 fieldset{border:1px solid #dde1e6;border-radius:8px;margin:12px 0;padding:8px 12px 12px;min-width:0}
@@ -198,6 +204,27 @@ legend{font-weight:700;padding:0 6px}
   "browserRequirements": "The questions and answer key are readable without JavaScript. JavaScript fills in one result."
 }
 </script>
+<script type="application/ld+json" id="product-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "$19 income, expense and contractor workbook",
+  "description": "Excel file, opens in Google Sheets. Tabs: income, expenses, profit and loss, contractor payments, receipt log, month-end handoff. Set up for 2026.",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://firstmoverprojects.gumroad.com/l/qzkgfo",
+    "price": 19,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "First Mover Projects",
+      "url": "https://firstmoverprojects.com/"
+    }
+  },
+  "image": "https://firstmoverprojects.com/assets/previews/income-expense-workbook-preview-1280x720.png"
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -278,16 +305,23 @@ legend{font-weight:700;padding:0 6px}
 <h2 id="result-problem"></h2>
 <p id="result-federal-note" hidden>This covers the federal rule only. Some states still have lower 1099 thresholds; check your state tax agency.</p>
 <ol class="next-steps" id="next-steps"></ol>
+<div id="result-bridge" class="result-bridge" hidden>
+<p>Keep one list of who you paid. If you paid contractors in 2026, our $19 workbook has a contractor tab: who you paid, whether a W-9 is on file, and year-to-date totals, with a flag at the $2,000 line.</p>
+<p><a id="result-bridge-link" target="_blank" data-goatcounter-click="cta/1099-result-workbook" data-goatcounter-title="1099 result workbook" href="https://firstmoverprojects.gumroad.com/l/qzkgfo?wanted=true&amp;utm_source=site&amp;utm_medium=checker_result&amp;utm_campaign=1099-nec-check&amp;utm_content=result-bridge" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">See the $19 workbook</a></p>
+<p id="result-bridge-cant" class="cant-line">It does not file forms or decide what you owe. Ask your tax preparer.</p>
+</div>
 <p class="disclaimer">General guidance, not legal, tax or IT advice.</p>
 <p id="result-irs">Not affiliated with or endorsed by the IRS.</p>
+<p class="next-step-invite">Or <a href="/deadlines/#signup">get the free weekly deadline email</a>. <a href="/tools/fire-to-iris-check/">Open the free FIRE to IRIS check</a>.</p>
 <div class="follow-bar" role="region" aria-label="Save and follow for 60-second deadline alerts">
 <p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
 <div class="follow-bar-actions">
 <a class="follow-tiktok" data-tool-slug="1099-nec-or-1099-k-check" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-x" target="_blank" rel="noopener" href="https://x.com/FirstMoverProj?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @FirstMoverProj on X for the next deadline</a>
 <a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
 </div>
 </div>
-<p>Or <a href="/deadlines/#signup">get the free weekly deadline email</a>. <a href="/tools/fire-to-iris-check/">Open the free FIRE to IRIS check</a>.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
 </div>
 <section class="deadline-reminder" id="signup" aria-labelledby="deadline-reminder-h">
 <h2 id="deadline-reminder-h">Get a reminder before this deadline</h2>
@@ -326,6 +360,11 @@ legend{font-weight:700;padding:0 6px}
 <p class="fmp-powered">Powered by <a href="https://firstmoverprojects.com/">First Mover Projects</a></p>
 
 <section class="card" id="paid-kit">
+<p>Optional: $19 income, expense and contractor workbook. Excel file, opens in Google Sheets. Tabs: income, expenses, profit and loss, contractor payments, receipt log, month-end handoff. Set up for 2026.</p>
+<p id="paid-kit-cant" class="cant-line">What it can do: keep your numbers in one place and flag contractors who reach your threshold cell. What it can't do: file a 1099, give tax advice, or promise you owe nothing.</p>
+<p><a id="paid-kit-link" target="_blank" data-goatcounter-click="cta/1099-paidkit-workbook" data-goatcounter-title="1099 paid kit workbook" href="https://firstmoverprojects.gumroad.com/l/qzkgfo?wanted=true&amp;utm_source=site&amp;utm_medium=checker_result&amp;utm_campaign=1099-nec-check&amp;utm_content=paid-kit" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">See the $19 workbook</a></p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<p>Get next week's deadlines by email (free): <a href="#signup">Sign up</a></p>
 <p id="kit-footer-free"><a class="free-next" id="kit-footer-free-link" data-goatcounter-click="cta/1099-footer-free-fire" href="/tools/fire-to-iris-check/">Open the free FIRE to IRIS check</a></p>
 <p>General guidance, not legal, tax or IT advice.</p>
 <p>Not affiliated with or endorsed by the IRS.</p>
@@ -333,6 +372,7 @@ legend{font-weight:700;padding:0 6px}
 <p class="follow-bar-title">Save &amp; Follow for 60-Second Deadline Alerts</p>
 <div class="follow-bar-actions">
 <a class="follow-tiktok" data-tool-slug="1099-nec-or-1099-k-check" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-x" target="_blank" rel="noopener" href="https://x.com/FirstMoverProj?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @FirstMoverProj on X for the next deadline</a>
 <a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
 </div>
 </div>
@@ -550,6 +590,10 @@ function offerFor(id) {
   return OFFERS[id] || OFFERS.unsure;
 }
 
+function workbookBridge(id) {
+  return id === "nec" || id === "mixed";
+}
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -582,6 +626,8 @@ function render() {
   }
   var offer = offerFor(result.id);
   setTopOffer(offer.nofit);
+  var bridge = byId("result-bridge");
+  if (bridge) bridge.hidden = !workbookBridge(result.id);
   box.hidden = false;
   box.setAttribute("data-cta", offer.nofit ? "nofit" : "buy");
   if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -594,6 +640,7 @@ window.FMP_1099 = {
   OFFERS: OFFERS,
   decide: decide,
   offerFor: offerFor,
+  workbookBridge: workbookBridge,
   render: render
 };
 
@@ -607,7 +654,8 @@ if (go && go.addEventListener) go.addEventListener("click", render);
   var testVisit = /(?:^|[?&])(?:fmp_test=1|utm_source=fmp_test_exclude)(?:&|$)/.test(q);
   var kitClickBySlug = {
     "amazon-1m-insurance-readiness-kit": "click-amazon-kit",
-    "lnfgc": "click-etsy-kit"
+    "lnfgc": "click-etsy-kit",
+    "qzkgfo": "click-workbook-kit"
   };
   function prefixExcludedClick(ev) {
     var node = ev.target && ev.target.closest ? ev.target.closest("[data-goatcounter-click]") : null;

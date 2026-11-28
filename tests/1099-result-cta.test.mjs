@@ -419,7 +419,9 @@ test("all five outcomes set the lead, button, utm, and no-fit chrome", async () 
   const closedText = await closed.locator("body").innerText();
   assert.equal(closedText.includes(FIRE_ENDED), true);
   assert.equal(closedText.includes(IRIS_GUIDANCE), true);
-  assert.equal(await closed.locator("a[href*='gumroad.com']:visible").count(), 0);
+  assert.equal(await closed.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0);
+  assert.equal(await closed.locator("a[href*='qzkgfo']:visible").count(), 1);
+  assert.equal(await closed.locator("#result-bridge").isVisible(), false);
   assert.equal(await closed.evaluate(() => window.FMP_FIRE_KIT_KEEP_SELLING), false);
   assert.equal(await closed.locator("#deadline-reminder-h").innerText(), "The FIRE deadline has passed. Get the weekly email for the next deadline");
   assert.equal(await closed.locator("#deadline-reminder-submit").innerText(), "Get the weekly deadline email");
@@ -449,6 +451,8 @@ test("all five outcomes set the lead, button, utm, and no-fit chrome", async () 
         topFree: shown(document.getElementById("kit-top-free")),
         stickyVisible: shown(sticky),
         stickyText: sticky ? document.getElementById("kit-sticky-link").textContent : "",
+        fireKit: [...document.querySelectorAll("a[href*='fire-to-iris-switch-checklist']")].filter(shown).length,
+        bridgeShown: shown(document.getElementById("result-bridge")),
         gumroad: [...document.querySelectorAll("a[href*='gumroad.com']")].filter(shown).length
       };
     });
@@ -458,7 +462,9 @@ test("all five outcomes set the lead, button, utm, and no-fit chrome", async () 
     assert.equal(state.linkVisible, false, item.key);
     assert.equal(state.refundVisible, false, item.key);
     assert.equal(state.topPaid, false, item.key);
-    assert.equal(state.gumroad, 0, item.key);
+    assert.equal(state.fireKit, 0, item.key);
+    assert.equal(state.bridgeShown, item.key === "nec" || item.key === "split", item.key);
+    assert.equal(state.gumroad, state.bridgeShown ? 2 : 1, item.key);
     if (item.nofit) {
       assert.equal(state.topFree, true, item.key);
     } else {
