@@ -109,16 +109,19 @@ for (const page of PAGES) {
       const data = JSON.parse(block[1]);
       assert.equal(data["@context"], "https://schema.org");
       assert.equal(data["@type"], "FAQPage");
-      assert.equal(data.mainEntity.length, visible.length);
+      assert.equal(pages.length, 1);
+      assert.equal((html.match(/"@type": "FAQPage"/g) || []).length, 1);
+      assert.equal(data.dateModified, "2026-11-28");
+      assert.deepEqual(pages[0], data);
+      const toolFaq = pairs(section(html, "faq"));
+      const visibleAll = toolFaq.concat(visible);
+      assert.equal(data.mainEntity.length, visibleAll.length);
       data.mainEntity.forEach((item, index) => {
         assert.equal(item["@type"], "Question");
-        assert.equal(item.name, visible[index].q);
+        assert.equal(item.name, visibleAll[index].q);
         assert.equal(item.acceptedAnswer["@type"], "Answer");
-        assert.equal(item.acceptedAnswer.text, visible[index].a);
+        assert.equal(item.acceptedAnswer.text, visibleAll[index].a);
       });
-      assert.equal(pages.length, 2);
-      assert.equal(pages[0].dateModified, "2026-11-10");
-      assert.notEqual(pages[0], data);
     }
 
     const hrefs = [...html.matchAll(/\bhref="([^"]*gumroad\.com[^"]*)"/g)].map((match) => match[1]);

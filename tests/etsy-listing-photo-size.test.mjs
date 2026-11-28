@@ -23,6 +23,14 @@ const FAQS = [
     a: "Etsy Help says thumbnails can be cropped to square, portrait, and landscape. Etsy Help says to use a landscape or square first photo, keep the item centered with space around it, and check it with the thumbnail adjustment tool when you edit the listing."
   },
   {
+    q: "What aspect ratio should Etsy listing photos be?",
+    a: "Etsy Help does not name one ratio. It says your first photo should be landscape or square so the center of the photo shows in the cropped thumbnails, and it recommends at least 2000 pixels wide and tall."
+  },
+  {
+    q: "What is the Etsy listing photo size in inches?",
+    a: "Etsy Help gives photo sizes in pixels, not inches. It recommends at least 2000 pixels wide and tall, and at least 635 pixels wide and tall for the first photo."
+  },
+  {
     q: "What file types does Etsy accept for listing photos?",
     a: "Etsy Help lists .jpg, .gif, .png, .svg and .heic. Animated .gif and transparent .png files are not supported, and transparent parts show as black."
   }
@@ -68,13 +76,13 @@ test("guide title, H1, and Article headline use the size wording", () => {
   const article = nodes.find((node) => node["@type"] === "Article");
   assert.ok(article);
   assert.equal(article.headline, H1);
-  assert.equal(article.dateModified, "2026-11-25");
+  assert.equal(article.dateModified, "2026-11-28");
   const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList");
   const last = crumbs.itemListElement[crumbs.itemListElement.length - 1];
   assert.equal(last.name, H1);
 });
 
-test("the three size FAQs match in the visible HTML and the one FAQPage block", () => {
+test("the size, ratio, and inches FAQs match in the visible HTML and the one FAQPage block", () => {
   const html = read(GUIDE);
   const blocks = jsonLdBlocks(html);
   const faqPages = blocks.flatMap(typedNodes).filter((node) => node["@type"] === "FAQPage");
@@ -98,7 +106,7 @@ test("the guide and the checker link to each other and keep the house line", () 
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}"`));
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}">Check your listings free.</a>`));
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}">Free Etsy listing photo check</a>`));
-  assert.match(tool, new RegExp(`<a href="${exact(GUIDE_HREF)}">Etsy photo size and requirements, explained</a>`));
+  assert.match(tool, new RegExp(`<a href="${exact(GUIDE_HREF)}">Etsy listing photo size and requirements</a>`));
   assert.equal(tool.includes(`${GUIDE_HREF}?`), false);
   assert.equal(tool.includes(`${GUIDE_HREF}&`), false);
   assert.equal(guide.includes(HOUSE), true);
@@ -106,6 +114,6 @@ test("the guide and the checker link to each other and keep the house line", () 
   for (const html of [guide, tool]) {
     for (const pattern of BANNED) assert.equal(pattern.test(html), false, pattern);
   }
-  assert.equal(tool.includes("<title>Etsy Real-Photo and Listing Audit Check (Free in Browser)</title>"), true);
-  assert.equal(tool.includes("<h1>Etsy Real-Photo &amp; Listing Audit Check</h1>"), true);
+  assert.equal(tool.includes("<title>Etsy Unedited Photo Rule Check (Free, in Your Browser)</title>"), true);
+  assert.equal(tool.includes("<h1>Etsy unedited photo rule check: free listing audit</h1>"), true);
 });
