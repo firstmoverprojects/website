@@ -38,7 +38,7 @@ const PAGES = [
     route: "/tools/etsy-photo-audit-check/",
     slug: "lnfgc",
     phrases: [
-      { label: "what the page is", source: "Real-Photo" },
+      { label: "what the page is", source: "unedited photo rule" },
       { label: "what the kit is", source: "downloadable kit" },
       { label: "what is in the kit", source: "PDF" },
       { label: "listing sheet", source: "CSV" },
