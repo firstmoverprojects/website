@@ -36,6 +36,12 @@ const KITS = [
     slug: "windows-server-2016-end-of-support-kit",
     price: 19,
     name: "Windows Server 2016 planning checklist"
+  },
+  {
+    id: "kit-crm",
+    slug: "itdkk",
+    price: 19,
+    name: "Contact Collision Checker: Offline CSV Review Tool"
   }
 ];
 
@@ -118,9 +124,9 @@ test("free checks link to tool pages and skip the frozen COI and FIRE pages", ()
   }
 });
 
-test("the four found kits use the repo link and the repo price", () => {
+test("the five kits use the repo link and the repo price", () => {
   const data = JSON.parse(html.match(/<script type="application\/ld\+json" id="product-jsonld">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(data["@graph"].length, 4);
+  assert.equal(data["@graph"].length, 5);
   for (const kit of KITS) {
     const card = article(kit.id);
     assert.ok(card.includes(kit.name), kit.id);
@@ -139,12 +145,11 @@ test("the four found kits use the repo link and the repo price", () => {
   assert.match(article("kit-ws2016"), new RegExp(WS_DATE.replace(/[()]/g, "\\$&")));
 });
 
-test("the CRM kit is a TODO with no invented checkout link", () => {
+test("the CRM card is the $19 duplicate-contacts CSV check and the TODO is gone", () => {
   const card = article("kit-crm");
-  assert.match(card, /TODO: no Gumroad link or price for a CRM kit was found/);
-  assert.equal(/gumroad\.com/i.test(card), false);
-  assert.equal(/\$\d/.test(card), false);
-  assert.equal(html.includes("itdkk"), false);
+  assert.match(card, /It checks a CSV export of your contacts for duplicates\. It doesn't change your CRM\./);
+  assert.equal(html.includes("TODO"), false);
+  assert.equal(article("kit-1099").includes("helps you prepare for 1099-NEC"), false);
 });
 
 test("each kit states a limit, and the page keeps the house lines", () => {
@@ -152,6 +157,7 @@ test("each kit states a limit, and the page keeps the house lines", () => {
   assert.match(article("kit-1099"), /cannot file Form 1099-NEC or Form 1099-K/);
   assert.match(article("kit-inventory"), /cannot count the shelves/);
   assert.match(article("kit-ws2016"), /cannot upgrade a server/);
+  assert.match(article("kit-crm"), /doesn't change your CRM/);
   assert.match(html, /General guidance, not legal, tax or IT advice\./);
   assert.match(html, /Not affiliated with or endorsed by Etsy, Microsoft, Amazon, OpenAI, Atlassian, or the IRS\./);
   assert.ok(html.includes(THANKS));
