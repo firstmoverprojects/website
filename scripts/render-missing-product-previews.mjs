@@ -113,7 +113,7 @@ const products = [
     stem: "windows-server-2016-checklist-preview",
     kicker: "Planning checklist",
     name: "Windows Server 2016 planning checklist",
-    description: "A planning sheet for Jan 12, 2027, the extended support end date Microsoft lists for Windows Server 2016.",
+    description: "A planning sheet for January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016.",
     price: "$19",
     accent: "#1e3a5f",
     wash: "#f1f5f9",
@@ -341,6 +341,10 @@ function sheetHtml(items) {
 </html>`;
 }
 
+const onlyStem = process.env.PREVIEW_STEM || "";
+const selected = onlyStem ? products.filter((product) => product.stem === onlyStem) : products;
+if (onlyStem && selected.length === 0) throw new Error(`No preview named ${onlyStem}`);
+
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || "/usr/local/bin/google-chrome",
   headless: true,
@@ -353,7 +357,7 @@ const page = await browser.newPage({
 });
 
 const rendered = [];
-for (const product of products) {
+for (const product of selected) {
   await page.setContent(cardHtml(product), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const fontOk = await page.evaluate(() => document.fonts.check("16px Inter"));
@@ -389,14 +393,16 @@ for (const product of products) {
   console.log("Wrote", png);
 }
 
-mkdirSync(sheetDir, { recursive: true });
-const sheetPath = path.join(sheetDir, "product-preview-contact-sheet.png");
-await page.setViewportSize({ width: 1680, height: 1200 });
-await page.setContent(sheetHtml(rendered), { waitUntil: "load" });
-await page.evaluate(() => document.fonts.ready);
-const sheetHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-await page.setViewportSize({ width: 1680, height: sheetHeight });
-await page.screenshot({ path: sheetPath, type: "png", fullPage: true });
-console.log("Wrote", sheetPath);
+if (!onlyStem) {
+  mkdirSync(sheetDir, { recursive: true });
+  const sheetPath = path.join(sheetDir, "product-preview-contact-sheet.png");
+  await page.setViewportSize({ width: 1680, height: 1200 });
+  await page.setContent(sheetHtml(rendered), { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  const sheetHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 1680, height: sheetHeight });
+  await page.screenshot({ path: sheetPath, type: "png", fullPage: true });
+  console.log("Wrote", sheetPath);
+}
 
 await browser.close();

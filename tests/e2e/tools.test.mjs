@@ -308,7 +308,7 @@ test("Texas nonprofit reinstatement states no filing fee", async () => {
   });
 });
 
-test("Windows Server 2016 standard edition has 63 days until January 12, 2027", async () => {
+test("Windows Server 2016 standard edition has 64 days until January 13, 2027", async () => {
   await check("/tools/windows-server-2016-check/", async (page) => {
     await assertLive(page, "#results");
     await pick(page, "run", "yes");
@@ -318,11 +318,11 @@ test("Windows Server 2016 standard edition has 63 days until January 12, 2027", 
     await page.locator("#ws-go").click();
     assert.equal(
       await page.locator("#ws-days").innerText(),
-      "Days left until Jan 12, 2027 (America/Chicago): 63."
+      "Days left until January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12) (America/Chicago): 64."
     );
     const plain = await page.locator("#ws-plain").innerText();
     assert.match(plain, /Path to look at: upgrade in place/);
-    assert.match(plain, /extended support end date for Windows Server 2016 as 2027-01-12/);
+    assert.match(plain, /January 13, 2027 \(Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12\)/);
     assert.equal(await page.locator("#ws-kit").isVisible(), true);
   });
 });
