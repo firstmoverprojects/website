@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const PAGE = path.join(ROOT, "tools/etsy-photo-audit-check/index.html");
 const html = readFileSync(PAGE, "utf8");
 
-const LIMITS = "What this check can do: walk you through Etsy's unedited photo rule, one listing at a time. What it can't do: see your photos, promise Etsy will approve or keep a listing, or promise more views or sales. Etsy decides, and Etsy can change the rule. Not affiliated with Etsy.";
+const LIMITS = "What this check can do: walk you through Etsy's unedited photo rule, one listing at a time. What it can't do: see your photos, promise Etsy will approve or keep a listing, or promise more views or sales. Etsy decides, and Etsy can change the rule. Not affiliated with or endorsed by Etsy.";
 const FOLLOW = "Next step: check your next listing. Follow @FirstMoverProj on X for the next seller deadline.";
 const HOUSE = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
 const X_LINK = '<a href="https://x.com/FirstMoverProj" rel="noopener noreferrer">@FirstMoverProj</a>';
