@@ -188,6 +188,19 @@ test("?embed=1 hides the site nav and keeps the powered-by link and kit button",
       assert.equal(await page.locator("#paid-link, #kit-result, a[href*='fetwsm'], a[href*='gumroad.com']").count(), 0, rel);
       const follow = rel === "tools/print-file-preflight/index.html" ? page.locator(".follow-email").first() : page.locator(".follow-email");
       assert.equal(await follow.isVisible(), true, rel);
+    } else if (rel === "tools/1099-nec-or-1099-k-check/index.html") {
+      assert.equal(await page.locator("#paid-link").isVisible(), false, rel);
+      assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0, rel);
+      assert.equal(await page.locator("a[href*='qzkgfo']:visible").count(), 1, rel);
+      const text = await page.locator("body").innerText();
+      assert.equal(text.includes("FIRE filing ended Nov 19, 2026 at 3 p.m. ET."), true, rel);
+      assert.match(text, /IRIS/, rel);
+      assert.equal(await page.evaluate(() => window.FMP_FIRE_KIT_KEEP_SELLING), false, rel);
+      const early = await open(rel, "?embed=1", BEFORE_CUTOFF);
+      assert.deepEqual(early.errors, [], rel + " before cutoff");
+      assert.equal(await early.page.locator("#paid-link").count(), 0, rel + " before cutoff");
+      assert.equal(await early.page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0, rel + " before cutoff");
+      await early.page.close();
     } else if (fireKit) {
       assert.equal(await page.locator("#paid-link").isVisible(), false, rel);
       assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), 0, rel);
