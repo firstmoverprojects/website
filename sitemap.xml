@@ -206,10 +206,14 @@
   </url>
   <url>
     <loc>https://firstmoverprojects.com/deadlines/windows-server-2016-end-of-support.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://firstmoverprojects.com/tools/print-file-preflight/</loc>
     <lastmod>2026-11-21</lastmod>
+  </url>
+  <url>
+    <loc>https://firstmoverprojects.com/tools/windows-server-2016-check/</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>

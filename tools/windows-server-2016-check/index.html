@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://gc.zgo.at; connect-src https://firstmoverprojects.goatcounter.com; img-src 'self' data: https://firstmoverprojects.goatcounter.com; form-action https://05279842.sibforms.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://firstmoverprojects.com/tools/windows-server-2016-check/">
 <title>Windows Server 2016 check (free, runs in your browser)</title>
-<meta name="description" content="Four questions. This page counts days until Jan 12, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
+<meta name="description" content="Four questions. This page counts days until January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
 <meta property="og:title" content="Windows Server 2016 check (free, runs in your browser)">
-<meta property="og:description" content="Four questions. This page counts days until Jan 12, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
+<meta property="og:description" content="Four questions. This page counts days until January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
 <meta property="og:url" content="https://firstmoverprojects.com/tools/windows-server-2016-check/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Windows Server 2016 check (free, runs in your browser)">
-<meta name="twitter:description" content="Four questions. This page counts days until Jan 12, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
-<!-- UNLISTED: noindex. Do not add this URL to sitemap.xml, tools/index.html, deadlines/feed.xml, deadlines/deadlines.ics, or deadlines/finder/. -->
+<meta name="twitter:description" content="Four questions. This page counts days until January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<!-- Listed in sitemap.xml. Not listed on tools/index.html, deadlines/feed.xml, deadlines/deadlines.ics, or deadlines/finder/. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "dateModified": "2026-10-30",
+  "dateModified": "2026-11-28",
   "mainEntity": [
     {
       "@type": "Question",
       "name": "When does extended support for Windows Server 2016 end?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Microsoft's Windows Server release information lists the extended support end date for Windows Server 2016 as 2027-01-12. The product lifecycle page lists the Extended End Date as 1/13/2027 6:59:59 AM Pacific Time. This page counts days until Jan 12, 2027."
+        "text": "January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12). This page counts days until that date."
       }
     },
     {
@@ -216,7 +217,7 @@ picture {
 <p class="muted site-nav"><a href="/">First Mover Projects</a> · free tool</p>
 <h1>Windows Server 2016 check</h1>
 <p>Four plain questions. They run in this browser. The answers are not saved and are not sent.</p>
-<p>Microsoft's <a href="https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info">Windows Server release information</a> lists the extended support end date for Windows Server 2016 (version 1607) as 2027-01-12. The <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016">product lifecycle page</a> lists the Extended End Date as 1/13/2027 6:59:59 AM Pacific Time (Redmond, WA, USA). This page counts days until Jan 12, 2027.</p>
+<p>Windows Server 2016 (version 1607) extended support ends January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12). This page counts days until that date. <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016">Product lifecycle page</a>. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info">Windows Server release information</a>.</p>
 <p>The lifecycle page says Windows Server 2016 follows the Fixed Lifecycle Policy. The editions listed there are Datacenter, Essentials, MultiPoint Premium, and Standard. The release information row lists Datacenter, Essentials, and Standard.</p>
 <p>Microsoft support for Remote Web Access and remotewebaccess.com ends Jan 12, 2027.</p>
 <p>Microsoft's <a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/windows-server-2016-essentials-end-support">Windows Server 2016 Essentials end of support</a> page says: "Microsoft support for Remote Web Access and remotewebaccess.com as part of Windows Server 2016 Essentials ends on January 12, 2027." That page also says support for Windows Server 2016 Essentials ends on January 12, 2027, and that Windows Server 2016 Essentials is the last version that includes the full classic Windows Server Essentials experience. It lists Remote Web Access (RWA) and the remotewebaccess.com domain and dynamic DNS integration as supported only through January 12, 2027.</p>
@@ -377,7 +378,8 @@ picture {
 (function () {
   "use strict";
 
-  var DEADLINE = "2027-01-12";
+  var DEADLINE = "2027-01-13";
+  var END_LABEL = "January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12)";
   var ESSENTIALS_LINE = "Microsoft support for Remote Web Access and remotewebaccess.com ends Jan 12, 2027.";
   var AFFILIATION = "Not affiliated with or endorsed by Microsoft.";
   var CHECKED = "Checked October 30, 2026.";
@@ -491,13 +493,11 @@ picture {
     }
     var essentials = answers.edition === "essentials" || answers.rwa === "yes";
     var lines = [
-      "Days left until Jan 12, 2027 (America/Chicago): " + days + ".",
-      "Microsoft's Windows Server release information lists the extended support end date for Windows Server 2016 as 2027-01-12.",
-      "The product lifecycle page lists the Extended End Date as 1/13/2027 6:59:59 AM Pacific Time.",
-      "This page counts days until Jan 12, 2027."
+      "Days left until " + END_LABEL + " (America/Chicago): " + days + ".",
+      "This page counts days until " + END_LABEL + "."
     ];
     if (days < 0) {
-      lines.push("Jan 12, 2027 is in the past in America/Chicago. This page does not say what a server will do after that date.");
+      lines.push(END_LABEL + " is in the past in America/Chicago. This page does not say what a server will do after that date.");
     }
     if (essentials) lines.push(ESSENTIALS_LINE);
     lines = lines.concat(pathBlock(path));
@@ -556,13 +556,14 @@ picture {
     lead.hidden = true;
     lead.textContent = "";
     daysEl.hidden = false;
-    daysEl.textContent = "Days left until Jan 12, 2027 (America/Chicago): " + result.days + ".";
+    daysEl.textContent = "Days left until " + END_LABEL + " (America/Chicago): " + result.days + ".";
     plain.hidden = false;
     plain.textContent = result.text;
   }
 
   var api = {
     DEADLINE: DEADLINE,
+    END_LABEL: END_LABEL,
     ESSENTIALS_LINE: ESSENTIALS_LINE,
     AFFILIATION: AFFILIATION,
     CHECKED: CHECKED,

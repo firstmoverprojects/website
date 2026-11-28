@@ -47,6 +47,8 @@ function load() {
 
 var api = load();
 var ESSENTIALS = "Microsoft support for Remote Web Access and remotewebaccess.com ends Jan 12, 2027.";
+var END_LABEL = "January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12)";
+var HOUSE = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
 var BANNED = [
   { re: /\bdies\b/i, name: "dies" },
   { re: /stops working/i, name: "stops working" },
@@ -83,7 +85,7 @@ function utcDays(ymd) {
     var p = s.split("-");
     return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   }
-  return Math.round((utc("2027-01-12") - utc(ymd)) / 86400000);
+  return Math.round((utc("2027-01-13") - utc(ymd)) / 86400000);
 }
 
 function expectedPath(a) {
@@ -116,24 +118,26 @@ samples.forEach(function (row) {
   assertEq(ymd, row[1], "Chicago date " + row[0]);
   assertEq(days, utcDays(row[1]), "days left on " + row[1] + " (" + row[0] + ")");
 });
-assertEq(api.daysLeft(new Date("2027-01-12T18:00:00Z")), 0, "on Jan 12, 2027 days left is 0");
-assert(api.daysLeft(new Date("2027-01-13T18:00:00Z")) < 0, "after Jan 12, 2027 days left is negative");
-assertEq(api.daysUntil("2027-01-12", new Date("2027-01-12T06:30:00Z")), 0, "daysUntil on the end date");
-assertEq(api.daysUntil("2027-01-12", new Date("2027-01-13T06:30:00Z")), -1, "daysUntil the day after");
+assertEq(api.DEADLINE, "2027-01-13", "day count uses the lifecycle calendar date");
+assertEq(api.END_LABEL, END_LABEL, "plain end-date label");
+assertEq(api.daysLeft(new Date("2027-01-13T18:00:00Z")), 0, "on January 13, 2027 days left is 0");
+assert(api.daysLeft(new Date("2027-01-14T18:00:00Z")) < 0, "after January 13, 2027 days left is negative");
+assertEq(api.daysUntil("2027-01-13", new Date("2027-01-13T06:30:00Z")), 0, "daysUntil on the end date");
+assertEq(api.daysUntil("2027-01-13", new Date("2027-01-14T06:30:00Z")), -1, "daysUntil the day after");
 
 var onDay = api.buildResult(
   { run: "yes", edition: "standard", rwa: "no", count: "1" },
-  new Date("2027-01-12T18:00:00Z")
-);
-assertEq(onDay.days, 0, "result days on Jan 12");
-assert(onDay.text.indexOf("Days left until Jan 12, 2027 (America/Chicago): 0.") !== -1, "on-date line");
-var after = api.buildResult(
-  { run: "yes", edition: "standard", rwa: "no", count: "1" },
   new Date("2027-01-13T18:00:00Z")
 );
-assertEq(after.days, -1, "result days after Jan 12");
-assert(after.text.indexOf("Days left until Jan 12, 2027 (America/Chicago): -1.") !== -1, "after-date line");
-assert(after.text.indexOf("Jan 12, 2027 is in the past in America/Chicago.") !== -1, "past note");
+assertEq(onDay.days, 0, "result days on January 13");
+assert(onDay.text.indexOf("Days left until " + END_LABEL + " (America/Chicago): 0.") !== -1, "on-date line");
+var after = api.buildResult(
+  { run: "yes", edition: "standard", rwa: "no", count: "1" },
+  new Date("2027-01-14T18:00:00Z")
+);
+assertEq(after.days, -1, "result days after January 13");
+assert(after.text.indexOf("Days left until " + END_LABEL + " (America/Chicago): -1.") !== -1, "after-date line");
+assert(after.text.indexOf(END_LABEL + " is in the past in America/Chicago.") !== -1, "past note");
 
 console.log("every answer path");
 var runs = ["yes", "no", "unsure"];
@@ -155,7 +159,7 @@ runs.forEach(function (run) {
         assertEq(result.path, want, "path " + label);
         assertEq(result.complete, true, "complete " + label);
         assertEq(result.days, utcDays("2026-10-30"), "days " + label);
-        assert(result.text.indexOf("Days left until Jan 12, 2027 (America/Chicago): " + result.days + ".") !== -1, "days line " + label);
+        assert(result.text.indexOf("Days left until " + END_LABEL + " (America/Chicago): " + result.days + ".") !== -1, "days line " + label);
         assert(result.text.indexOf(api.AFFILIATION) !== -1, "affiliation " + label);
         assert(result.text.indexOf(api.CHECKED) !== -1, "checked line " + label);
         var wantEssentials = edition === "essentials" || rwa === "yes";
@@ -186,18 +190,20 @@ assertEq(incomplete.path, "", "missing count has no path");
 assertEq(api.pathFor(null), "", "null answers have no path");
 
 console.log("page facts and unlisted");
-assert(html.indexOf('<meta name="robots" content="noindex">') !== -1, "meta robots noindex");
+assert(html.indexOf('name="robots" content="noindex"') === -1, "page is indexable");
 assert(html.indexOf(ESSENTIALS) !== -1, "page has the Essentials sentence");
 assert(html.indexOf("Not affiliated with or endorsed by Microsoft.") !== -1, "affiliation line");
 assert(html.indexOf("Checked October 30, 2026.") !== -1, "checked line");
-assert(html.indexOf("Thanks for your time. If this isn't right for you, please share it with someone it could help.") !== -1, "thanks line near the Brevo form");
-assert(html.indexOf("Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>\n<form id=\"sib-form\"") !== -1, "thanks line sits directly above the Brevo form");
+assert(html.indexOf(HOUSE) !== -1, "thanks line near the Brevo form");
+assert(html.indexOf(HOUSE + "</p>\n<form id=\"sib-form\"") !== -1, "thanks line sits directly above the Brevo form");
 assert(html.indexOf('name="SIGNUP_SOURCE" value="ws2016"') !== -1, "hidden SIGNUP_SOURCE=ws2016");
 assert(html.split('<input type="hidden" name="SIGNUP_SOURCE" value="ws2016">').length - 1 === 1, "one hidden SIGNUP_SOURCE input");
 assert(html.indexOf('id="sib-form"') !== -1, "Brevo form id");
 assert(html.indexOf("https://05279842.sibforms.com/serve/") !== -1, "Brevo form action");
-assert(html.indexOf("2027-01-12") !== -1, "release-info date on the page");
-assert(html.indexOf("1/13/2027 6:59:59 AM") !== -1, "lifecycle timestamp on the page");
+assert(html.indexOf("January 12-13, 2027") !== -1, "meta uses January 12-13, 2027");
+assert(html.indexOf(END_LABEL) !== -1, "plain end date on the page");
+assert(html.indexOf("counts days until Jan 12, 2027") === -1, "page does not count to a single Jan 12");
+assert(html.indexOf('var DEADLINE = "2027-01-13";') !== -1, "deadline constant is January 13");
 assert(html.indexOf("https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016") !== -1, "lifecycle URL");
 assert(html.indexOf("https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info") !== -1, "release info URL");
 assert(html.indexOf("https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/windows-server-2016-essentials-end-support") !== -1, "Essentials URL");
@@ -238,9 +244,14 @@ var unlisted = [
 ];
 unlisted.forEach(function (row) {
   var body = fs.readFileSync(row[1], "utf8");
+  if (row[0] === "sitemap.xml") {
+    assert(body.indexOf("https://firstmoverprojects.com/tools/windows-server-2016-check/") !== -1, "checker URL listed in sitemap.xml");
+    assert(body.indexOf("Windows Server 2016") === -1, "sitemap lists the URL without the product name");
+    return;
+  }
   assert(body.indexOf("windows-server-2016-check") === -1, "checker URL not listed in " + row[0]);
   // The public how-to page names Windows Server 2016 in the deadlines hub and the RSS feed.
-  // The unlisted checker URL above stays out of the sitemap, feed, finder, and homepage.
+  // The checker URL stays out of the feed, finder, and homepage.
   if (row[0] !== "deadlines/index.html" && row[0] !== "deadlines/feed.xml") {
     assert(body.indexOf("Windows Server 2016") === -1, "no Windows Server 2016 mention in " + row[0]);
   }

@@ -69,6 +69,7 @@ const PAGES = [
   {
     file: "deadlines/windows-server-2016-end-of-support.html",
     loc: "https://firstmoverprojects.com/deadlines/windows-server-2016-end-of-support.html",
+    dateModified: "2026-11-28",
     question: "What should you check before Windows Server 2016 support ends?",
     offer: "/tools/windows-server-2016-check/",
     product: "https://firstmoverprojects.gumroad.com/l/windows-server-2016-end-of-support-kit",
@@ -78,6 +79,8 @@ const PAGES = [
       "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/windows-server-2016-essentials-end-support"
     ],
     must: [
+      "January 12-13, 2027",
+      "January 13, 2027 (Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12)",
       "January 12, 2027",
       "1/13/2027 6:59:59 AM Pacific Time",
       "August 3, 2026",

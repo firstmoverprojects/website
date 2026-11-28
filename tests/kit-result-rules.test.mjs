@@ -84,7 +84,8 @@ test("deadline rows keep each kit on its own row", () => {
   assert.equal(famli.includes("notice kit"), false);
   assert.match(famli, /General guidance, not legal, tax or IT advice\./);
   assert.equal(famli.includes("windows-server-2016"), false);
-  assert.match(ws, /Windows Server 2016 extended support ends Jan 12, 2027/);
+  assert.match(ws, /January 12-13, 2027/);
+  assert.match(ws, /Windows Server 2016 extended support ends January 13, 2027 \(Microsoft's lifecycle page lists 6:59:59 AM Pacific; some Microsoft notices say January 12\)/);
   assert.match(ws, /Microsoft sells paid Extended Security Updates/);
   assert.match(ws, /Not affiliated with or endorsed by Microsoft/);
   assert.match(ws, /Optional: \$19 Windows Server 2016 planning checklist/);
