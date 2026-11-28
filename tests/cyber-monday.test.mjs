@@ -148,7 +148,7 @@ test("the CRM kit is a TODO with no invented checkout link", () => {
 });
 
 test("each kit states a limit, and the page keeps the house lines", () => {
-  assert.match(article("kit-etsy"), /cannot log in to Etsy/);
+  assert.match(article("kit-etsy"), /cannot see your shop/);
   assert.match(article("kit-1099"), /cannot file Form 1099-NEC or Form 1099-K/);
   assert.match(article("kit-inventory"), /cannot count the shelves/);
   assert.match(article("kit-ws2016"), /cannot upgrade a server/);
