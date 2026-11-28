@@ -1,0 +1,186 @@
+// Cyber Monday list page: free checks first, then real kit links, then the sale end.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { test } from "node:test";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const REL = "cyber-monday/index.html";
+const html = readFileSync(path.join(ROOT, REL), "utf8");
+const THANKS = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
+const WS_DATE = "January 13, 2027 (some Microsoft notices say January 12)";
+const END_MS = Date.parse("2026-12-01T06:00:00.000Z");
+
+const KITS = [
+  {
+    id: "kit-etsy",
+    slug: "lnfgc",
+    price: 9,
+    name: "Unedited Photo Checklist for Etsy Sellers: Real-Photo Listing Audit Kit"
+  },
+  {
+    id: "kit-1099",
+    slug: "qzkgfo",
+    price: 19,
+    name: "Small-Business Income and Expense Workbook (2026 Contractor Log)"
+  },
+  {
+    id: "kit-inventory",
+    slug: "zpgoi",
+    price: 29,
+    name: "Inventory Count Reconciliation: Offline CSV Review Tool"
+  },
+  {
+    id: "kit-ws2016",
+    slug: "windows-server-2016-end-of-support-kit",
+    price: 19,
+    name: "Windows Server 2016 planning checklist"
+  }
+];
+
+function article(id) {
+  const start = html.indexOf(`id="${id}"`);
+  assert.notEqual(start, -1, id);
+  const open = html.lastIndexOf("<article", start);
+  const end = html.indexOf("</article>", start);
+  assert.ok(open !== -1 && end !== -1, id);
+  return html.slice(open, end);
+}
+
+function saleScript() {
+  const match = html.match(/<script id="cyber-monday-sale">\n([\s\S]*?)\n<\/script>/);
+  assert.ok(match, "sale script");
+  return match[1];
+}
+
+function loadSale() {
+  const nodes = {};
+  function make(id, hidden) {
+    nodes[id] = { id, hidden };
+    return nodes[id];
+  }
+  make("sale", false);
+  make("sale-ended", true);
+  const sandbox = {
+    document: {
+      getElementById(id) {
+        return nodes[id] || null;
+      }
+    },
+    Date,
+    window: {}
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(saleScript(), sandbox, { filename: REL });
+  return { api: sandbox.FMP_CYBER_MONDAY, nodes };
+}
+
+test("the headline is plain and the free checks come before the kits", () => {
+  assert.match(html, /<h1>Cyber Monday: free deadline checks, then 25% off 5 kits<\/h1>/);
+  const h1 = html.indexOf("<h1>");
+  const checks = html.indexOf('id="free-checks"');
+  const sale = html.indexOf('id="sale"');
+  assert.ok(h1 !== -1 && h1 < checks && checks < sale);
+  assert.equal(html.includes("setInterval"), false);
+  assert.equal(/countdown|hours left|last chance|hurry/i.test(html), false);
+  assert.equal(/was\s+\$/i.test(html), false);
+  assert.equal(/text-decoration:\s*line-through|<s>|<del>/i.test(html), false);
+});
+
+test("free checks link to tool pages and skip the frozen COI and FIRE pages", () => {
+  const checks = html.slice(html.indexOf('id="free-checks"'), html.indexOf('id="sale"'));
+  for (const href of [
+    "/tools/etsy-photo-audit-check/",
+    "/tools/1099-nec-or-1099-k-check/",
+    "/tools/windows-server-2016-check/",
+    "/tools/custom-gpt-retirement-checker/",
+    "/tools/eu-product-id-check/",
+    "/tools/ews-setting-decoder/",
+    "/tools/eudr-scope-check/",
+    "/tools/amazon-2027-fee-check/",
+    "/tools/tx-franchise-forfeiture-check/",
+    "/tools/loom-seat-audit-calculator/",
+    "/tools/"
+  ]) {
+    assert.ok(checks.includes(`href="${href}"`), href);
+  }
+  for (const banned of [
+    "/tools/amazon-coi-check",
+    "/tools/fire-to-iris-check",
+    "/deadlines/irs-fire",
+    "/deadlines/fire-to-iris",
+    "/deadlines/amazon-insurance",
+    "gumroad.com/l/amazon-1m-insurance-readiness-kit",
+    "gumroad.com/l/fire-to-iris"
+  ]) {
+    assert.equal(html.includes(banned), false, banned);
+  }
+});
+
+test("the four found kits use the repo link and the repo price", () => {
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json" id="product-jsonld">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data["@graph"].length, 4);
+  for (const kit of KITS) {
+    const card = article(kit.id);
+    assert.ok(card.includes(kit.name), kit.id);
+    assert.match(card, new RegExp(`Listed price \\$${kit.price}\\.`));
+    const href = `https://firstmoverprojects.gumroad.com/l/${kit.slug}?wanted=true&amp;utm_source=site&amp;utm_medium=site&amp;utm_campaign=cyber-monday&amp;utm_content=card`;
+    assert.ok(card.includes(href), kit.id);
+    const product = data["@graph"].find((item) => item.offers.url.endsWith("/" + kit.slug));
+    assert.ok(product, kit.slug);
+    assert.equal(product.name, kit.name);
+    assert.equal(product.offers.price, kit.price);
+    assert.equal(product.offers.priceCurrency, "USD");
+  }
+  assert.match(html, /code CYBER26 takes 25% off the listed price/);
+  assert.match(html, /Monday, November 30, 2026 at 11:59 PM Central/);
+  assert.ok(html.includes(WS_DATE));
+  assert.match(article("kit-ws2016"), new RegExp(WS_DATE.replace(/[()]/g, "\\$&")));
+});
+
+test("the CRM kit is a TODO with no invented checkout link", () => {
+  const card = article("kit-crm");
+  assert.match(card, /TODO: no Gumroad link or price for a CRM kit was found/);
+  assert.equal(/gumroad\.com/i.test(card), false);
+  assert.equal(/\$\d/.test(card), false);
+  assert.equal(html.includes("itdkk"), false);
+});
+
+test("each kit states a limit, and the page keeps the house lines", () => {
+  assert.match(article("kit-etsy"), /cannot log in to Etsy/);
+  assert.match(article("kit-1099"), /cannot file Form 1099-NEC or Form 1099-K/);
+  assert.match(article("kit-inventory"), /cannot count the shelves/);
+  assert.match(article("kit-ws2016"), /cannot upgrade a server/);
+  assert.match(html, /General guidance, not legal, tax or IT advice\./);
+  assert.match(html, /Not affiliated with or endorsed by Etsy, Microsoft, Amazon, OpenAI, Atlassian, or the IRS\./);
+  assert.ok(html.includes(THANKS));
+  assert.match(html, /href="https:\/\/x\.com\/FirstMoverProj">@FirstMoverProj<\/a>/);
+});
+
+test("the sale stays open through 11:59 PM Central and then points at the free checks", () => {
+  const { api, nodes } = loadSale();
+  assert.equal(api.END, END_MS);
+  assert.equal(api.saleOpen(Date.parse("2026-11-28T12:00:00.000Z")), true);
+  assert.equal(api.saleOpen(Date.parse("2026-12-01T05:59:59.000Z")), true);
+  assert.equal(api.saleOpen(END_MS), false);
+
+  api.apply(Date.parse("2026-11-30T23:59:00-06:00"));
+  assert.equal(nodes.sale.hidden, false);
+  assert.equal(nodes["sale-ended"].hidden, true);
+
+  api.apply(END_MS);
+  assert.equal(nodes.sale.hidden, true);
+  assert.equal(nodes["sale-ended"].hidden, false);
+  const sale = html.slice(html.indexOf('id="sale"'), html.indexOf('id="sale-ended"'));
+  assert.match(sale, /code CYBER26 takes 25% off the listed price/);
+  const ended = html.slice(html.indexOf('id="sale-ended"'), html.indexOf("</section>", html.indexOf('id="sale-ended"')));
+  assert.match(ended, /This sale ended Monday, November 30, 2026 at 11:59 PM Central\./);
+  assert.match(ended, /href="#free-checks"/);
+  assert.equal(/gumroad\.com/i.test(ended), false);
+});
+
+test("the page is in the sitemap", () => {
+  const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/cyber-monday\/<\/loc>/);
+});

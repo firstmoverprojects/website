@@ -57,6 +57,7 @@ function trackingPages() {
     ...toolPages(),
     "tools/index.html",
     "index.html",
+    "cyber-monday/index.html",
     "deadlines/finder/index.html",
     ...deadlines
   ].sort();
