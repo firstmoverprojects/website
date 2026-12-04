@@ -16,6 +16,7 @@ const QUIET_HTML = new Set([
   "tools/deadline-watch/index.html",
   "tools/detroit-business-tax-check/index.html",
   "tools/ga-annual-registration-check/index.html",
+  "tools/microsoft-2027-dates-check/index.html",
   "tools/mo-zero-return-check/index.html",
   "tools/nj-contractor-check/index.html",
   "tools/sam-renewal-check/index.html",
