@@ -20,6 +20,8 @@ const PAPER_FOLLOW = new Set([
   "tools/amazon-coi-check/index.html",
   "tools/amazon-2027-fee-check/index.html"
 ]);
+// Unlisted (noindex) and local-only: one plain reminders bar to /deadlines/#signup, no TikTok link, no GoatCounter.
+const LOCAL_NOINDEX_TOOLS = new Set(["tools/etsy-case-rate-check/index.html"]);
 const QUIET_TOOLS = new Set([
   "tools/deadline-watch/index.html",
   "tools/detroit-business-tax-check/index.html",
@@ -77,6 +79,14 @@ test("every tool checker has a follow bar under the result kit button and the ma
   for (const rel of pages) {
     const slug = rel.split("/")[1];
     const html = read(rel);
+    if (LOCAL_NOINDEX_TOOLS.has(rel)) {
+      assert.equal((html.match(/<div class="follow-bar"/g) || []).length, 1, rel);
+      assert.equal(html.includes("tiktok.com"), false, rel);
+      assert.equal(html.includes("gc.zgo.at"), false, rel);
+      assert.equal(/goatcounter/i.test(html), false, rel);
+      assert.match(html, /name="robots" content="noindex/, rel);
+      continue;
+    }
     if (QUIET_TOOLS.has(rel)) {
       assert.equal((html.match(/<div class="follow-bar"/g) || []).length, 0, rel);
       assert.equal(html.includes("gc.zgo.at"), false, rel);

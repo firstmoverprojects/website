@@ -14,6 +14,7 @@ const DEADLINE = readFileSync(path.join(ROOT, "assets/deadline-count.js"), "utf8
 const QUIET_HTML = new Set([
   "deadlines/1098-vli-check/index.html",
   "tools/deadline-watch/index.html",
+  "tools/etsy-case-rate-check/index.html",
   "tools/detroit-business-tax-check/index.html",
   "tools/ga-annual-registration-check/index.html",
   "tools/mo-zero-return-check/index.html",
