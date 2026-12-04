@@ -29,7 +29,7 @@ const PAGES = [
   {
     file: "deadlines/amazon-fba-fees-2027.html",
     loc: "https://firstmoverprojects.com/deadlines/amazon-fba-fees-2027.html",
-    question: "What should Amazon sellers check about the 2027 FBA fee changes?",
+    question: "Amazon FBA fees 2027: what changes on January 15 and February 1?",
     offer: "/tools/amazon-coi-check/",
     product: "https://firstmoverprojects.gumroad.com/l/amazon-1m-insurance-readiness-kit",
     sources: [
@@ -45,7 +45,7 @@ const PAGES = [
       "This page does not restate those rates"
     ],
     mustNot: ["3.5%", "upfront fee", "inbound placement fee"],
-    dateModified: "2026-11-18"
+    dateModified: "2026-12-04"
   },
   {
     file: "deadlines/loom-creator-lite-deprecation.html",

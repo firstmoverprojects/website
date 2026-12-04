@@ -57,7 +57,7 @@ test("the page is indexable and cites the official Amazon pages", () => {
   assert.match(html, /That policy page does not show the January 11 date, so this check uses the notice wording for the date\./);
   assert.equal(/login/i.test(html), false);
   assert.match(html, /Show what applies to me/);
-  assert.match(html, /Free checker for US Amazon sellers: tick FBA, aged stock or bundles and see which 2027 fee and policy changes apply, from Jan 15 and Feb 1, 2027\./);
+  assert.match(html, /Free checker for US Amazon sellers: tick FBA, aged stock or bundles and see which 2027 FBA fee increases and policy changes apply, from Jan 15 and Feb 1\./);
   assert.equal(html.includes("Show what hits me"), false);
   assert.equal(html.includes("hit you"), false);
   assert.equal(html.includes("hit that setup"), false);
