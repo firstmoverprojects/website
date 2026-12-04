@@ -11,7 +11,8 @@ given on the command line.
 
 --dry-run prints the JSON body and does not contact the API. Do not send a
 live ping until https://firstmoverprojects.com/<key>.txt is deployed and
-returns the key. Standard library only.
+returns the key. A page whose robots meta contains noindex is left out, and
+its repo path is logged to stderr. Standard library only.
 """
 
 from __future__ import annotations
@@ -31,6 +32,10 @@ HOST = "firstmoverprojects.com"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 KEY_RE = re.compile(r"^[0-9a-f]{32}$")
+META_RE = re.compile(r"<meta\b([^>]*)>", re.IGNORECASE)
+ATTR_RE = re.compile(
+    r"""([^\s=/"'>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?"""
+)
 
 
 def load_key() -> str:
@@ -63,6 +68,60 @@ def check_url(url: str) -> str:
     if not url.startswith(f"https://{HOST}/") and url != f"https://{HOST}":
         raise SystemExit(f"refusing URL outside https://{HOST}/: {url}")
     return url
+
+
+def meta_attrs(body: str) -> dict[str, str]:
+    attrs: dict[str, str] = {}
+    for match in ATTR_RE.finditer(body):
+        value = match.group(2)
+        if value is None:
+            value = match.group(3)
+        if value is None:
+            value = match.group(4) or ""
+        attrs[match.group(1).lower()] = value
+    return attrs
+
+
+def html_is_noindex(html: str) -> bool:
+    for match in META_RE.finditer(html):
+        attrs = meta_attrs(match.group(1))
+        name = attrs.get("name", "")
+        content = attrs.get("content", "")
+        if name.lower() == "robots" and "noindex" in content.lower():
+            return True
+    return False
+
+
+def path_for_url(url: str) -> Path | None:
+    prefix = f"https://{HOST}/"
+    if url == f"https://{HOST}":
+        url = prefix
+    if not url.startswith(prefix):
+        return None
+    rel = url[len(prefix):]
+    if rel == "" or rel.endswith("/"):
+        rel += "index.html"
+    candidate = (ROOT / rel).resolve()
+    root = ROOT.resolve()
+    if candidate != root and root not in candidate.parents:
+        return None
+    if candidate.is_dir():
+        candidate = candidate / "index.html"
+    if candidate.is_file() and candidate.suffix == ".html":
+        return candidate
+    return None
+
+
+def without_noindex(urls: list[str]) -> list[str]:
+    kept: list[str] = []
+    for url in urls:
+        path = path_for_url(url)
+        if path is not None and html_is_noindex(path.read_text(encoding="utf-8")):
+            rel = path.relative_to(ROOT).as_posix()
+            print(f"skip noindex: {rel}", file=sys.stderr)
+            continue
+        kept.append(url)
+    return kept
 
 
 def build_body(key: str, urls: list[str]) -> dict:
@@ -115,7 +174,10 @@ def main() -> None:
     args = parser.parse_args()
 
     key = load_key()
-    urls = [check_url(url) for url in (args.urls or urls_from_sitemap())]
+    urls = without_noindex([check_url(url) for url in (args.urls or urls_from_sitemap())])
+    if not urls:
+        print("No indexable URLs to submit.", file=sys.stderr)
+        return
     body = build_body(key, urls)
     payload = json.dumps(body, indent=2, ensure_ascii=False) + "\n"
     if args.dry_run:
