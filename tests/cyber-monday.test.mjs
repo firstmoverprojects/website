@@ -83,7 +83,7 @@ function loadSale() {
 }
 
 test("the headline is plain and the free checks come before the kits", () => {
-  assert.match(html, /<h1>Cyber Monday: free deadline checks, then 25% off 5 kits<\/h1>/);
+  assert.match(html, /<h1>Cyber Monday: free deadline checks, then the Cyber Monday sale has ended<\/h1>/);
   const h1 = html.indexOf("<h1>");
   const checks = html.indexOf('id="free-checks"');
   const sale = html.indexOf('id="sale"');
@@ -202,7 +202,7 @@ test("each kit states a limit, and the page keeps the house lines", () => {
 
 test("the sale offer is hidden in the HTML and the script shows it only while the code is active", () => {
   assert.match(html, /<section id="sale" hidden\b/);
-  assert.match(html, /<noscript><p>The Cyber Monday code ends Monday, Nov 30 at 11:59 PM CT\.<\/p><\/noscript>/);
+  assert.match(html, /<noscript><p>The Cyber Monday code ended Monday, Nov 30, 2026 at 11:59 PM CT\.<\/p><\/noscript>/);
   const open = html.indexOf('<section id="sale"');
   const close = html.indexOf("</section>", open);
   const sale = html.slice(open, close);
