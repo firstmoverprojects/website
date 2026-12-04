@@ -152,6 +152,42 @@ test("the CRM card is the $19 duplicate-contacts CSV check and the TODO is gone"
   assert.equal(article("kit-1099").includes("helps you prepare for 1099-NEC"), false);
 });
 
+test("the ended sale is in the title and description, and the head no longer says 25% off", () => {
+  const head = html.slice(html.indexOf("<head>"), html.indexOf("</head>"));
+  const title = "Cyber Monday 2026 sale ended: free deadline checks stay free";
+  const ended = "This sale ended Monday, November 30, 2026 at 11:59 PM Central. Code CYBER26 is no longer offered on this page.";
+  assert.equal(head.includes("25% off"), false);
+  assert.match(head, new RegExp(`<title>${title}</title>`));
+  assert.match(head, new RegExp(`<meta property="og:title" content="${title}">`));
+  assert.match(head, new RegExp(`<meta name="twitter:title" content="${title}">`));
+  assert.match(head, new RegExp(`<meta name="description" content="${ended}">`));
+  assert.match(head, new RegExp(`<meta property="og:description" content="${ended}">`));
+  assert.match(head, new RegExp(`<meta name="twitter:description" content="${ended}">`));
+});
+
+test("the site house line is on the hubs, the Amazon fee check, and the Microsoft dates check", () => {
+  const markup = `<p>${THANKS}</p>`;
+  const pages = [
+    "index.html",
+    "tools/index.html",
+    "deadlines/index.html",
+    "tools/amazon-2027-fee-check/index.html",
+    "tools/microsoft-2027-dates-check/index.html"
+  ];
+  for (const rel of pages) {
+    const page = readFileSync(path.join(ROOT, rel), "utf8");
+    assert.equal(page.includes(markup), true, rel);
+    assert.equal(page.includes("Thanks for your time, and share it with a seller it could help."), false, rel);
+    const footerAt = page.indexOf("<footer");
+    if (footerAt !== -1) assert.ok(page.indexOf(markup) < footerAt, rel);
+  }
+  const msft = readFileSync(path.join(ROOT, "tools/microsoft-2027-dates-check/index.html"), "utf8");
+  assert.match(msft, /<meta name="robots" content="noindex, nofollow">/);
+  assert.equal(readFileSync(path.join(ROOT, "tools/index.html"), "utf8").includes("microsoft-2027-dates-check"), false);
+  assert.equal(readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").includes("microsoft-2027-dates-check"), false);
+  assert.equal(readFileSync(path.join(ROOT, "llms.txt"), "utf8").includes("microsoft-2027-dates-check"), false);
+});
+
 test("each kit states a limit, and the page keeps the house lines", () => {
   assert.match(article("kit-etsy"), /cannot see your shop/);
   assert.match(article("kit-1099"), /cannot file Form 1099-NEC or Form 1099-K/);
