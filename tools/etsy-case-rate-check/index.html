@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/etsy-case-rate-check/">
+<title>Etsy case rate check: how many cases can you still take?</title>
+<meta name="description" content="Enter your completed orders and refunded cases from your Etsy Customer service stats. See if you are under Etsy's case rate line and how much room is left. Nothing leaves this device.">
+<meta property="og:title" content="Etsy case rate check: how many cases can you still take?">
+<meta property="og:description" content="Enter your completed orders and refunded cases from your Etsy Customer service stats. See if you are under Etsy's case rate line and how much room is left. Nothing leaves this device.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/etsy-case-rate-check/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Etsy case rate check: how many cases can you still take?">
+<meta name="twitter:description" content="Enter your completed orders and refunded cases from your Etsy Customer service stats. See if you are under Etsy's case rate line and how much room is left. Nothing leaves this device.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9;overflow-wrap:anywhere;max-width:100%}
+main{max-width:720px;margin:0 auto;padding:16px;min-width:0}
+h1{font-size:1.6rem;margin:.4em 0;line-height:1.25}
+h2{font-size:1.15rem;margin:1.2em 0 .4em}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.muted{color:#3d4651}
+a{color:#0055ff}
+main p a,main li a{text-decoration:underline;text-underline-offset:2px}
+label{display:block;font-weight:600;margin-top:14px}
+.hint{display:block;font-weight:400;color:#3d4651;font-size:.92rem;margin-top:2px}
+input{font:inherit;width:100%;max-width:100%;font-size:16px;min-height:44px;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff;color:inherit}
+button{font:inherit;min-height:48px;padding:10px 18px;border-radius:8px;cursor:pointer;margin:14px 8px 0 0}
+button.primary{background:#0055ff;color:#fff;border:0}
+button.primary:hover{background:#0044cc}
+button.secondary{background:#fff;color:#1b1f24;border:1px solid #b9c0c8}
+a:focus,button:focus,input:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1b1f24;padding:.5rem .75rem;z-index:2}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+.verdict{border-radius:10px;padding:14px 16px;margin:0 0 12px;font-weight:700;border:2px solid}
+.verdict.ok{background:#e8f6ec;border-color:#2e8b4f;color:#10401f}
+.verdict.warn{background:#fff3d6;border-color:#b07a00;color:#4d3500}
+.verdict.bad{background:#fde8e6;border-color:#b3261e;color:#5a0f0a}
+.verdict.info{background:#eaf1ff;border-color:#2b59c3;color:#10265a}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.num{border:1px solid #dde1e6;border-radius:8px;padding:8px 10px;background:#fafbfc}
+.num b{display:block;font-size:1.35rem}
+.num span{font-size:.88rem;color:#3d4651}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}
+th,td{border:1px solid #dde1e6;padding:6px 8px;text-align:left;vertical-align:top}
+.table-wrap{overflow-x:auto;max-width:100%}
+footer{margin:8px 0 24px;font-size:.92rem}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-email{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;max-width:100%}
+@media print{body{background:#fff}.noprint,.follow-bar{display:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> · <a href="/tools/">Tools</a> · <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+<h1>Etsy case rate check: how many cases can you still take?</h1>
+<p id="privacy-line">Nothing you type leaves this device. This page makes no network requests and saves nothing.</p>
+<p>This page is for Etsy sellers. Etsy decides your real case rate. Use this to see how close you are, then compare with the Customer service stats page in your Shop Manager.</p>
+<p>Etsy's pages describe a three-month window for Star Seller and search ranking, but the Customer Service Standards page does not name a window for the case rate standard. Use the period your Customer service stats page shows.</p>
+<p>Not affiliated with or endorsed by Etsy. General guidance, not legal, tax or IT advice.</p>
+
+<section class="card noprint" aria-labelledby="in-h">
+<h2 id="in-h">Your numbers</h2>
+<form id="f" novalidate>
+<div class="row">
+<div>
+<label for="orders">Completed orders<span class="hint">Orders you completed in the period your Customer service stats page shows.</span></label>
+<input id="orders" name="orders" type="text" inputmode="numeric" autocomplete="off" placeholder="for example 350">
+</div>
+<div>
+<label for="cases">Cases refunded from your Etsy Payment account<span class="hint">Only cases a buyer opened where Etsy took a refund from your Payment account.</span></label>
+<input id="cases" name="cases" type="text" inputmode="numeric" autocomplete="off" placeholder="for example 2">
+</div>
+<div>
+<label for="open">Open cases not decided yet (optional)<span class="hint">Cases still open that could end with a refund taken from your account.</span></label>
+<input id="open" name="open" type="text" inputmode="numeric" autocomplete="off" placeholder="for example 1">
+</div>
+</div>
+<p class="hint muted">Do not count orders over $250, orders eligible for Etsy Purchase Protection, or orders you refunded before the buyer opened a case. Etsy leaves those out of the case rate.</p>
+<fieldset style="border:1px solid #dde1e6;border-radius:8px;margin:14px 0 0;padding:8px 12px;min-width:0">
+<legend style="font-weight:600;padding:0 6px">Date of each refunded case (optional)</legend>
+<p class="hint muted" style="margin:0 0 4px">Used only to show about when each case leaves a three-month window.</p>
+<div class="row">
+<div><label for="d1">Case 1 date</label><input id="d1" type="date"></div>
+<div><label for="d2">Case 2 date</label><input id="d2" type="date"></div>
+<div><label for="d3">Case 3 date</label><input id="d3" type="date"></div>
+</div>
+</fieldset>
+<button type="submit" class="primary">Check my case rate</button>
+<button type="button" class="secondary" id="clear-btn">Clear</button>
+</form>
+</section>
+
+<section class="card" id="results" aria-live="polite" hidden>
+<h2>Result</h2>
+<div id="verdict" class="verdict" role="status"></div>
+<div class="nums" id="nums"></div>
+<p id="rule"></p>
+<p id="room"></p>
+<p id="calc-note">This is a calculator, not Etsy's verdict. Staying under the line here does not mean your shop is in good standing. Check the Customer service stats page in your Shop Manager.</p>
+<p id="open-note" hidden></p>
+<div id="dates-wrap" hidden>
+<h2>When cases leave the window</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Date</th><th scope="col">About when it leaves a three-month window</th></tr></thead><tbody id="dates"></tbody></table></div>
+<p class="muted">The dates are an estimate: the date you entered plus three calendar months. Etsy has not said which date it counts (case opened, resolved, refunded or order), and it sets the exact window.</p>
+</div>
+<p class="noprint"><button type="button" class="secondary" id="print">Print this result</button></p>
+</section>
+
+<section class="card" aria-labelledby="rules-h">
+<h2 id="rules-h">What Etsy says</h2>
+<ul>
+<li>Under 300 completed orders: no more than 3 orders should have cases refunded from your account.</li>
+<li>300 or more completed orders: Etsy writes "less than 1% of cases should be refunded from your account". This tool reads that as refunded cases divided by completed orders, the same unit as the under-300 rule. Exactly 1% is not less than 1%. Etsy decides the real number.</li>
+<li>Not counted: orders over $250, orders eligible for Etsy Purchase Protection, and orders you refunded before the buyer opened a case. A refund you make after a case opens is not on that list.</li>
+<li>If you fall short of a standard, Etsy says you risk lower search visibility and may no longer qualify for Etsy Purchase Protection. If you repeatedly fail the case rate standard, Etsy may temporarily or permanently revoke your selling privileges. A high case rate is also one reason Etsy may put a shop in Vacation Mode.</li>
+<li>Your stats refresh every 24 hours. The monthly overview at the top of the Customer service stats page refreshes on the first of the month.</li>
+</ul>
+<p>Sources, read December 3, 2026: <a href="https://help.etsy.com/hc/en-us/articles/360036207794-What-are-Etsy-s-Customer-Service-Standards">What are Etsy's Customer Service Standards?</a>, <a href="https://help.etsy.com/hc/en-us/articles/42445561196567-What-To-Do-if-Etsy-Puts-Your-Shop-in-Vacation-Mode">What To Do if Etsy Puts Your Shop in Vacation Mode</a>, and <a href="https://help.etsy.com/hc/en-us/articles/4403058372503-What-is-the-Star-Seller-Badge">What is the Star Seller Badge</a> (it states "the last 3 months of data prior to the review date" for Star Seller). Etsy can change these numbers. Check the Etsy page if you are close to the line.</p>
+</section>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>Want the free weekly deadline email for small businesses? It is a separate form.</p>
+<p><a href="/deadlines/#signup">Get the free weekly deadline email</a>.</p>
+<div class="follow-bar"><p class="follow-bar-title">Deadline reminders</p><a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a></div>
+</section>
+
+<p>General guidance, not legal, tax or IT advice. Names are used only to describe compatibility.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer>
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice. Check the official sources for your case. Not affiliated with or endorsed by Etsy. Names are used only to describe compatibility.</p>
+<p><a href="/privacy.html">Privacy</a> · <a href="/refund-policy.html">Refund Policy</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function toInt(s) { s = String(s == null ? "" : s).replace(/[,\s]/g, ""); if (!/^\d{1,7}$/.test(s)) return NaN; return parseInt(s, 10); }
+  /* rule: <300 orders -> at most 3 cases; >=300 -> cases*100 < orders (strictly under 1%) */
+  function evaluate(orders, cases, open) {
+    var big = orders >= 300, max = big ? Math.max(0, Math.ceil(orders / 100) - 1) : 3;
+    var pass = big ? cases * 100 < orders : cases <= 3;
+    var rate = orders > 0 ? cases / orders * 100 : 0;
+    var room = max - cases;
+    var worst = cases + (open || 0), worstPass = big ? worst * 100 < orders : worst <= 3;
+    var needOrders = null;
+    if (!pass && cases > 0) { var need = cases * 100 + 1; if (need >= 300 || !big) { needOrders = Math.max(need, 300) - orders; } if (needOrders < 0) needOrders = 0; }
+    return { big: big, max: max, pass: pass, rate: rate, room: room, worst: worst, worstPass: worstPass, needOrders: needOrders, exactlyOne: big && cases * 100 === orders };
+  }
+  function addMonths(d, n) { var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate(); var last = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(day, last)); }
+  function fmt(d) { return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function num(label, value) { var d = el("div", "num"); d.appendChild(el("b", null, value)); d.appendChild(el("span", null, label)); return d; }
+  function show(orders, cases, open, dates) {
+    var r = evaluate(orders, cases, open), v = $("verdict"), res = $("results");
+    res.hidden = false; v.className = "verdict";
+    var rateTxt = r.rate.toFixed(2) + "%";
+    if (orders === 0) { v.className += " info"; v.textContent = "Add your completed orders to see a result."; $("nums").textContent = ""; $("rule").textContent = ""; $("room").textContent = ""; $("open-note").hidden = true; $("dates-wrap").hidden = true; return; }
+    if (cases > orders) { v.className += " info"; v.textContent = "Cases cannot be more than orders. Check the two numbers."; $("nums").textContent = ""; $("rule").textContent = ""; $("room").textContent = ""; $("open-note").hidden = true; $("dates-wrap").hidden = true; return; }
+    if (r.pass && r.room <= 0) { v.className += " warn"; v.textContent = "Under the line, with no room left. One more refunded case would put you over."; }
+    else if (r.pass && r.room === 1) { v.className += " warn"; v.textContent = "Under the line, with room for 1 more refunded case."; }
+    else if (r.pass) { v.className += " ok"; v.textContent = "Under the line, with room for " + r.room + " more refunded cases."; }
+    else if (r.exactlyOne) { v.className += " bad"; v.textContent = "Right on 1%, which is not less than 1%. That is over Etsy's line."; }
+    else { v.className += " bad"; v.textContent = "Over the line by " + (-r.room) + (r.room === -1 ? " case." : " cases."); }
+    var n = $("nums"); n.textContent = "";
+    n.appendChild(num("Completed orders", String(orders))); n.appendChild(num("Refunded cases", String(cases)));
+    n.appendChild(num("Your case rate", rateTxt)); n.appendChild(num(r.big ? "Most cases allowed (under 1%)" : "Most cases allowed (under 300 orders)", String(r.max)));
+    $("rule").textContent = r.big ? "With " + orders + " orders, Etsy's rule is less than 1%. That means " + r.max + " refunded " + (r.max === 1 ? "case" : "cases") + " is the most that stays under the line." : "With fewer than 300 orders, Etsy's rule is no more than 3 orders with cases refunded from your account.";
+    var room = $("room");
+    if (r.pass && !r.big && cases === 3) room.textContent = "Room left: none. At 300 orders the rule switches to a percentage: 3 refunded cases would then need 301 or more completed orders to stay under 1%.";
+    else if (r.pass) room.textContent = r.room > 0 ? "Room left: " + r.room + (r.room === 1 ? " case." : " cases.") + (r.big ? "" : " At 300 orders the rule switches to a percentage, and exactly 300 orders allows 2 cases.") : "Room left: none.";
+    else if (r.big && r.needOrders != null) room.textContent = "If you add no new refunded cases, you would need about " + r.needOrders + " more completed " + (r.needOrders === 1 ? "order" : "orders") + " in the window to get under 1% (" + (cases * 100 + 1) + " orders for " + cases + " cases), or for older cases to leave the window.";
+    else room.textContent = "Under 300 orders the limit is 3 cases. More completed orders do not help until you reach 300 orders, or older cases leave the window. At 300 orders the rule changes to a percentage.";
+    var on = $("open-note");
+    if (open > 0) { on.hidden = false; on.textContent = "If all " + open + " open " + (open === 1 ? "case" : "cases") + " ended with a refund from your account, you would have " + r.worst + " refunded cases (" + (orders ? (r.worst / orders * 100).toFixed(2) : "0") + "%). " + (r.worstPass ? "That would still be under the line." : "That would be over the line."); } else on.hidden = true;
+    var tb = $("dates"); tb.textContent = ""; var shown = 0;
+    dates.forEach(function (ds, i) { if (!ds) return; var d = new Date(ds + "T12:00:00"); if (isNaN(d.getTime())) return; shown++; var tr = el("tr"); tr.appendChild(el("td", null, "Case " + (i + 1))); tr.appendChild(el("td", null, fmt(d))); tr.appendChild(el("td", null, "about " + fmt(addMonths(d, 3)))); tb.appendChild(tr); });
+    $("dates-wrap").hidden = shown === 0;
+  }
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var o = toInt($("orders").value), c = toInt($("cases").value), op = $("open").value.trim() === "" ? 0 : toInt($("open").value);
+    var v = $("verdict"), res = $("results");
+    if (isNaN(o) || isNaN(c) || isNaN(op)) { res.hidden = false; v.className = "verdict info"; v.textContent = "Type whole numbers only, for example 350 orders and 2 cases."; $("nums").textContent = ""; $("rule").textContent = ""; $("room").textContent = ""; $("open-note").hidden = true; $("dates-wrap").hidden = true; return; }
+    show(o, c, op, [$("d1").value, $("d2").value, $("d3").value]);
+    res.scrollIntoView({ block: "nearest" });
+  });
+  $("clear-btn").addEventListener("click", function () { $("f").reset(); $("results").hidden = true; $("orders").focus(); });
+  $("print").addEventListener("click", function () { window.print(); });
+  window.__caseRate = { evaluate: evaluate, addMonths: addMonths };
+})();
+</script>
+</body>
+</html>
