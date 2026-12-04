@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="description" content="Scarfwick: tap the puffin whose scarf is first in the queue.">
 <title>Scarfwick</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#0d2a3d;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -316,6 +317,69 @@ window.__game = {
   cell(j) { const v = G.view, p = G.lv.p[j]; return [v.bx + (p[0] + 0.5) * v.cs, v.by + (p[1] + 0.5) * v.cs]; }, tap(j) { tapPuffin(j); }, settle() { if (G.anim) { if (G.anim.kind === "go") finishGo(); else G.anim = null; } }, load(n) { loadLevel(n); }, loadDaily() { loadLevel(0, DAILY[dailyIndex()]); }, openLevels() { G.state = "levels"; }, openMenu() { G.state = "menu"; }, next() { nextLevel(); }, dailyIndexFor(y, m, d) { return dailyIndex(new Date(y, m - 1, d)); }, canFinish(mask) { return canFinish(G.lv, mask); }, undo() { undo(); }, hint() { hintNow(); }
 };
 (function boot() { const q = location.search || ""; loadLevel(Store.mem.cur || 0); requestAnimationFrame(tick); })();
+</script>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
 </script>
 </body>
 </html>
