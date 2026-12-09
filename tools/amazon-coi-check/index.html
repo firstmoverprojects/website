@@ -664,7 +664,7 @@ Please reissue my certificate with these corrections:
 <ol class="next-steps" id="next-steps"></ol>
 <p class="source-inline"><a href="https://sellercentral.amazon.com/help/hub/reference/external/G200386300" rel="noopener noreferrer">Amazon criteria used for these result notes</a></p>
 <h3>Date</h3>
-<p id="result-deadline">Amazon's extra rule has been in effect since Nov 2, 2026. Sellers in higher-safety categories need $1 million of coverage for each incident, and $1 million in total, even if sales are low.</p>
+<p id="result-deadline">Since Nov 2, 2026, sellers with listings in enhanced-safety categories (such as children's products, cosmetic and ingestible products, and lithium battery products) need commercial liability insurance of at least USD 1 million per occurrence and in aggregate at any sales level, for new and existing listings (Amazon Seller Forums announcement).</p>
 <p class="source-inline"><a href="https://sellercentral.amazon.com/seller-forums/discussions/t/287d5c33-8278-4802-ba69-2f58f7dda408" rel="noopener noreferrer">Amazon's November 2 announcement</a></p>
 <p class="deadline-count" data-deadline="2026-11-02" data-deadline-label="Nov 2, 2026 Amazon COI deadline" hidden></p>
 <!-- TODO: two real preview images of the checklist and the workbook are not in this repo. sales/gumroad_previews/ is missing. assets/previews/amazon-coi-kit-preview-1280x720.png is one marketing composite, not two screenshots. Do not invent images. -->
@@ -1490,7 +1490,7 @@ function applicableDate(q1, q2) {
   }
   return {
     when: "Nov 2, 2026",
-    line: "Amazon's extra rule has been in effect since Nov 2, 2026. Sellers in higher-safety categories need $1 million of coverage for each incident, and $1 million in total, even if sales are low."
+    line: "Since Nov 2, 2026, sellers with listings in enhanced-safety categories (such as children's products, cosmetic and ingestible products, and lithium battery products) need commercial liability insurance of at least USD 1 million per occurrence and in aggregate at any sales level, for new and existing listings (Amazon Seller Forums announcement)."
   };
 }
 
@@ -1584,7 +1584,7 @@ function paint(result, opts) {
   var date = applicableDate(q1, q2);
   if (nFix > 0) setText("result-problem", "Your certificate has " + nFix + (nFix === 1 ? " item" : " items") + " to fix before you upload it to Amazon.");
   else if (nCheck > 0) setText("result-problem", "Some lines on your certificate still need a check by hand before you upload it to Amazon.");
-  else setText("result-problem", "The seven key terms on your certificate look right for Amazon's rule in effect since Nov 2, 2026.");
+  else setText("result-problem", "The seven key terms on your certificate look right for Amazon's commercial liability insurance requirements.");
   setText("result-deadline", date.line);
   var mode = applyResultCta(q1, q2, q3, nFix, nCheck, date);
   paintSteps(collectSteps(result, q3));

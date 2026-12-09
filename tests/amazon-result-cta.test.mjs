@@ -63,7 +63,7 @@ test("result copy stays on the page facts and keeps the house lines", () => {
   for (const key of ["none", "category", "unsure", "blank", "fix"]) assert.equal(html.includes(LEADS[key]), true, key);
   assert.equal(html.includes("Because you still have lines on your certificate to check by hand before you upload it to Amazon, the kit has "), true);
   assert.equal(html.includes("Because the seven key terms on your certificate look right, the kit is optional. It is "), true);
-  assert.equal(html.includes("look right for Amazon's rule in effect since Nov 2, 2026."), true);
+  assert.equal(html.includes("look right for Amazon's commercial liability insurance requirements."), true);
   const beyondAt = html.indexOf('id="kit-beyond"');
   const beyond = html.slice(html.indexOf(">", beyondAt) + 1, html.indexOf("</div>", beyondAt));
   const outsideBeyond = html.slice(0, beyondAt) + html.slice(html.indexOf("</div>", beyondAt));
@@ -259,7 +259,7 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
       next: DELETE_STEP,
       run: (page) => runSample(page, { q1: "no", q2: "no", q3: "no" }),
       problem: /3 items to fix before you upload it to Amazon\./,
-      deadline: "Amazon's extra rule has been in effect since Nov 2, 2026. Sellers in higher-safety categories need $1 million of coverage for each incident, and $1 million in total, even if sales are low."
+      deadline: "Since Nov 2, 2026, sellers with listings in enhanced-safety categories (such as children's products, cosmetic and ingestible products, and lithium battery products) need commercial liability insurance of at least USD 1 million per occurrence and in aggregate at any sales level, for new and existing listings (Amazon Seller Forums announcement)."
     },
     {
       key: "category",
@@ -277,7 +277,7 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
       next: CATEGORY_CHECK,
       run: (page) => runSample(page, { q1: "unsure", q2: "no", q3: "no" }),
       problem: /3 items to fix before you upload it to Amazon\./,
-      deadline: "Amazon's extra rule has been in effect since Nov 2, 2026. Sellers in higher-safety categories need $1 million of coverage for each incident, and $1 million in total, even if sales are low."
+      deadline: "Since Nov 2, 2026, sellers with listings in enhanced-safety categories (such as children's products, cosmetic and ingestible products, and lithium battery products) need commercial liability insurance of at least USD 1 million per occurrence and in aggregate at any sales level, for new and existing listings (Amazon Seller Forums announcement)."
     },
     {
       key: "blank",
@@ -286,7 +286,7 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
       next: CHOOSE_ANSWERS + "\n" + CATEGORY_CHECK,
       run: (page) => runSample(page, { q1: "", q2: "", q3: "" }),
       problem: /3 items to fix before you upload it to Amazon\./,
-      deadline: "Amazon's extra rule has been in effect since Nov 2, 2026. Sellers in higher-safety categories need $1 million of coverage for each incident, and $1 million in total, even if sales are low."
+      deadline: "Since Nov 2, 2026, sellers with listings in enhanced-safety categories (such as children's products, cosmetic and ingestible products, and lithium battery products) need commercial liability insurance of at least USD 1 million per occurrence and in aggregate at any sales level, for new and existing listings (Amazon Seller Forums announcement)."
     },
     {
       key: "fix",
@@ -315,7 +315,7 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
       quiet: true,
       content: "amazon-coi-result-ontrack",
       run: (page) => runOnTrack(page),
-      problem: "The seven key terms on your certificate look right for Amazon's rule in effect since Nov 2, 2026.",
+      problem: "The seven key terms on your certificate look right for Amazon's commercial liability insurance requirements.",
       deadline: "From Nov 2, 2026, Amazon's page says you need USD 1 million coverage for those products regardless of sales."
     }
   ];
