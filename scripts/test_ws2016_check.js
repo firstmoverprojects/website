@@ -233,9 +233,15 @@ assert(html.indexOf("Not affiliated with or endorsed by Microsoft.") !== -1, "Mi
 assert(html.indexOf("setInterval") === -1, "no live countdown");
 assert(html.indexOf('id="ws-advice" hidden') !== -1, "advice under the result kit starts hidden");
 
+var toolsIndex = fs.readFileSync(path.join(root, "tools", "index.html"), "utf8");
+assert(toolsIndex.indexOf('href="/tools/windows-server-2016-check/"') !== -1, "checker listed on the tools hub");
+assert(toolsIndex.indexOf("Windows Server 2016 check (free, runs in your browser)") !== -1, "tools hub uses the page title");
+assert(toolsIndex.indexOf("Four questions. This page counts days until January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.") !== -1, "tools hub uses the page description");
+var llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
+assert(llms.indexOf("- [Windows Server 2016 check (free, runs in your browser)](https://firstmoverprojects.com/tools/windows-server-2016-check/): Four questions. This page counts days until January 12-13, 2027, the extended support end date Microsoft lists for Windows Server 2016, and names one Microsoft article to open. Nothing is uploaded. Not affiliated with or endorsed by Microsoft.") !== -1, "checker listed in llms.txt");
+
 var unlisted = [
   ["sitemap.xml", path.join(root, "sitemap.xml")],
-  ["tools/index.html", path.join(root, "tools", "index.html")],
   ["deadlines/feed.xml", path.join(root, "deadlines", "feed.xml")],
   ["deadlines/deadlines.ics", path.join(root, "deadlines", "deadlines.ics")],
   ["deadlines/finder/index.html", path.join(root, "deadlines", "finder", "index.html")],
