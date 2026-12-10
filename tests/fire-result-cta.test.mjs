@@ -106,8 +106,8 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
     assert.equal(html.includes(phrase), false, phrase);
   }
   html.split("\n").forEach((line, index) => {
-    // The IRS Publication 5903 PDF is a source link, not the retired checklist download.
-    const withoutIrsPdf = line.replace(/https:\/\/www\.irs\.gov\/pub\/irs-pdf\/p5903\.pdf/gi, "");
+    // IRS source PDFs (Publication 5903, the 1099-NEC instructions, and the IRIS TCC slides) are not the retired checklist download.
+    const withoutIrsPdf = line.replace(/https:\/\/www\.irs\.gov\/pub\/irs-(?:pdf|efile)\/[^"\\\s]+\.pdf/gi, "");
     if (!/PDF/i.test(withoutIrsPdf)) return;
     assert.match(withoutIrsPdf, /ZIP/, "line " + (index + 1) + " names a PDF without ZIP");
   });
@@ -119,7 +119,7 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
   assert.equal(/"@type":\s*"Product"/.test(html), false);
   assert.equal(/"@type":\s*"Offer"/.test(html), false);
   assert.deepEqual(descriptionValues(blocks), []);
-  assert.equal(faq.dateModified, "2026-11-27");
+  assert.equal(faq.dateModified, "2026-12-10");
   assert.equal(faq.mainEntity.some((item) => item.name === "What is in the $9 checklist?"), false);
   const visibleFaq = html.slice(html.indexOf('id="faq"'), html.indexOf("</section>", html.indexOf('id="faq"')));
   const questions = [...visibleFaq.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
