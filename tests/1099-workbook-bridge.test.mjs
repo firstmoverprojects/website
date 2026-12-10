@@ -161,7 +161,7 @@ test("the workbook bridge and paid-kit card use the $19 copy, can't lines, and c
   assert.equal(product.offers.url, "https://firstmoverprojects.gumroad.com/l/qzkgfo");
   assert.equal(html.includes('"qzkgfo": "click-workbook-kit"'), true);
   const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/1099-nec-or-1099-k-check\/<\/loc>\s*<lastmod>2026-11-28<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/1099-nec-or-1099-k-check\/<\/loc>\s*<lastmod>2026-12-10<\/lastmod>/);
 });
 
 test("the workbook bridge shows only for a Form 1099-NEC answer", () => {
