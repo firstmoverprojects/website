@@ -255,8 +255,10 @@ test("the page cites the IRS sources, the check date, and stays in the sitemap a
   ];
   for (const url of sources) assert.equal(html.includes(url), true, url);
   assert.equal(html.includes("https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"), false);
-  assert.match(html, /Checked November 5, 2026/);
-  assert.match(html, /Checked November 9, 2026/);
+  assert.match(html, /Checked December 10, 2026/);
+  assert.equal(html.includes("Checked November 5, 2026"), false);
+  assert.equal(html.includes("Checked November 9, 2026"), false);
+  assert.equal(html.includes("checked November 9, 2026"), false);
   assert.match(html, /For payments made in 2026, the reporting threshold is \$2,000/);
   assert.equal(html.includes("For payments made after 2026, Publication 1099 says the amount is adjusted for inflation."), false);
   assert.equal(html.includes("Publication 1099 says the amount will be adjusted for inflation beginning in calendar year 2027."), false);
