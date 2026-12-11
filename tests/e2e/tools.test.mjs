@@ -410,14 +410,14 @@ test("Custom GPT checker follows the Dec 11 and Enterprise dates", async () => {
       await page.locator("#result-problem").innerText(),
       "If you only use this GPT, you do not need to migrate it."
     );
-    assert.match(await page.locator("#result-deadline").innerText(), /Dec 11, 2026/);
+    assert.match(await page.locator("#result-deadline").innerText(), /December 11, 2026/);
     assert.match(await page.locator("#out li").first().innerText(), /If you only use someone else's GPT/);
 
     await page.locator("#c-created").check();
     await page.locator("#go").click();
     assert.equal(
       await page.locator("#result-problem").innerText(),
-      "You created this custom GPT. It is scheduled to retire on Dec 11, 2026."
+      "You created this custom GPT. Standard retirement was December 11, 2026 at 10 AM Pacific (18:00 UTC)."
     );
 
     await page.locator("#c-ent").check();

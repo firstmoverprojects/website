@@ -75,9 +75,9 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
     assert.ok(status, match[1]);
     return { attrs: match[1], label: status[1] };
   });
-  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 9);
+  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 8);
   assert.deepEqual(labels.map((item) => item.label), [
-    "Upcoming",
+    "Passed Dec 11, 10 AM Pacific",
     "Took effect Nov 1",
     "Until Jan 31, 2027",
     "Took effect Nov 2",
@@ -296,7 +296,8 @@ test("the FIRE page date line uses the same cutoff when data-date includes the t
 
 test("the hub and the FIRE deadline page set the Nov 19 cutoff", () => {
   const page = readFileSync(path.join(ROOT, "deadlines/irs-fire-retirement-nov-19.html"), "utf8");
-  assert.equal(hub.split('data-cutoff="').length - 1, 1);
+  assert.equal(hub.split('data-cutoff="').length - 1, 2);
+  assert.match(hub, /data-date="Dec 11, 2026" data-cutoff="2026-12-11T18:00:00Z" data-past-label="Passed Dec 11, 10 AM Pacific"/);
   assert.match(hub, new RegExp(`<tr class="dated-item" data-date="Nov 19, 2026" data-cutoff="${FIRE_CUTOFF}">[\\s\\S]*?irs-fire-retirement-nov-19\\.html`));
   assert.match(page, new RegExp(`<li class="dated-item" data-date="Nov 19, 2026, 3 p\\.m\\. ET" data-cutoff="${FIRE_CUTOFF}" data-past-label="Expired\\. Passed Nov 19"><p class="when">Nov 19, 2026, 3 p\\.m\\. ET<br /><span class="chip chip--past chip--expired" data-chip="status">Expired\\. Passed Nov 19</span></p>`));
   assert.match(page, /<script src="\/deadlines\/assets\/deadline-status\.js"><\/script>/);

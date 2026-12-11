@@ -54,8 +54,10 @@
     if (ps && late && it.past_summary_late) ps.textContent = idesCarve(it, it.past_summary_late);
     var lis = a.querySelectorAll("ul.kd li");
     var nov19Cutoff = Date.UTC(2026, 10, 19, 20, 0, 0);
+    var dec11Cutoff = Date.UTC(2026, 11, 11, 18, 0, 0);
     function keyPassed(k) {
       if (k.date === "2026-11-19") return now.getTime() >= nov19Cutoff;
+      if (k.date === "2026-12-11") return now.getTime() >= dec11Cutoff;
       return k.date < today;
     }
     it.key_dates.forEach(function (k, i) {
