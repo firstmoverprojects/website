@@ -59,7 +59,7 @@ test("the answer block leads with one result, one kit button, thanks, and a shar
   assert.equal(/follow-bar|email-cap|btn-buy-now|btn-email|sibforms/.test(results), false);
   assert.match(card, /Thank you for your time\./);
   assert.match(card, /Share it with someone it could help\./);
-  assert.match(card, /Dec 11, 2026/);
+  assert.match(card, /December 11, 2026/);
   const href = card.match(/id="kit-result"[^>]*href="([^"]+)"/)[1].replace(/&amp;/g, "&");
   const url = new URL(href);
   assert.equal(url.pathname, "/l/iqnssc");
@@ -79,30 +79,30 @@ test("the result names the date that applies to the answer", () => {
   const leadFor = leadForFromPage();
   const user = leadFor(false, false, false);
   assert.match(user.problem, /only use this GPT/);
-  assert.match(user.deadline, /Dec 11, 2026/);
+  assert.match(user.deadline, /December 11, 2026/);
   assert.match(user.problem + user.deadline, /do not need to migrate/);
 
   const creator = leadFor(true, false, false);
-  assert.match(creator.problem, /Dec 11, 2026/);
-  assert.match(creator.deadline, /inaccessible/);
+  assert.match(creator.problem, /December 11, 2026/);
+  assert.match(creator.deadline, /Not Found/);
   assert.match(creator.deadline, /do not carry over/);
   assert.match(creator.deadline, /Publish the version you want migrated/);
   assert.match(creator.deadline, /does not require sharing it publicly/);
 
   const actions = leadFor(true, false, true);
   assert.match(actions.deadline, /Custom actions on it do not transfer/);
-  assert.match(actions.deadline, /Dec 11, 2026/);
+  assert.match(actions.deadline, /December 11, 2026/);
 
   const enterprise = leadFor(true, true, true);
   assert.match(enterprise.problem, /Enterprise/);
-  assert.match(enterprise.deadline, /Dec 11, 2026/);
+  assert.match(enterprise.deadline, /December 11, 2026/);
   assert.match(enterprise.deadline, /Feb 28, 2027/);
   assert.match(enterprise.deadline, /Oct 26, 2026/);
   assert.match(enterprise.deadline, /FedRAMP/);
   assert.match(enterprise.deadline, /qualifying, approved deferral/);
   assert.match(enterprise.deadline, /deferral alone does not preserve eligibility/);
   assert.equal(html.includes("Feb 11, 2027"), false);
-  assert.match(html, /Last updated Nov 20, 2026/);
+  assert.match(html, /Last updated Dec 11, 2026/);
   assert.match(html, /If you used a GPT to keep instructions and reference files together for ongoing work, you can also start a project in ChatGPT\./);
   assert.match(html, /Standard Chat, including Instant, does not currently support running scripts bundled with installed plugins\./);
   assert.match(html, /Follow your workspace-specific notice and use the account or workspace where the GPT was created\./);
