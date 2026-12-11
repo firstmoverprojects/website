@@ -8,7 +8,7 @@ import { test } from "node:test";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "tools/amazon-coi-check/index.html";
 const TITLE = "Amazon Certificate of Insurance Requirements (Free Check)";
-const DESCRIPTION = "Amazon seller insurance requirements in one free check: paste your certificate of insurance and see if it matches Amazon's $1M liability terms from Nov 2, 2026.";
+const DESCRIPTION = "Free check of your Amazon certificate of insurance against Amazon's $1M liability and additional insured terms, including the Nov 2, 2026 update.";
 const H1 = "Amazon certificate of insurance requirements: free seller check";
 const LEAD = "Since November 2, 2026, Amazon.com sellers with products in enhanced safety categories need commercial liability insurance of at least USD 1 million per occurrence and in aggregate, at any sales level. Other sellers need it within 30 days of a month over USD 10,000. Paste your certificate text to check it against Amazon's quoted terms before you upload.";
 const LINE_BELOW = '<p class="subhead">Free COI text check in your browser (nothing uploaded). Optional <strong>$19 downloadable kit</strong>: a 12-file ZIP (checklists, spreadsheet workbook, broker email). Checkout on Gumroad; instant download after payment. Not insurance, not a broker, and not a filing service.</p>';
