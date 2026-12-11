@@ -111,7 +111,7 @@ for (const page of PAGES) {
       assert.equal(data["@type"], "FAQPage");
       assert.equal(pages.length, 1);
       assert.equal((html.match(/"@type": "FAQPage"/g) || []).length, 1);
-      assert.equal(data.dateModified, "2026-11-28");
+      assert.equal(data.dateModified, "2026-12-11");
       assert.deepEqual(pages[0], data);
       const toolFaq = pairs(section(html, "faq"));
       const visibleAll = toolFaq.concat(visible);
