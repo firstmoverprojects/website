@@ -76,7 +76,7 @@ test("guide title, H1, and Article headline use the size wording", () => {
   const article = nodes.find((node) => node["@type"] === "Article");
   assert.ok(article);
   assert.equal(article.headline, H1);
-  assert.equal(article.dateModified, "2026-11-28");
+  assert.equal(article.dateModified, "2026-12-11");
   const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList");
   const last = crumbs.itemListElement[crumbs.itemListElement.length - 1];
   assert.equal(last.name, H1);
