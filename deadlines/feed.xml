@@ -6,7 +6,7 @@
   <atom:link href="https://firstmoverprojects.com/deadlines/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Dated vendor and system changes small businesses should check, each with its official source. General guidance, not legal, tax or IT advice.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 11 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 21:30:00 +0000</lastBuildDate>
   <item>
     <title>Oct 16: Old Microsoft Whiteboards still in Azure are deleted</title>
     <link>https://firstmoverprojects.com/deadlines/whiteboard-azure-oct-16.html</link>
@@ -19,7 +19,7 @@
     <link>https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.html</link>
     <guid isPermaLink="false">openai-custom-gpt-creation-20261026@firstmoverprojects.com</guid>
     <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
-    <description><![CDATA[<p><b>Date:</b> Oct 26, 2026 (ended)<br/><b>Who:</b> Affected ChatGPT Enterprise workspaces. FedRAMP workspaces are exempt.<br/><b>What to check:</b> New GPT creation has ended. Edits to existing, unmigrated GPTs are still allowed. For new reusable workflows, OpenAI says to use Plugin Creator. A deferral alone does not preserve eligibility to create new GPTs.<br/><b>Source:</b> <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq</a></p><p>General guidance, not legal, tax or IT advice.</p>]]></description>
+    <description><![CDATA[<p><b>Date:</b> Oct 26, 2026 (ended)<br/><b>Who:</b> Affected ChatGPT Enterprise workspaces. FedRAMP workspaces are exempt.<br/><b>What to check:</b> New GPT creation has ended. The creation freeze does not prevent edits to existing, unmigrated GPTs before their applicable retirement date. For new reusable workflows, OpenAI says to use Plugin Creator. A deferral alone does not preserve eligibility to create new GPTs.<br/><b>Source:</b> <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq</a></p><p>General guidance, not legal, tax or IT advice.</p>]]></description>
   </item>
   <item>
     <title>Nov 1: EU product identifiers become mandatory for low-value e-commerce imports</title>

@@ -237,20 +237,7 @@ URL:https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.h
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Who: Anyone who created or relies on a custom GPT. Standard ret
- irement was December 11\, 2026 at 10 AM Pacific (18:00 UTC). FedRAMP works
- paces and affected Enterprise workspaces with a qualifying\, approved defe
- rral: Feb 28\, 2027. A deferral alone does not preserve eligibility to cre
- ate new GPTs.\nWhat to check: After December 11\, My GPTs > Migrate to plu
- gin is available only to deferred customers. Enterprise admins can use the
-  ChatGPT Admin plugin until February 28\, 2027. This does not extend use o
- f the original GPTs. Voice with custom GPTs ended on December 11\, 2026. E
- veryone else: check the creator's replacement\, or rebuild as a project or
-  plugin from saved instructions and files. Custom actions do not transfer.
- \nSource: https://help.openai.com/en/articles/20001519-custom-gpt-retireme
- nt-and-migration-faq\nDetails: https://firstmoverprojects.com/deadlines/cu
- stom-gpt-retirement-dec-11.html\nGeneral guidance\, not legal\, tax or IT 
- advice. Dates from OpenAI's FAQ\; re-check it before you act.
+DESCRIPTION:ChatGPT custom GPTs: standard retirement was 10 AM Pacific
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
