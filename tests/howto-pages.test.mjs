@@ -45,7 +45,7 @@ const PAGES = [
       "This page does not restate those rates"
     ],
     mustNot: ["3.5%", "upfront fee", "inbound placement fee"],
-    dateModified: "2026-12-04"
+    dateModified: "2026-12-12"
   },
   {
     file: "deadlines/loom-creator-lite-deprecation.html",
@@ -151,7 +151,7 @@ test("FAQPage JSON matches the visible questions and answers", () => {
     assert.ok(questions.length >= 4, page.file);
     faq.mainEntity.forEach((item, i) => {
       assert.equal(item.name, questions[i][1], page.file);
-      assert.equal(item.acceptedAnswer.text, questions[i][2], page.file);
+      assert.equal(item.acceptedAnswer.text, questions[i][2].replace(/<[^>]+>/g, ""), page.file);
     });
   }
 });

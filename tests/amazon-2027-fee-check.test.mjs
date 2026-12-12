@@ -21,7 +21,7 @@ test("the page is indexable and cites the official Amazon pages", () => {
   assert.match(html, /content="index, follow"/);
   assert.match(html, /<p id="last-checked">Last checked November 19, 2026\.<\/p>/);
   assert.equal(html.includes("Opened again on 2026-11-17"), false);
-  assert.match(html, /"dateModified": "2026-12-05"/);
+  assert.match(html, /"dateModified": "2026-12-12"/);
   assert.equal(html.includes("2026-11-17"), false);
   assert.match(html, /https:\/\/sellingpartners\.aboutamazon\.com\/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027/);
   assert.match(html, /https:\/\/sellercentral\.amazon\.com\/seller-forums\/discussions\/t\/da850a57-839d-4e38-a96f-298dbc450b69/);
@@ -46,7 +46,7 @@ test("the page is indexable and cites the official Amazon pages", () => {
   const faqBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
   const faqPages = faqBlocks.filter((item) => item["@type"] === "FAQPage");
   assert.equal(faqPages.length, 1);
-  assert.equal(faqPages[0].dateModified, "2026-12-05");
+  assert.equal(faqPages[0].dateModified, "2026-12-12");
   const bundleAnswer = "Amazon's seller notice says that on January 11, 2027 most bundles listed as one product must be packed by the original manufacturer or brand. Exceptions include a letter of authorization, gifting browse nodes, camera product types, and Virtual Bundles. Noncompliant listings are turned off after that date. This is a packing rule, not a fee rate. Amazon says that after a violation notice, sellers have 30 days to resolve the issue or sell all the inventory before the listing is deactivated. Amazon also says the 30 days might not apply if a brand owner reports the listing. Amazon says sellers only need one letter of authorization per brand, not one for every bundle.";
   const bundleFaq = faqPages[0].mainEntity.find((item) => item.name === "What changes for bundles on January 11, 2027?");
   assert.equal(bundleFaq.acceptedAnswer.text, bundleAnswer);
