@@ -64,7 +64,7 @@ test("the sample page is public, copyable, and has no purchase path", () => {
   assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/missed-lead-text-samples\/<\/loc>/);
 });
 
-test("the sample page has one free WebApplication JSON-LD block from the title and description", () => {
+test("the sample page has one free WebPage JSON-LD block from the title and description", () => {
   const html = read(REL);
   const head = html.slice(html.indexOf("<head>"), html.indexOf("</head>"));
   const title = head.match(/<title>([^<]*)<\/title>/)[1];
@@ -74,10 +74,8 @@ test("the sample page has one free WebApplication JSON-LD block from the title a
   const data = JSON.parse(blocks[0][1]);
   assert.deepEqual(data, {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     name: "Free sample follow-up texts for local service businesses",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Any",
     url: "https://firstmoverprojects.com/tools/missed-lead-text-samples/",
     description: "Free copy-paste follow-up text samples for local service businesses: missed call, web form with no reply, and appointment no-show, with Reply STOP note.",
     isAccessibleForFree: true
