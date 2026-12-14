@@ -16,6 +16,7 @@ const CLOSED = "FIRE is closed. After Jan 1, 2027, IRIS is the IRS e-file system
 const PRODUCT = "https://firstmoverprojects.gumroad.com/l/" + "fire-to-iris-switch-checklist";
 const SHARE_TITLE = "IRS FIRE filing ended Nov 19, 2026 (3 p.m. ET) - Free IRIS readiness &amp; 1099 CSV check";
 const SHARE_DESC = "Nov 19, 2026 at 3 p.m. Eastern was the last day to file information returns through FIRE. After Jan 1, 2027, IRIS is the IRS e-file system for information returns (foreign filers without a U.S. TIN use IDES). Nov 9, 2026 was the last day to change IR Applications for TCC, and those applications are now read-only.";
+const META_DESC = "Nov 19, 2026, 3 pm Eastern: last FIRE day for information returns. Jan 1, 2027: IRIS is the IRS e-file system. Nov 9, 2026: IR Applications for TCC read-only.";
 const FOOTER = "First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice. Check the IRS's own pages for your case. Not affiliated with any vendor named on this page. Names are used only to describe compatibility.";
 
 function metaContent(source, attr, name) {
@@ -132,7 +133,7 @@ test("FAQPage JSON matches the visible questions and answers", () => {
   const data = blocks.map((block) => JSON.parse(block[1])).find((item) => item["@type"] === "FAQPage");
   assert.ok(data);
   assert.equal(data.dateModified, "2026-11-19");
-  assert.equal(metaContent(html, "name", "description"), SHARE_DESC);
+  assert.equal(metaContent(html, "name", "description"), META_DESC);
   assert.equal(metaContent(html, "property", "og:title"), SHARE_TITLE);
   assert.equal(metaContent(html, "property", "og:description"), SHARE_DESC);
   assert.equal(metaContent(html, "name", "twitter:title"), SHARE_TITLE);
