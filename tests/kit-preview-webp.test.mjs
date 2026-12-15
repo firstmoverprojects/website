@@ -1,5 +1,5 @@
-// Kit previews on the COI and Etsy checkers offer the 1280 WebP, and every
-// Gumroad anchor on the Etsy page has a cta/ click path.
+// Kit previews on the COI and Etsy checkers offer 640/960/1280 WebP sources,
+// and every Gumroad anchor on the Etsy page has a cta/ click path.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,14 +11,14 @@ const PAGES = [
     rel: "tools/amazon-coi-check/index.html",
     route: "/tools/amazon-coi-check/",
     png: "/assets/previews/amazon-coi-kit-preview-1280x720.png",
-    webp: "/assets/previews/amazon-coi-kit-preview-1280x720.webp",
+    webpSrcset: "/assets/previews/amazon-coi-kit-preview-640.webp 640w, /assets/previews/amazon-coi-kit-preview-960.webp 960w, /assets/previews/amazon-coi-kit-preview-1280x720.webp 1280w",
     count: 2
   },
   {
     rel: "tools/etsy-photo-audit-check/index.html",
     route: "/tools/etsy-photo-audit-check/",
     png: "/assets/previews/etsy-photo-audit-kit-preview-1280x720.png",
-    webp: "/assets/previews/etsy-photo-audit-kit-preview-1280x720.webp",
+    webpSrcset: "/assets/previews/etsy-photo-audit-kit-preview-640.webp 640w, /assets/previews/etsy-photo-audit-kit-preview-960.webp 960w, /assets/previews/etsy-photo-audit-kit-preview-1280x720.webp 1280w",
     count: 1
   }
 ];
@@ -27,20 +27,25 @@ function read(rel) {
   return readFileSync(path.join(ROOT, rel), "utf8");
 }
 
-test("COI and Etsy kit previews use a 1280 WebP source and keep the PNG img", () => {
+const SIZES = "(max-width: 892px) calc(100vw - 64px), 796px";
+
+test("COI and Etsy kit previews use a 640/960/1280 WebP srcset and keep the PNG img", () => {
   for (const page of PAGES) {
     const html = read(page.rel);
     assert.equal(page.rel.endsWith(page.route.slice(1) + "index.html"), true, page.rel);
     const pictures = [...html.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map((match) => match[0]);
     const previews = pictures.filter((block) => block.includes(`class="kit-preview-img"`) && block.includes(`src="${page.png}"`));
     assert.equal(previews.length, page.count, page.rel);
+    const source = `<source type="image/webp" srcset="${page.webpSrcset}" sizes="${SIZES}">`;
     for (const block of previews) {
       const sourceAt = block.indexOf("<source");
       const imgAt = block.indexOf("<img");
       assert.ok(sourceAt !== -1 && imgAt !== -1 && sourceAt < imgAt, page.rel);
-      assert.match(block, new RegExp(`<source type="image/webp" srcset="${page.webp}">`));
-      assert.equal(block.includes("640w"), false, page.rel);
+      assert.equal(block.includes(source), true, page.rel);
+      assert.equal(block.includes("720w"), false, page.rel);
       const img = block.match(/<img\b[^>]*>/)[0];
+      assert.equal(img.includes("srcset"), false, page.rel);
+      assert.equal(img.includes("sizes"), false, page.rel);
       assert.match(img, /class="kit-preview-img"/);
       assert.match(img, new RegExp(`src="${page.png.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
       assert.match(img, /width="1280"/);
