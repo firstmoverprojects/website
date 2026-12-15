@@ -23,7 +23,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-15",
   "mainEntity": [
     {
       "@type": "Question",
@@ -196,7 +196,7 @@ picture {
 <p class="muted"><a href="/">First Mover Projects</a> · <a href="/deadlines/texas-franchise-tax-forfeiture-reinstatement.html">Full deadline page</a></p>
 <h1>Texas franchise tax forfeiture check</h1>
 <p>Answer for one entity. The page lists the filings those answers match on the Comptroller and Secretary of State pages. It does not look up your account, and it does not file anything.</p>
-<p>Checked November 5, 2026.</p>
+<p>Checked December 15, 2026.</p>
 <p><a class="btn" href="#signup">Coming soon: $9 revival checklist kit</a></p>
 <p>General guidance, not legal, tax or IT advice.</p>
 
@@ -282,7 +282,7 @@ picture {
 <li><a href="https://www.sos.state.tx.us/corp/instructions/801.shtml">Texas Secretary of State: Form 801 instructions</a></li>
 <li><a href="https://www.sos.state.tx.us/corp/forms/801.pdf">Texas Secretary of State: Form 801 (PDF)</a></li>
 </ul>
-<p>Checked November 5, 2026.</p>
+<p>Checked December 15, 2026.</p>
 <p>Not affiliated with or endorsed by the Texas Comptroller of Public Accounts or the Texas Secretary of State. First Mover Projects does not file franchise tax reports, Form 05-391, or Form 801, and it is not a filing service. General guidance, not legal, tax or IT advice.</p>
 </section>
 
@@ -462,6 +462,26 @@ picture {
     };
   }
 
+  var TAX_COUNSEL_CITE = "The October 2026 Tax Counsel News";
+  var TAX_COUNSEL_URL = "https://comptroller.texas.gov/taxes/tax-policy-news/2026-october.php";
+
+  function appendLine(li, text) {
+    var at = text.indexOf(TAX_COUNSEL_CITE);
+    var link;
+    if (at < 0) {
+      li.textContent = text;
+      return;
+    }
+    if (at > 0) li.appendChild(document.createTextNode(text.slice(0, at)));
+    link = document.createElement("a");
+    link.href = TAX_COUNSEL_URL;
+    link.textContent = TAX_COUNSEL_CITE;
+    li.appendChild(link);
+    if (at + TAX_COUNSEL_CITE.length < text.length) {
+      li.appendChild(document.createTextNode(text.slice(at + TAX_COUNSEL_CITE.length)));
+    }
+  }
+
   function show(result) {
     var headline = document.getElementById("tx-headline");
     var days = document.getElementById("tx-days");
@@ -474,7 +494,7 @@ picture {
     list.textContent = "";
     for (i = 0; i < result.lines.length; i++) {
       li = document.createElement("li");
-      li.textContent = result.lines[i];
+      appendLine(li, result.lines[i]);
       list.appendChild(li);
     }
   }
