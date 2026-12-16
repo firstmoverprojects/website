@@ -45,7 +45,7 @@ const PAGES = [
       "This page does not restate those rates"
     ],
     mustNot: ["3.5%", "upfront fee", "inbound placement fee"],
-    dateModified: "2026-12-12"
+    dateModified: "2027-01-15"
   },
   {
     file: "deadlines/loom-creator-lite-deprecation.html",
