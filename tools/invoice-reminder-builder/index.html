@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/invoice-reminder-builder/">
+<title>Late Invoice Reminder Builder (Free Tool)</title>
+<meta name="description" content="Enter a client first name, invoice label, amount, and due date to get a 3-step follow-up schedule, copy-only email and text drafts, and a calendar reminder file. Free, runs in your browser, sends nothing.">
+<meta property="og:title" content="Late Invoice Reminder Builder (Free Tool)">
+<meta property="og:description" content="Enter a client first name, invoice label, amount, and due date to get a 3-step follow-up schedule, copy-only email and text drafts, and a calendar reminder file. Free, runs in your browser, sends nothing.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/invoice-reminder-builder/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Late Invoice Reminder Builder (Free Tool)">
+<meta name="twitter:description" content="Enter a client first name, invoice label, amount, and due date to get a 3-step follow-up schedule, copy-only email and text drafts, and a calendar reminder file. Free, runs in your browser, sends nothing.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9;overflow-wrap:anywhere;max-width:100%}
+main{max-width:860px;margin:0 auto;padding:16px;min-width:0}
+h1{font-size:1.6rem;margin:.4em 0}
+h2{font-size:1.15rem;margin:1.2em 0 .4em}
+h3{font-size:1.02rem;margin:.6em 0 .3em}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.notice{background:#fff8e6;border:2px solid #d9a400;border-radius:10px;padding:12px 16px;margin:12px 0}
+.notice p{margin:.3em 0}
+.muted{color:#3d4651}
+a{color:#0055ff}
+main p a,main li a{text-decoration:underline;text-underline-offset:2px}
+label{display:block;font-weight:600;margin-top:12px}
+input,select,textarea,button{font:inherit}
+input:not([type="radio"]),select,textarea{width:100%;max-width:100%;font-size:16px;min-height:44px;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:9em;resize:vertical}
+.tones{border:1px solid #dde1e6;border-radius:8px;margin:12px 0 0;padding:8px 12px}
+.tones legend{font-weight:600;padding:0 6px}
+.tones label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0;min-height:44px}
+.tones input[type="radio"]{width:20px;height:20px;min-height:20px}
+button{min-height:48px;padding:10px 18px;border-radius:8px;cursor:pointer;margin:12px 8px 0 0;max-width:100%;white-space:normal}
+button.primary{background:#0055ff;color:#fff;border:0}
+button.primary:hover{background:#0044cc}
+button.secondary{background:#fff;color:#1b1f24;border:1px solid #dde1e6}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.table-wrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}
+th,td{border:1px solid #dde1e6;padding:6px 8px;text-align:left;vertical-align:top}
+caption{text-align:left;font-weight:600;padding:4px 0}
+.step{border-top:1px solid #dde1e6;padding-top:8px;margin-top:12px}
+.err{color:#8a1c12;font-weight:600}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1b1f24;padding:.5rem .75rem;z-index:2}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+footer{margin:8px 0 24px}
+.check{font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px}
+.check input[type="checkbox"]{width:20px;height:20px;min-height:20px}
+tr.next-due{background:#fff3d6}
+tr.is-sent{color:#3d4651}
+.next-tag{display:inline-block;margin-left:6px;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:9px;background:#7a5200;color:#fff}
+.next-line{font-weight:700}
+.sent-label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:0;min-height:44px}
+.sent-label input{width:20px;height:20px}
+.overdue{font-weight:700;color:#1b1f24}
+a.mailto{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #0055ff;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0;box-sizing:border-box}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+@media (max-width:390px){main{padding-left:12px;padding-right:12px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Late Invoice Reminder Builder",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://firstmoverprojects.com/tools/invoice-reminder-builder/",
+  "description": "Free browser tool that builds a 3-step late invoice follow-up schedule, copy-only email and text drafts, and a calendar reminder file. Nothing is sent or uploaded.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> · <a href="/tools/">Tools</a> · <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+<h1>Late Invoice Reminder Builder</h1>
+<p>For freelancers and small businesses following up on an unpaid invoice. Enter a few details and get a 3-step follow-up schedule (Day +1, Day +7, Day +14 after the due date), ready-to-copy email and text drafts, and a calendar reminder file.</p>
+
+<section class="notice" id="disclaimer" aria-labelledby="disclaimer-h">
+<h2 id="disclaimer-h">Please read first</h2>
+<p><strong>General guidance, not legal, tax or IT advice.</strong></p>
+<p>This tool is not legal or debt-collection advice. It sends nothing automatically: it only builds copy-only templates that you review, edit, and send yourself if you choose.</p>
+<p>What you type stays in this browser only and is never uploaded. The sent-status checkboxes save only which steps you marked sent, and when, in this browser. Do not paste bank, routing, card, tax ID, Social Security, or other account numbers into any field. This page has no fields for them.</p>
+</section>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. Invoice details</h2>
+<label for="client">Client first name</label>
+<input id="client" type="text" autocomplete="off" maxlength="80" placeholder="Alex">
+<label for="invoice">Invoice label or number</label>
+<input id="invoice" type="text" autocomplete="off" maxlength="80" placeholder="INV-1042">
+<label for="amount">Amount (as written on your invoice, optional)</label>
+<input id="amount" type="text" autocomplete="off" maxlength="40" placeholder="$450.00">
+<label for="due">Original due date</label>
+<input id="due" type="date" required aria-describedby="due-help">
+<p id="due-help" class="muted">The 3 follow-up dates are counted from this date.</p>
+<label for="sender">Your name or business name (optional)</label>
+<input id="sender" type="text" autocomplete="off" maxlength="120" placeholder="Your Name">
+<fieldset class="tones">
+<legend>Tone</legend>
+<label for="tone-escalate"><input id="tone-escalate" type="radio" name="tone" value="escalate" checked> Escalate by step (default): Step 1 Friendly Nudge, Step 2 Firm Follow-Up, Step 3 Final Notice</label>
+<label for="tone-friendly"><input id="tone-friendly" type="radio" name="tone" value="friendly"> Use one tone for all steps: Friendly Nudge</label>
+<label for="tone-firm"><input id="tone-firm" type="radio" name="tone" value="firm"> Use one tone for all steps: Firm Follow-Up</label>
+<label for="tone-final"><input id="tone-final" type="radio" name="tone" value="final"> Use one tone for all steps: Final Notice</label>
+</fieldset>
+<label class="check" for="headsup"><input id="headsup" type="checkbox"> Add an optional friendly heads-up before the due date (off by default)</label>
+<div id="headsup-days-wrap" hidden>
+<label for="headsup-days">Heads-up timing</label>
+<select id="headsup-days">
+<option value="-3">3 days before due (Day -3)</option>
+<option value="-1">1 day before due (Day -1)</option>
+</select>
+</div>
+<label for="terms">Optional contract-agreed terms (late fee or payment method, editable)</label>
+<textarea id="terms" maxlength="400" placeholder="[optional: per our signed agreement, ...]" aria-describedby="terms-help"></textarea>
+<p id="terms-help" class="muted">Only add terms your client agreed to in writing. Leave this blank to keep a bracketed placeholder in the Final Notice drafts so you can edit it before sending.</p>
+<p id="form-error" class="err" role="alert"></p>
+<button id="build" class="primary" type="button">Build reminders</button>
+<button id="example" class="secondary" type="button">Load example</button>
+<button id="clear" class="secondary" type="button">Clear</button>
+</section>
+
+<section class="card" id="results" hidden aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. Your 3-step follow-up schedule</h2>
+<p id="summary"></p>
+<p id="next-step" class="next-line"></p>
+<p class="muted" id="tracker-privacy">Sent-status tracker: stays in this browser only; do not enter bank, routing, card, tax, or SSN details. Tick a step when you have sent it yourself. Only which steps are marked sent, and when, is saved, per invoice label and due date.</p>
+<div class="table-wrap">
+<table id="schedule">
+<caption>Follow-up dates after the original due date</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col">Date</th><th scope="col">Timing</th><th scope="col">Sent status</th></tr></thead>
+<tbody id="schedule-body"></tbody>
+</table>
+</div>
+<p><button id="reset-sent" class="secondary" type="button">Clear sent status and saved data</button> <span id="tracker-state" class="muted" role="status"></span></p>
+
+<h2>3. Ready-to-copy drafts</h2>
+<p class="muted">By default the tone escalates by step. Pick one tone above to use it for all steps. Edit any draft before you copy it or open it in your email app. Nothing is sent from this page.</p>
+<p><button id="copy-all" class="primary" type="button">Copy all steps</button> <span id="copy-all-status" class="muted" role="status"></span></p>
+<div id="drafts"></div>
+
+<h2 id="guard-h">Before you send</h2>
+<p id="guard-note"></p>
+<ul id="checklist"></ul>
+
+<h2>4. Calendar reminder file</h2>
+<p id="ics-note">The download creates an .ics calendar file with the 3 follow-up dates for your own calendar app. This page sends no alerts and sends nothing to your client.</p>
+<button id="ics" class="primary" type="button">Download .ics reminders</button>
+<p id="ics-state" class="muted" role="status"></p>
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="invoice-reminder-builder" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</section>
+
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="invoice-reminder-builder" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>What you type on this page stays in this browser. The weekly deadline email is a separate form.</p>
+<p><a href="/deadlines/#signup">Get the free weekly deadline email</a>.</p>
+</section>
+
+<p>General guidance, not legal, tax or IT advice. This tool is not legal or debt-collection advice and sends nothing automatically.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer>
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice.</p>
+<p><a href="/privacy.html">Privacy</a> · <a href="/refund-policy.html">Refund Policy</a></p>
+</footer>
+</main>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var STEPS = [
+    { key: "1", n: 1, offset: 1, name: "Step 1", auto: "friendly" },
+    { key: "2", n: 2, offset: 7, name: "Step 2", auto: "firm" },
+    { key: "3", n: 3, offset: 14, name: "Step 3", auto: "final" }
+  ];
+  var TONE_NAMES = { friendly: "Friendly Nudge", firm: "Firm Follow-Up", final: "Final Notice" };
+  var TONE_PLACEHOLDER = "[optional: per our signed agreement, ...]";
+  var STORE_KEY = "fmp-invoice-reminder-sent-v1";
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  function $(id) { return document.getElementById(id); }
+  function clean(v, max) { return String(v || "").replace(/\s+/g, " ").trim().slice(0, max || 400); }
+  function clearNode(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+  function addDays(dt, n) { var x = new Date(dt.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(dt) { return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate()); }
+  function compact(dt) { return dt.getUTCFullYear() + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate()); }
+  function longDate(dt) { return DAYS[dt.getUTCDay()] + ", " + MONTHS[dt.getUTCMonth()] + " " + dt.getUTCDate() + ", " + dt.getUTCFullYear(); }
+  function todayIso() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+  function overdueLabel(offset) {
+    if (offset < 0) return Math.abs(offset) + (offset === -1 ? " day" : " days") + " before due";
+    if (offset === 0) return "Due today";
+    return offset + (offset === 1 ? " day" : " days") + " overdue";
+  }
+  function whenLabel(offset) { return offset < 0 ? "Day " + offset : "Day +" + offset; }
+
+  function schedule(dueIso, headsUpOffset) {
+    var due = parseDate(dueIso);
+    if (!due) return null;
+    var list = [];
+    if (headsUpOffset) {
+      var h = addDays(due, headsUpOffset);
+      list.push({ key: "pre", n: 0, offset: headsUpOffset, name: "Heads-up", auto: "heads", iso: iso(h), label: longDate(h), date: h });
+    }
+    STEPS.forEach(function (s) {
+      var d = addDays(due, s.offset);
+      list.push({ key: s.key, n: s.n, offset: s.offset, name: s.name, auto: s.auto, iso: iso(d), label: longDate(d), date: d });
+    });
+    return list;
+  }
+
+  function greeting(client) { return client ? "Hi " + client + "," : "Hello,"; }
+  function signoff(sender) { return sender ? "Thank you,\n" + sender : "Thank you"; }
+  function invoiceRef(inv) { return inv ? "invoice " + inv : "your invoice"; }
+  function amountPart(amount) { return amount ? " for " + amount : ""; }
+
+  function draft(tone, step, f) {
+    var ref = invoiceRef(f.invoice);
+    var Ref = ref.charAt(0).toUpperCase() + ref.slice(1);
+    var amt = amountPart(f.amount);
+    var dueTxt = "was due on " + f.dueLabel;
+    var terms = f.terms;
+    var subject, lines, sms;
+    if (tone === "heads") {
+      var days = Math.abs(step.offset);
+      var dayWord = days === 1 ? "day" : "days";
+      subject = "Upcoming due date: " + ref;
+      lines = [greeting(f.client), "",
+        "A friendly heads-up that " + ref + amt + " is due on " + f.dueLabel + ", " + days + " " + dayWord + " from now.",
+        "If you have any questions about the invoice, just reply and I will help."];
+      sms = (f.client ? "Hi " + f.client + ", " : "Hello, ") + "friendly heads-up that " + ref + amt + " is due on " + f.dueLabel + ". Thank you" + (f.sender ? ", " + f.sender : "") + "!";
+    } else if (tone === "firm") {
+      subject = "Follow-up: " + ref + " is past due";
+      lines = [greeting(f.client), "",
+        "I am following up on " + ref + amt + ", which " + dueTxt + " (" + overdueLabel(step.offset) + " as of " + step.label + ").",
+        "Our records still show it as unpaid. Please reply with the date you expect to send payment, or let me know if something needs to be corrected on the invoice."];
+      sms = (f.client ? "Hi " + f.client + ", " : "Hello, ") + "following up on " + ref + amt + ", which " + dueTxt + ". Could you reply with a payment date? Thank you" + (f.sender ? ", " + f.sender : "") + ".";
+    } else if (tone === "final") {
+      subject = "Final notice: " + ref + " remains unpaid";
+      lines = [greeting(f.client), "",
+        "This is a final notice that " + ref + amt + ", which " + dueTxt + ", is still unpaid as of " + step.label + " (" + overdueLabel(step.offset) + ").",
+        "Please send payment, or reply with a date we can expect it. If you have questions about the invoice, reply and I will help sort them out."];
+      if (terms) lines.push("", terms);
+      else lines.push("", TONE_PLACEHOLDER);
+      sms = (f.client ? "Hi " + f.client + ", " : "Hello, ") + "final notice: " + ref + amt + " " + dueTxt + " and is still unpaid. Please reply with a payment date. Thank you" + (f.sender ? ", " + f.sender : "") + ".";
+    } else {
+      subject = "Friendly reminder: " + ref;
+      lines = [greeting(f.client), "",
+        Ref + amt + " " + dueTxt + ". This is a friendly reminder in case it slipped through.",
+        "If you have already sent payment, thank you, and please disregard this note. Otherwise, please let me know if you need anything from me."];
+      sms = (f.client ? "Hi " + f.client + ", " : "Hello, ") + "friendly reminder that " + ref + amt + " " + dueTxt + ". Thank you" + (f.sender ? ", " + f.sender : "") + "!";
+    }
+    if (terms && tone !== "final") lines.push("", terms);
+    lines.push("", signoff(f.sender));
+    return { subject: subject, body: lines.join("\n"), sms: sms, tone: tone };
+  }
+
+  function toneFor(step, choice) {
+    if (step.key === "pre") return "heads";
+    if (choice === "escalate") return step.auto;
+    return choice;
+  }
+  function toneLabel(tone) { return tone === "heads" ? "Friendly heads-up" : TONE_NAMES[tone]; }
+
+  function icsEscape(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+  function fold(line) {
+    var out = [], cur = "", bytes = 0, limit = 75;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      var code = line.charCodeAt(i);
+      var b = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0xd800 || code >= 0xe000 ? 3 : 4;
+      if (b === 4) { i++; ch = ch + line[i]; }
+      if (bytes + b > limit) { out.push(cur); cur = " "; bytes = 1; }
+      cur += ch; bytes += b;
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+  function stamp(now) {
+    var d = now || new Date();
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + "Z";
+  }
+  function buildIcs(f, steps, now) {
+    var ref = f.invoice ? "invoice " + f.invoice : "unpaid invoice";
+    var who = f.client ? " for " + f.client : "";
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//First Mover Projects//Late Invoice Reminder Builder//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    steps.forEach(function (s) {
+      var what = s.key === "pre" ? "heads-up, " + whenLabel(s.offset) : "step " + s.n + " of 3, " + whenLabel(s.offset);
+      var action = s.key === "pre" ? "Reminder to review and send your own friendly heads-up for " : "Reminder to review and send your own follow-up for ";
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:invoice-reminder-" + compact(s.date) + "-" + (s.key === "pre" ? "headsup" : "step" + s.n) + "@firstmoverprojects.com");
+      lines.push("DTSTAMP:" + stamp(now));
+      lines.push("DTSTART;VALUE=DATE:" + compact(s.date));
+      lines.push("DTEND;VALUE=DATE:" + compact(addDays(s.date, 1)));
+      lines.push("SUMMARY:" + icsEscape((s.key === "pre" ? "Heads-up about " : "Follow up on ") + ref + who + " (" + what + ")"));
+      lines.push("DESCRIPTION:" + icsEscape(action + ref + ", due " + f.dueLabel + ". Nothing is sent automatically."));
+      lines.push("TRANSP:TRANSPARENT");
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+
+  function readForm() {
+    var toneEl = document.querySelector('input[name="tone"]:checked');
+    var hu = $("headsup").checked;
+    return {
+      client: clean($("client").value, 80),
+      invoice: clean($("invoice").value, 80),
+      amount: clean($("amount").value, 40),
+      due: $("due").value,
+      sender: clean($("sender").value, 120),
+      tone: toneEl ? toneEl.value : "escalate",
+      headsup: hu ? (+$("headsup-days").value || -3) : 0,
+      terms: String($("terms").value || "").replace(/\r\n?/g, "\n").trim().slice(0, 400)
+    };
+  }
+
+  var current = null;
+
+  function cell(tag, text) { var c = document.createElement(tag); c.textContent = text; return c; }
+
+  function copyText(text, status) {
+    function done(ok) { status.textContent = ok ? "Copied." : "Copy failed. Select the text and copy it manually."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  }
+
+  function statusSpan(id) {
+    var st = document.createElement("span");
+    st.className = "muted";
+    st.setAttribute("role", "status");
+    if (id) st.id = id;
+    return st;
+  }
+
+  function makeButton(text, cls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls || "secondary";
+    b.textContent = text;
+    return b;
+  }
+
+  function draftBlock(parent, id, label, value, rows, copyLabel) {
+    var lab = document.createElement("label");
+    lab.setAttribute("for", id);
+    lab.textContent = label;
+    var ta = document.createElement("textarea");
+    ta.id = id;
+    ta.value = value;
+    if (rows) ta.rows = rows;
+    var btn = makeButton(copyLabel);
+    btn.setAttribute("data-copy-target", id);
+    var st = statusSpan(id + "-status");
+    btn.addEventListener("click", function () { copyText(ta.value, st); });
+    parent.appendChild(lab);
+    parent.appendChild(ta);
+    parent.appendChild(btn);
+    parent.appendChild(document.createTextNode(" "));
+    parent.appendChild(st);
+    return ta;
+  }
+
+  // Sent-status tracker: only step keys and dates are stored, in this browser only.
+  function storeId(f) { return (f.invoice || "(no label)") + "|" + f.due; }
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function saveStore(obj) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; }
+  }
+  function sentMap(f) {
+    var all = loadStore();
+    var m = all[storeId(f)];
+    return m && typeof m === "object" && !Array.isArray(m) ? m : {};
+  }
+  function setSent(f, key, on) {
+    var all = loadStore();
+    var id = storeId(f);
+    var m = all[id] && typeof all[id] === "object" && !Array.isArray(all[id]) ? all[id] : {};
+    if (on) m[key] = todayIso();
+    else delete m[key];
+    if (Object.keys(m).length) all[id] = m;
+    else delete all[id];
+    return saveStore(all);
+  }
+
+  function nextDueKey(steps, sent) {
+    for (var i = 0; i < steps.length; i++) {
+      if (!sent[steps[i].key]) return steps[i].key;
+    }
+    return null;
+  }
+
+  function mailtoHref(subject, body) {
+    return "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
+  }
+
+  function sequenceText() {
+    if (!current) return "";
+    var f = current.f, out = [];
+    out.push("Invoice follow-up sequence" + (f.invoice ? ": " + f.invoice : ""));
+    out.push("Original due date: " + f.dueLabel);
+    current.steps.forEach(function (s) {
+      var k = s.key;
+      out.push("");
+      out.push("=== " + s.name + ": " + whenLabel(s.offset) + ", " + s.label + " (" + overdueLabel(s.offset) + "), " + toneLabel(current.tones[k]) + " ===");
+      out.push("Subject: " + $("subject-" + k).value);
+      out.push("");
+      out.push($("body-" + k).value);
+      out.push("");
+      out.push("Text message: " + $("sms-" + k).value);
+    });
+    return out.join("\n") + "\n";
+  }
+
+  function renderChecklist(f) {
+    var ul = $("checklist");
+    clearNode(ul);
+    var items = [
+      [!!f.invoice, "Invoice label or number entered"],
+      [!!f.amount, "Amount entered"],
+      [!!f.due, "Original due date entered"],
+      [true, "Each draft ends with one clear ask: send payment or reply with a payment date"],
+      [true, f.terms ? "Contract terms included exactly as you typed them" : "No late fees, interest, or consequences added (you did not enter contract-agreed terms)"],
+      [true, "Remove the bracketed placeholder or replace it with agreed terms before sending a Final Notice"]
+    ];
+    items.forEach(function (it) {
+      var li = document.createElement("li");
+      li.setAttribute("data-ok", it[0] ? "yes" : "no");
+      li.textContent = (it[0] ? "OK: " : "Check: ") + it[1];
+      ul.appendChild(li);
+    });
+  }
+
+  function renderTracker() {
+    if (!current) return;
+    var f = current.f, steps = current.steps;
+    var sent = sentMap(f);
+    var next = nextDueKey(steps, sent);
+    var tb = $("schedule-body");
+    clearNode(tb);
+    steps.forEach(function (s) {
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-step", s.key);
+      var isSent = !!sent[s.key];
+      var isNext = s.key === next;
+      if (isNext) tr.className = "next-due";
+      if (isSent) tr.className = "is-sent";
+      var th = cell("th", s.name);
+      th.setAttribute("scope", "row");
+      tr.appendChild(th);
+      tr.appendChild(cell("td", whenLabel(s.offset)));
+      var td = cell("td", s.label);
+      td.setAttribute("data-date", s.iso);
+      tr.appendChild(td);
+      tr.appendChild(cell("td", overdueLabel(s.offset)));
+      var st = document.createElement("td");
+      var lab = document.createElement("label");
+      lab.className = "sent-label";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = "sent-" + s.key;
+      cb.checked = isSent;
+      cb.setAttribute("data-sent-step", s.key);
+      var when = typeof sent[s.key] === "string" && parseDate(sent[s.key]) ? " " + sent[s.key] : "";
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(isSent ? " Sent" + when : " Mark sent"));
+      cb.addEventListener("change", function () {
+        var ok = setSent(f, s.key, cb.checked);
+        renderTracker();
+        $("tracker-state").textContent = ok ? "" : "This browser did not allow saving the sent status.";
+        var again = $("sent-" + s.key);
+        if (again) again.focus();
+      });
+      st.appendChild(lab);
+      if (isNext) {
+        var tag = document.createElement("span");
+        tag.className = "next-tag";
+        tag.textContent = "Next step due";
+        st.appendChild(tag);
+      }
+      tr.appendChild(st);
+      tb.appendChild(tr);
+    });
+    var nextStep = null;
+    steps.forEach(function (s) { if (s.key === next) nextStep = s; });
+    $("next-step").textContent = nextStep
+      ? "Next step due: " + nextStep.name + " (" + whenLabel(nextStep.offset) + ", " + nextStep.label + ")."
+      : "All steps are marked sent.";
+  }
+
+  function render() {
+    var f = readForm();
+    var err = $("form-error");
+    var steps = schedule(f.due, f.headsup);
+    $("headsup-days-wrap").hidden = !f.headsup;
+    if (!steps) {
+      err.textContent = "Enter the original due date to build the schedule.";
+      $("results").hidden = true;
+      current = null;
+      return;
+    }
+    err.textContent = "";
+    var due = parseDate(f.due);
+    f.dueLabel = longDate(due);
+    var tones = {};
+    steps.forEach(function (s) { tones[s.key] = toneFor(s, f.tone); });
+    current = { f: f, steps: steps, tones: tones };
+
+    var toneText = f.tone === "escalate"
+      ? "escalating by step (Step 1 Friendly Nudge, Step 2 Firm Follow-Up, Step 3 Final Notice)"
+      : "one tone for all steps, " + TONE_NAMES[f.tone];
+    $("summary").textContent = "Original due date: " + f.dueLabel + ". Tone: " + toneText + ".";
+
+    renderTracker();
+
+    var box = $("drafts");
+    clearNode(box);
+    steps.forEach(function (s) {
+      var k = s.key;
+      var d = draft(tones[k], s, f);
+      var wrap = document.createElement("div");
+      wrap.className = "step";
+      wrap.setAttribute("data-step", k);
+      wrap.setAttribute("data-tone", tones[k]);
+      var h = document.createElement("h3");
+      h.textContent = s.name + ": " + whenLabel(s.offset) + ", " + s.label;
+      wrap.appendChild(h);
+      var meta = document.createElement("p");
+      meta.className = "muted";
+      var od = document.createElement("span");
+      od.className = "overdue";
+      od.setAttribute("data-overdue-step", k);
+      od.textContent = overdueLabel(s.offset);
+      meta.appendChild(od);
+      meta.appendChild(document.createTextNode(" · Tone: " + toneLabel(tones[k])));
+      wrap.appendChild(meta);
+
+      var subjectTa = draftBlock(wrap, "subject-" + k, "Email subject", d.subject, 0, "Copy subject");
+      var bodyTa = draftBlock(wrap, "body-" + k, "Email body", d.body, 9, "Copy email body");
+      draftBlock(wrap, "sms-" + k, "Text message", d.sms, 3, "Copy text message");
+
+      var mail = document.createElement("a");
+      mail.className = "mailto";
+      mail.id = "mailto-" + k;
+      mail.textContent = "Open in email app";
+      mail.setAttribute("href", mailtoHref(d.subject, d.body));
+      var sync = function () { mail.setAttribute("href", mailtoHref(subjectTa.value, bodyTa.value)); };
+      subjectTa.addEventListener("input", sync);
+      bodyTa.addEventListener("input", sync);
+      var note = document.createElement("span");
+      note.className = "muted";
+      note.textContent = " Opens your own email app with this draft. Nothing is sent until you press send there.";
+      var row = document.createElement("p");
+      row.appendChild(mail);
+      row.appendChild(note);
+      wrap.appendChild(row);
+      box.appendChild(wrap);
+    });
+
+    $("guard-note").textContent = f.terms
+      ? "Built-in guard: your contract-agreed terms are added exactly as you typed them. The drafts add no other late fees, interest, or consequences."
+      : "Built-in guard: you did not enter contract-agreed terms, so no draft adds late fees, interest, or consequences. Final Notice drafts keep a bracketed placeholder for you to edit or delete.";
+    renderChecklist(f);
+    $("ics-note").textContent = steps.length === 4
+      ? "The download creates an .ics calendar file with the heads-up date and the 3 follow-up dates for your own calendar app. This page sends no alerts and sends nothing to your client."
+      : "The download creates an .ics calendar file with the 3 follow-up dates for your own calendar app. This page sends no alerts and sends nothing to your client.";
+    $("ics-state").textContent = "";
+    $("copy-all-status").textContent = "";
+    $("results").hidden = false;
+  }
+
+  function downloadIcs() {
+    if (!current) return;
+    var text = buildIcs(current.f, current.steps);
+    var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.setAttribute("download", "invoice-reminders.ics");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    $("ics-state").textContent = "Calendar file created with " + current.steps.length + " reminder dates.";
+  }
+
+  $("build").addEventListener("click", render);
+  $("ics").addEventListener("click", downloadIcs);
+  $("copy-all").addEventListener("click", function () { copyText(sequenceText(), $("copy-all-status")); });
+  $("reset-sent").addEventListener("click", function () {
+    if (!current) return;
+    var ok = false;
+    try { localStorage.removeItem(STORE_KEY); ok = true; } catch (e) { ok = false; }
+    renderTracker();
+    $("tracker-state").textContent = ok ? "Saved sent status cleared from this browser." : "This browser did not allow clearing the saved sent status.";
+  });
+  ["client", "invoice", "amount", "due", "sender", "terms"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if (!$("results").hidden || id === "due") render(); });
+  });
+  ["headsup", "headsup-days"].forEach(function (id) {
+    $(id).addEventListener("change", function () { if (current || $("due").value) render(); else $("headsup-days-wrap").hidden = !$("headsup").checked; });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="tone"]'), function (r) {
+    r.addEventListener("change", function () { if (current) render(); });
+  });
+  $("example").addEventListener("click", function () {
+    $("client").value = "Alex";
+    $("invoice").value = "INV-1042";
+    $("amount").value = "$450.00";
+    $("due").value = "2026-12-15";
+    $("sender").value = "Sample Studio";
+    $("terms").value = "";
+    $("tone-escalate").checked = true;
+    $("headsup").checked = false;
+    render();
+  });
+  $("clear").addEventListener("click", function () {
+    ["client", "invoice", "amount", "due", "sender", "terms"].forEach(function (id) { $(id).value = ""; });
+    $("tone-escalate").checked = true;
+    $("headsup").checked = false;
+    $("headsup-days-wrap").hidden = true;
+    $("form-error").textContent = "";
+    $("results").hidden = true;
+    current = null;
+  });
+
+  window.InvoiceReminderBuilder = { schedule: schedule, draft: draft, buildIcs: buildIcs, parseDate: parseDate, toneFor: toneFor };
+})();
+</script>
+</body>
+</html>
