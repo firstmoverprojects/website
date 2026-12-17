@@ -49,9 +49,10 @@ Run by First Mover Projects, PO Box 98, Firth, NE 68358. Contact: firstmoverproj
 - [Tools and templates](https://firstmoverprojects.com/tools/): Offline CSV review tools, checklists, kits and workbooks sold on Gumroad.
 - [Shopify QuickBooks connector migration problems](https://firstmoverprojects.com/help/shopify-quickbooks-connector-migration-problems.html): Common problems and checks.
 - [Deadline Finder](https://firstmoverprojects.com/deadlines/finder/): Filter deadlines by the tools you use.
-- [Games](https://firstmoverprojects.com/games/): Seven free browser games by First Mover Projects: Bidwick, Shutter Cats, Chalkfair, Dippenmoor, Bunkhollow, Quirebrook, and Heapwell.
+- [Games](https://firstmoverprojects.com/games/): Eight free browser games by First Mover Projects: Bidwick, Shutter Cats, Chalkfair, Dippenmoor, Bunkhollow, Quirebrook, Heapwell, and Subscription Dodge
 - [Bidwick](https://firstmoverprojects.com/games/bidwick/): Coins-only storage auction. Three flashlight peeks, then a bid. Free in the browser.
 - [Heapwell](https://firstmoverprojects.com/games/heapwell/): Top-down pile sort. Drag buttons, beads, washers, leaves, and shells into bins. Free in the browser. The save stays on the device.
+- [Subscription Dodge](https://firstmoverprojects.com/games/subscription-dodge/): Fictional parody reflex game. Tap Cancel on made-up subscription popups before the fake bill hits. Free in the browser, no ads. The best score stays on the device.
 
 ## Feeds
 - [Calendar file (.ics)](https://firstmoverprojects.com/deadlines/deadlines.ics)

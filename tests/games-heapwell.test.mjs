@@ -112,8 +112,8 @@ test("Heapwell card text and the page-level advice and thanks lines", () => {
   assert.ok(card.lastIndexOf("</section>") < adviceAt);
   assert.ok(adviceAt < thanksAt && thanksAt < alsoAt);
   assert.equal(card.slice(thanksAt, alsoAt).includes(thanks), true);
-  assert.equal(card.includes("Seven short games"), true);
-  assert.equal(card.includes("Six short games"), false);
+  assert.equal(card.includes("Eight short games"), true);
+  assert.equal(card.includes("Seven short games"), false);
 });
 
 test("Heapwell boots cleanly, holds 30 fps, and fits 360x640", async () => {
