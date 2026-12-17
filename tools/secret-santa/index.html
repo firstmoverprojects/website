@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/secret-santa/">
+<title>No-Email Secret Santa Draw (free, no login)</title>
+<meta name="description" content="Free Secret Santa draw with no login and no email. Add names and optional exclusions, then reveal by passing one device or by private-looking links. Runs in your browser.">
+<meta property="og:title" content="No-Email Secret Santa Draw (free, no login)">
+<meta property="og:description" content="Free Secret Santa draw with no login and no email. Add names and optional exclusions, then reveal by passing one device or by private-looking links. Runs in your browser.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/secret-santa/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No-Email Secret Santa Draw (free, no login)">
+<meta name="twitter:description" content="Free Secret Santa draw with no login and no email. Add names and optional exclusions, then reveal by passing one device or by private-looking links. Runs in your browser.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9;overflow-wrap:anywhere;max-width:100%}
+main{max-width:860px;margin:0 auto;padding:16px;min-width:0}
+h1{font-size:1.6rem;margin:.4em 0}
+h2{font-size:1.15rem;margin:1.2em 0 .4em}
+h3{font-size:1.05rem;margin:.8em 0 .3em}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.muted{color:#3d4651}
+a{color:#0055ff}
+main p a,main li a{text-decoration:underline;text-underline-offset:2px}
+label{display:block;font-weight:600;margin-top:12px}
+input:not([type="checkbox"]),select,textarea{width:100%;max-width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:150px}
+button{font:inherit;min-height:48px;padding:10px 18px;border-radius:8px;cursor:pointer;margin:12px 8px 0 0;max-width:100%;white-space:normal}
+button.primary{background:#0055ff;color:#fff;border:0}
+button.primary:hover{background:#0044cc}
+button.secondary{background:#fff;color:#1b1f24;border:1px solid #dde1e6}
+button.small{min-height:44px;padding:6px 12px;margin:4px 6px 4px 0}
+button.name-btn{display:block;width:100%;text-align:left;background:#fff;color:#1b1f24;border:1px solid #b9c0c8;font-weight:600;margin:8px 0 0}
+button.name-btn.done{color:#5a636e;background:#eef1f5}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end}
+label.check{font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px;margin-top:12px}
+label.check input{width:22px;height:22px}
+fieldset{border:1px solid #dde1e6;border-radius:8px;margin:12px 0;padding:8px 12px;min-width:0;max-width:100%}
+legend{font-weight:600;padding:0 6px}
+ul.plain{list-style:none;padding:0;margin:8px 0}
+ul.plain li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #eef1f5}
+.msg{border-radius:8px;padding:10px 12px;margin:12px 0}
+.err{background:#fde8e6;color:#8a1c12;border:1px solid #f0b8b2}
+.notice{background:#fff8e6;border:1px solid #f0d58a}
+.ok{background:#e3f4e6;color:#1d6b2c;border:1px solid #b7dfbf}
+.match{font-size:1.6rem;font-weight:700;margin:.4em 0}
+.linkbox{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#eef1f5;padding:8px;border-radius:6px;overflow-wrap:anywhere;word-break:break-all;flex:1 1 100%;min-width:0}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1b1f24;padding:.5rem .75rem;z-index:2}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0;box-sizing:border-box}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+footer{margin:8px 0 24px}
+.check-list{margin:.3em 0;padding-left:1.2em}
+textarea.all-links{min-height:120px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#print-slips{margin:8px 0}
+.slip{border:1px dashed #8b95a1;border-radius:8px;padding:12px;margin:0 0 10px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.slip-name{font-weight:700;font-size:1.1rem;margin:0}
+.slip-fold{border-top:1px dashed #8b95a1;margin:10px 0;font-size:.85rem;color:#3d4651;text-align:center}
+.slip-secret{margin:6px 0 0}
+#organizer-list{margin:8px 0}
+@media print{
+  body{background:#fff}
+  body.print-slips main > *:not(#print-slips){display:none !important}
+  body.print-slips #print-slips{display:block !important}
+  .slip{border:1px dashed #000}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "No-Email Secret Santa Draw",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://firstmoverprojects.com/tools/secret-santa/",
+  "description": "Free Secret Santa draw with no login and no email. Add participant names and optional cannot-draw exclusions, then reveal matches by passing one device or with encoded reveal links. Everything runs in your browser.",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-17"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+
+<div id="setup-view">
+<h1>No-Email Secret Santa Draw</h1>
+<p>Draw names for a gift exchange without creating an account. Add at least 3 first names or nicknames, add any "cannot draw" pairs, then reveal matches by passing one device around, by sending each person a reveal link, or with printable slips. All three come from the same draw.</p>
+<p id="privacy-notice" class="msg notice"><strong>Privacy:</strong> use first names or nicknames only. This tool needs zero login, zero email and zero server storage. Everything runs in this browser, and nothing you type is uploaded or saved.</p>
+
+<section class="card" aria-labelledby="names-h">
+<h2 id="names-h">1. Participants</h2>
+<label for="names">Names, one per line (at least 3)</label>
+<textarea id="names" name="names" autocomplete="off" spellcheck="false" placeholder="Alex&#10;Jordan&#10;Sam"></textarea>
+<label for="note">Gift budget or exchange note (optional)</label>
+<input id="note" name="note" type="text" maxlength="200" autocomplete="off" placeholder="For example: about $20, party on Dec 24">
+</section>
+
+<section class="card" aria-labelledby="excl-h">
+<h2 id="excl-h">2. Cannot-draw pairs (optional)</h2>
+<p class="muted">Use this for partners, siblings or anyone who should not draw a certain person. Pairs use the names above.</p>
+<div class="row">
+<div>
+<label for="excl-a">This person</label>
+<select id="excl-a"></select>
+</div>
+<div>
+<label for="excl-b">Cannot draw</label>
+<select id="excl-b"></select>
+</div>
+</div>
+<label class="check" for="excl-mutual"><input id="excl-mutual" type="checkbox"> Also block the other way (they cannot draw each other)</label>
+<button id="excl-add" type="button" class="secondary">Add pair</button>
+<p id="excl-msg" class="msg err" role="alert" hidden></p>
+<ul id="excl-list" class="plain" aria-label="Cannot-draw pairs"></ul>
+<label class="check" for="avoid-swaps"><input id="avoid-swaps" type="checkbox"> Avoid two-person swaps (no two people draw each other)</label>
+<div id="rule-check" class="msg" role="status" aria-live="polite" hidden></div>
+</section>
+
+<section class="card" aria-labelledby="draw-h">
+<h2 id="draw-h">3. Draw names</h2>
+<button id="draw" type="button" class="primary">Draw names</button>
+<p id="draw-error" class="msg err" role="alert" hidden></p>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-h" hidden>
+<h2 id="result-h">4. Reveal the matches</h2>
+<p id="result-note"></p>
+<p id="organizer-note" class="muted">Matches are hidden from the organizer. Use one of the three ways below, all made from this same draw.</p>
+<button id="organizer-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="organizer-list">Show all matches (organizer)</button>
+<ul id="organizer-list" class="plain" hidden></ul>
+
+<div id="pass-panel">
+<h3>Pass the device</h3>
+<p class="muted">Pass one device around. Each person taps their own name, confirms it is them, looks at their match, then hides it before passing the device on.</p>
+<div id="name-buttons"></div>
+<p id="pass-status" class="muted" role="status"></p>
+
+<div id="confirm-box" class="card" hidden>
+<p id="confirm-text" class="match"></p>
+<button id="confirm-yes" type="button" class="primary">Yes, reveal my match</button>
+<button id="confirm-no" type="button" class="secondary">No, go back</button>
+</div>
+
+<div id="reveal-box" class="card" hidden>
+<p id="reveal-for"></p>
+<p id="reveal-match" class="match"></p>
+<p id="reveal-note"></p>
+<button id="reveal-hide" type="button" class="primary">Hide and pass the device</button>
+</div>
+</div>
+
+<div id="links-panel">
+<h3>Reveal links</h3>
+<p id="link-security" class="msg notice"><strong>Link security:</strong> these reveal links are encoded (obfuscated), not encrypted. Anyone who has a link, or who inspects it, can see that person's match. A chat app or browser history may also keep the link. Send each person only their own link, in a private message.</p>
+<ul id="links-list" class="plain" aria-label="Reveal links"></ul>
+<h3 id="all-links-h">Copy all links</h3>
+<p id="link-security-all" class="msg notice"><strong>Link security:</strong> these reveal links are encoded (obfuscated), not encrypted. Anyone who has a link, or who inspects it, can see that person's match, and chat or browser history may keep the link. Do not paste the full list of links into a group chat, because everyone there could see every match. Send each line only to that person, in a private message.</p>
+<label for="all-links">All reveal links, one per line</label>
+<textarea id="all-links" class="all-links" readonly></textarea>
+<button id="copy-all" type="button" class="secondary">Copy all links</button>
+<span id="copy-all-status" class="muted" role="status"></span>
+</div>
+
+<div id="slips-panel">
+<h3>Printable slips</h3>
+<p class="muted">Print one slip per person, then fold each slip on the dashed line so the match is inside. On this screen the matches stay hidden.</p>
+<button id="print-slips-btn" type="button" class="secondary">Print slips</button>
+<div id="slips-preview"></div>
+</div>
+
+<button id="redraw" type="button" class="secondary">Draw again</button>
+<button id="reset" type="button" class="secondary">Start over</button>
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="secret-santa" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</section>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>Names and draws stay in this browser. The weekly deadline email is a separate form.</p>
+<p><a href="/deadlines/#signup">Get the free weekly deadline email</a>.</p>
+</section>
+
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="secret-santa" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</div>
+
+<div id="link-view" hidden>
+<h1>Your Secret Santa match</h1>
+<section class="card" id="link-card" aria-labelledby="link-card-h">
+<h2 id="link-card-h">Reveal link</h2>
+<p id="link-greeting"></p>
+<p id="link-error" class="msg err" role="alert" hidden></p>
+<button id="link-reveal" type="button" class="primary">Reveal my match</button>
+<div id="link-result" hidden>
+<p>You are buying a gift for:</p>
+<p id="link-match" class="match"></p>
+<p id="link-note"></p>
+</div>
+<p id="link-security-2" class="msg notice"><strong>Link security:</strong> reveal links are encoded (obfuscated), not encrypted. Anyone with this link, or who inspects it, can see this match, and chat or browser history may keep the link.</p>
+<p><a id="link-new" href="/tools/secret-santa/">Start a new draw</a></p>
+</section>
+<p id="privacy-notice-2" class="msg notice"><strong>Privacy:</strong> this link is read in this browser only. Zero login, zero email, zero server storage.</p>
+</div>
+
+<h2>How it works</h2>
+<ul>
+<li>Nobody draws their own name, and no cannot-draw pair is used.</li>
+<li>If the cannot-draw pairs make a valid draw impossible, the page says so instead of getting stuck.</li>
+<li>Nothing is stored. If you reload or close the draw page, the draw is gone, so copy or print what you need first.</li>
+<li>Pass the device, reveal links and printable slips all come from the same draw.</li>
+</ul>
+<p>General guidance, not legal, tax or IT advice.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer>
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice.</p>
+<p><a href="/privacy.html">Privacy</a> &middot; <a href="/refund-policy.html">Refund Policy</a> &middot; <a href="/tools/">All tools</a></p>
+</footer>
+</main>
+<div id="print-slips" hidden aria-hidden="true"></div>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var MIN_NAMES = 3;
+  var MAX_NAMES = 60;
+  var MAX_NAME_LEN = 40;
+  var STEP_CAP = 200000;
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function clearNode(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    if (cls) n.setAttribute("class", cls);
+    return n;
+  }
+  function show(node, on) { if (on) node.removeAttribute("hidden"); else node.setAttribute("hidden", ""); }
+  function setMsg(node, text) {
+    node.textContent = text || "";
+    show(node, !!text);
+  }
+  function normKey(name) { return name.replace(/\s+/g, " ").trim().toLowerCase(); }
+  function cleanName(raw) { return String(raw).replace(/\s+/g, " ").trim(); }
+
+  function randomInt(max) {
+    // max is exclusive
+    if (max <= 1) return 0;
+    var c = window.crypto || window.msCrypto;
+    if (c && c.getRandomValues) {
+      var limit = Math.floor(4294967296 / max) * max;
+      var buf = new Uint32Array(1);
+      for (var tries = 0; tries < 20; tries++) {
+        c.getRandomValues(buf);
+        if (buf[0] < limit) return buf[0] % max;
+      }
+    }
+    return Math.floor(Math.random() * max);
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = randomInt(i + 1);
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  // ---------- validation ----------
+  function parseNames(text) {
+    var lines = String(text || "").split(/\r?\n|,/);
+    var names = [];
+    var seen = Object.create(null);
+    var dupes = [];
+    var tooLong = [];
+    for (var i = 0; i < lines.length; i++) {
+      var name = cleanName(lines[i]);
+      if (!name) continue;
+      if (name.length > MAX_NAME_LEN) tooLong.push(name);
+      var key = normKey(name);
+      if (seen[key]) { if (dupes.indexOf(name) === -1) dupes.push(name); continue; }
+      seen[key] = true;
+      names.push(name);
+    }
+    if (tooLong.length) {
+      return { ok: false, error: "Each name must be " + MAX_NAME_LEN + " characters or fewer. Please shorten: " + tooLong.map(function (n) { return n.slice(0, MAX_NAME_LEN) + "..."; }).join(", ") };
+    }
+    if (dupes.length) {
+      return { ok: false, error: "Each name must be different. Please fix the duplicate name" + (dupes.length > 1 ? "s" : "") + ": " + dupes.join(", ") + "." };
+    }
+    if (names.length < MIN_NAMES) {
+      return { ok: false, error: "Add at least " + MIN_NAMES + " names, one per line. You entered " + names.length + "." };
+    }
+    if (names.length > MAX_NAMES) {
+      return { ok: false, error: "This tool supports up to " + MAX_NAMES + " names. You entered " + names.length + "." };
+    }
+    return { ok: true, names: names };
+  }
+
+  // ---------- bounded derangement solver ----------
+  // exclusions: array of [giverIndex, receiverIndex] meaning giver cannot draw receiver.
+  // Returns { ok: true, assignment: [...] } where assignment[i] is the index i gives to,
+  // or { ok: false, reason: "impossible" | "limit", steps: n }.
+  function solveDraw(n, exclusions, stepCap, options) {
+    var avoidSwaps = !!(options && options.avoidSwaps);
+    var cap = stepCap || STEP_CAP;
+    var blocked = [];
+    var i, j;
+    for (i = 0; i < n; i++) {
+      blocked.push(Object.create(null));
+      blocked[i][i] = true;
+    }
+    (exclusions || []).forEach(function (pair) {
+      var a = pair[0], b = pair[1];
+      if (a >= 0 && a < n && b >= 0 && b < n) blocked[a][b] = true;
+    });
+    var assignment = new Array(n).fill(-1);
+    var used = new Array(n).fill(false);
+    var steps = 0;
+    var hitLimit = false;
+
+    function candidates(giver) {
+      var out = [];
+      for (var r = 0; r < n; r++) {
+        if (used[r] || blocked[giver][r]) continue;
+        // No two-person swap: r must not already give to this giver.
+        if (avoidSwaps && assignment[r] === giver) continue;
+        out.push(r);
+      }
+      return out;
+    }
+
+    function search(done) {
+      if (done === n) return true;
+      // Quick feasibility: every open receiver must be reachable by some open giver.
+      for (var r = 0; r < n; r++) {
+        if (used[r]) continue;
+        var reachable = false;
+        for (var g = 0; g < n; g++) {
+          if (assignment[g] === -1 && !blocked[g][r]) { reachable = true; break; }
+        }
+        if (!reachable) return false;
+      }
+      // MRV with randomized tie-breaking.
+      var order = shuffle(Array.from({ length: n }, function (_, k) { return k; }));
+      var best = -1, bestCands = null;
+      for (var k = 0; k < n; k++) {
+        var giver = order[k];
+        if (assignment[giver] !== -1) continue;
+        var c = candidates(giver);
+        if (c.length === 0) return false;
+        if (best === -1 || c.length < bestCands.length) {
+          best = giver; bestCands = c;
+          if (c.length === 1) break;
+        }
+      }
+      shuffle(bestCands);
+      for (var m = 0; m < bestCands.length; m++) {
+        steps++;
+        if (steps > cap) { hitLimit = true; return false; }
+        var recv = bestCands[m];
+        assignment[best] = recv;
+        used[recv] = true;
+        if (search(done + 1)) return true;
+        assignment[best] = -1;
+        used[recv] = false;
+        if (hitLimit) return false;
+      }
+      return false;
+    }
+
+    if (n < 2) return { ok: false, reason: "impossible", steps: 0 };
+    if (search(0)) return { ok: true, assignment: assignment.slice(), steps: steps };
+    return { ok: false, reason: hitLimit ? "limit" : "impossible", steps: steps };
+  }
+
+  function isValidDraw(n, assignment, exclusions, options) {
+    var avoidSwaps = !!(options && options.avoidSwaps);
+    if (!assignment || assignment.length !== n) return false;
+    var seen = new Array(n).fill(false);
+    for (var i = 0; i < n; i++) {
+      var j = assignment[i];
+      if (typeof j !== "number" || j < 0 || j >= n || j === i || seen[j]) return false;
+      if (avoidSwaps && assignment[j] === i) return false;
+      seen[j] = true;
+    }
+    return (exclusions || []).every(function (p) { return assignment[p[0]] !== p[1]; });
+  }
+
+  // ---------- pre-draw rule check ----------
+  // Finds obvious problems (a giver with nobody left, a receiver nobody can draw) and then
+  // runs the bounded solver to confirm a valid draw exists. Returns { ok, problems: [text] }.
+  function checkRules(names, exclusions, avoidSwaps) {
+    var n = names.length;
+    var blocked = [];
+    var i, r, g;
+    for (i = 0; i < n; i++) {
+      blocked.push(Object.create(null));
+      blocked[i][i] = true;
+    }
+    (exclusions || []).forEach(function (pr) {
+      if (pr[0] >= 0 && pr[0] < n && pr[1] >= 0 && pr[1] < n) blocked[pr[0]][pr[1]] = true;
+    });
+    var problems = [];
+    for (g = 0; g < n; g++) {
+      var canGive = 0;
+      for (r = 0; r < n; r++) if (!blocked[g][r]) canGive++;
+      if (canGive === 0) {
+        problems.push(names[g] + " cannot draw anyone, because every other name is blocked for " + names[g] + ". Fix: remove a cannot-draw pair that starts with " + names[g] + ".");
+      }
+    }
+    for (r = 0; r < n; r++) {
+      var givers = 0;
+      for (g = 0; g < n; g++) if (!blocked[g][r]) givers++;
+      if (givers === 0) {
+        problems.push("Nobody can draw " + names[r] + ". Fix: remove a cannot-draw pair that ends with " + names[r] + ".");
+      }
+    }
+    if (problems.length) return { ok: false, problems: problems };
+    var opts = { avoidSwaps: !!avoidSwaps };
+    var res = solveDraw(n, exclusions, STEP_CAP, opts);
+    if (res.ok && isValidDraw(n, res.assignment, exclusions, opts)) return { ok: true, problems: [] };
+    if (res.reason === "limit") {
+      return { ok: false, problems: ["The rule check could not confirm a valid draw within the safety limit. Fix: remove some cannot-draw pairs and check again."] };
+    }
+    if (avoidSwaps) {
+      var plain = solveDraw(n, exclusions, STEP_CAP, { avoidSwaps: false });
+      if (plain.ok) {
+        return { ok: false, problems: ["No valid draw is possible while \"Avoid two-person swaps\" is on. Fix: turn off \"Avoid two-person swaps\", or remove a cannot-draw pair."] };
+      }
+    }
+    return { ok: false, problems: ["These cannot-draw pairs make a valid draw impossible, even though nobody is fully blocked. Fix: remove or change one cannot-draw pair, for example the last one you added."] };
+  }
+
+  // ---------- reveal link encoding (base64url of UTF-8 JSON; encoded, not encrypted) ----------
+  function toBase64Url(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function fromBase64Url(s) {
+    if (!/^[A-Za-z0-9_-]+$/.test(s) || s.length > 4000) throw new Error("bad encoding");
+    var b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+  function encodeReveal(payload) {
+    return toBase64Url(JSON.stringify(payload));
+  }
+  function decodeReveal(code) {
+    var obj = JSON.parse(fromBase64Url(code));
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("bad payload");
+    if (obj.v !== 1) throw new Error("bad version");
+    if (typeof obj.t !== "string" || typeof obj.m !== "string") throw new Error("bad fields");
+    var t = cleanName(obj.t), m = cleanName(obj.m);
+    if (!t || !m || t.length > MAX_NAME_LEN || m.length > MAX_NAME_LEN) throw new Error("bad names");
+    var note = typeof obj.n === "string" ? obj.n.trim().slice(0, 200) : "";
+    return { t: t, m: m, n: note };
+  }
+  function readHashCode(hash) {
+    var h = String(hash || "");
+    if (h.charAt(0) === "#") h = h.slice(1);
+    if (h.indexOf("r=") !== 0) return null;
+    return h.slice(2);
+  }
+
+  window.SecretSanta = {
+    parseNames: parseNames,
+    solveDraw: solveDraw,
+    isValidDraw: isValidDraw,
+    checkRules: checkRules,
+    encodeReveal: encodeReveal,
+    decodeReveal: decodeReveal,
+    STEP_CAP: STEP_CAP
+  };
+
+  // ---------- state ----------
+  var exclusions = []; // { a: name, b: name, mutual: bool }
+  var draw = null; // { names: [], assignment: [], note: "" }
+  var revealed = {};
+  var current = -1;
+
+  var namesEl = $("names");
+
+  function currentNames() {
+    var parsed = parseNames(namesEl.value);
+    if (parsed.ok) return parsed.names;
+    // For the selects, list unique non-empty names even if not yet valid.
+    var out = [], seen = Object.create(null);
+    String(namesEl.value || "").split(/\r?\n|,/).forEach(function (raw) {
+      var n = cleanName(raw);
+      if (!n || n.length > MAX_NAME_LEN) return;
+      var k = normKey(n);
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(n);
+    });
+    return out;
+  }
+
+  function fillSelect(sel, names) {
+    var prev = sel.value;
+    clearNode(sel);
+    var blank = el("option", names.length ? "Choose a name" : "Add names first");
+    blank.setAttribute("value", "");
+    sel.appendChild(blank);
+    names.forEach(function (n) {
+      var o = el("option", n);
+      o.setAttribute("value", n);
+      sel.appendChild(o);
+    });
+    if (names.indexOf(prev) !== -1) sel.value = prev;
+  }
+
+  function renderExclusions() {
+    var names = currentNames();
+    var keys = names.map(normKey);
+    exclusions = exclusions.filter(function (e) {
+      return keys.indexOf(normKey(e.a)) !== -1 && keys.indexOf(normKey(e.b)) !== -1;
+    });
+    fillSelect($("excl-a"), names);
+    fillSelect($("excl-b"), names);
+    var list = $("excl-list");
+    clearNode(list);
+    exclusions.forEach(function (e, idx) {
+      var li = el("li");
+      var label = e.mutual ? e.a + " and " + e.b + " cannot draw each other" : e.a + " cannot draw " + e.b;
+      li.appendChild(el("span", label));
+      var rm = el("button", "Remove", "secondary small");
+      rm.setAttribute("type", "button");
+      rm.setAttribute("aria-label", "Remove pair: " + label);
+      rm.addEventListener("click", function () {
+        exclusions.splice(idx, 1);
+        renderExclusions();
+      });
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+    updateRuleCheck();
+  }
+
+  function updateRuleCheck() {
+    var box = $("rule-check");
+    clearNode(box);
+    var parsed = parseNames(namesEl.value);
+    if (!parsed.ok) {
+      box.setAttribute("class", "msg");
+      show(box, false);
+      return;
+    }
+    var res = checkRules(parsed.names, exclusionIndexes(parsed.names), $("avoid-swaps").checked);
+    clearNode(box);
+    if (res.ok) {
+      box.setAttribute("class", "msg ok");
+      box.appendChild(el("strong", "Rule check: "));
+      box.appendChild(document.createTextNode("a valid draw is possible with these names and rules."));
+    } else {
+      box.setAttribute("class", "msg err");
+      box.appendChild(el("strong", "Rule check: this setup cannot be drawn."));
+      var ul = el("ul", null, "check-list");
+      res.problems.forEach(function (t) { ul.appendChild(el("li", t)); });
+      box.appendChild(ul);
+    }
+    show(box, true);
+  }
+
+  function addExclusion() {
+    var a = $("excl-a").value, b = $("excl-b").value;
+    var mutual = $("excl-mutual").checked;
+    var msg = $("excl-msg");
+    if (!a || !b) { setMsg(msg, "Choose both names before adding a pair."); return; }
+    if (a === b) { setMsg(msg, "Choose two different names. Nobody draws their own name anyway."); return; }
+    var dup = exclusions.some(function (e) {
+      if (e.a === a && e.b === b) return true;
+      if (mutual && e.a === b && e.b === a) return true;
+      if (e.mutual && ((e.a === a && e.b === b) || (e.a === b && e.b === a))) return true;
+      return false;
+    });
+    if (dup) { setMsg(msg, "That pair is already on the list."); return; }
+    setMsg(msg, "");
+    if (mutual) {
+      exclusions = exclusions.filter(function (e) { return !((e.a === a && e.b === b) || (e.a === b && e.b === a)); });
+    }
+    exclusions.push({ a: a, b: b, mutual: mutual });
+    $("excl-mutual").checked = false;
+    renderExclusions();
+  }
+
+  function exclusionIndexes(names) {
+    var idx = Object.create(null);
+    names.forEach(function (n, i) { idx[normKey(n)] = i; });
+    var out = [];
+    exclusions.forEach(function (e) {
+      var a = idx[normKey(e.a)], b = idx[normKey(e.b)];
+      if (a === undefined || b === undefined) return;
+      out.push([a, b]);
+      if (e.mutual) out.push([b, a]);
+    });
+    return out;
+  }
+
+  function hideDrawSteps() {
+    show($("confirm-box"), false);
+    show($("reveal-box"), false);
+  }
+
+  function renderPassList() {
+    var box = $("name-buttons");
+    clearNode(box);
+    draw.names.forEach(function (n, i) {
+      var b = el("button", revealed[i] ? n + " (revealed)" : n, "name-btn" + (revealed[i] ? " done" : ""));
+      b.setAttribute("type", "button");
+      b.setAttribute("data-index", String(i));
+      b.addEventListener("click", function () {
+        current = i;
+        hideDrawSteps();
+        $("confirm-text").textContent = "Are you " + n + "?";
+        show($("confirm-box"), true);
+        $("confirm-yes").focus();
+      });
+      box.appendChild(b);
+    });
+    var count = Object.keys(revealed).length;
+    $("pass-status").textContent = count + " of " + draw.names.length + " people have revealed their match.";
+  }
+
+  function baseUrl() {
+    return window.location.href.split("#")[0];
+  }
+
+  function copyText(text, status) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      status.textContent = ok ? "Link copied." : "Copy did not work. Select the link and copy it yourself.";
+    }
+    var clip = navigator.clipboard;
+    if (clip && clip.writeText && window.isSecureContext) {
+      try {
+        clip.writeText(text).then(function () { status.textContent = "Link copied."; }, fallback);
+        return;
+      } catch (e) { /* fall through */ }
+    }
+    fallback();
+  }
+
+  function linkFor(i) {
+    var payload = { v: 1, t: draw.names[i], m: draw.names[draw.assignment[i]] };
+    if (draw.note) payload.n = draw.note;
+    return baseUrl() + "#r=" + encodeReveal(payload);
+  }
+
+  function shareLink(name, url, status) {
+    if (navigator.share) {
+      try {
+        var pending = navigator.share({ title: "Secret Santa reveal link", text: "Secret Santa reveal link for " + name, url: url });
+        if (pending && pending.then) {
+          pending.then(function () { status.textContent = "Share sheet opened."; }, function (err) {
+            if (err && err.name === "AbortError") { status.textContent = ""; return; }
+            copyText(url, status);
+          });
+          return;
+        }
+      } catch (e) { /* fall back to copy */ }
+    }
+    copyText(url, status);
+  }
+
+  function renderLinks() {
+    var list = $("links-list");
+    clearNode(list);
+    var all = [];
+    draw.names.forEach(function (n, i) {
+      var url = linkFor(i);
+      all.push(n + ": " + url);
+      var li = el("li");
+      li.appendChild(el("strong", n));
+      var code = el("span", url, "linkbox");
+      code.setAttribute("data-link-for", n);
+      li.appendChild(code);
+      var btn = el("button", "Copy link", "secondary small");
+      btn.setAttribute("type", "button");
+      btn.setAttribute("aria-label", "Copy link for " + n);
+      var share = el("button", "Share", "secondary small");
+      share.setAttribute("type", "button");
+      share.setAttribute("aria-label", "Share link for " + n);
+      var status = el("span", "", "muted");
+      status.setAttribute("role", "status");
+      btn.addEventListener("click", function () { copyText(url, status); });
+      share.addEventListener("click", function () { shareLink(n, url, status); });
+      li.appendChild(btn);
+      li.appendChild(share);
+      li.appendChild(status);
+      list.appendChild(li);
+    });
+    $("all-links").value = all.join("\n");
+    $("copy-all-status").textContent = "";
+  }
+
+  function renderSlips() {
+    var preview = $("slips-preview");
+    var area = $("print-slips");
+    clearNode(preview);
+    clearNode(area);
+    draw.names.forEach(function (n, i) {
+      var s1 = el("div", null, "slip");
+      s1.appendChild(el("p", "For: " + n, "slip-name"));
+      s1.appendChild(el("p", "Fold here", "slip-fold"));
+      s1.appendChild(el("p", "Match hidden on screen", "muted"));
+      preview.appendChild(s1);
+
+      var s2 = el("div", null, "slip");
+      s2.appendChild(el("p", "Secret Santa slip for " + n, "slip-name"));
+      s2.appendChild(el("p", "Fold here", "slip-fold"));
+      s2.appendChild(el("p", n + ", you are buying a gift for: " + draw.names[draw.assignment[i]], "slip-secret"));
+      if (draw.note) s2.appendChild(el("p", "Exchange note: " + draw.note, "slip-secret"));
+      area.appendChild(s2);
+    });
+  }
+
+  function renderOrganizer() {
+    var list = $("organizer-list");
+    clearNode(list);
+    draw.names.forEach(function (n, i) {
+      list.appendChild(el("li", n + " buys a gift for " + draw.names[draw.assignment[i]]));
+    });
+    show($("organizer-list"), false);
+    $("organizer-toggle").setAttribute("aria-expanded", "false");
+    $("organizer-toggle").textContent = "Show all matches (organizer)";
+  }
+
+  function printSlips() {
+    if (!draw) return;
+    document.body.classList.add("print-slips");
+    show($("print-slips"), true);
+    try { window.print(); } finally {
+      show($("print-slips"), false);
+      document.body.classList.remove("print-slips");
+    }
+  }
+
+  function runDraw() {
+    var err = $("draw-error");
+    setMsg(err, "");
+    var parsed = parseNames(namesEl.value);
+    if (!parsed.ok) {
+      setMsg(err, parsed.error);
+      show($("results"), false);
+      return;
+    }
+    var names = parsed.names;
+    var ex = exclusionIndexes(names);
+    var opts = { avoidSwaps: $("avoid-swaps").checked };
+    var pre = checkRules(names, ex, opts.avoidSwaps);
+    if (!pre.ok) {
+      setMsg(err, "No valid draw is possible with these rules. " + pre.problems.join(" "));
+      show($("results"), false);
+      draw = null;
+      updateRuleCheck();
+      return;
+    }
+    var res = solveDraw(names.length, ex, STEP_CAP, opts);
+    if (!res.ok || !isValidDraw(names.length, res.assignment, ex, opts)) {
+      var msg = res.reason === "limit"
+        ? "No valid draw was found within the safety limit. Remove some cannot-draw pairs and try again."
+        : "No valid draw is possible with these cannot-draw pairs. Remove or change a cannot-draw pair and try again.";
+      setMsg(err, msg);
+      show($("results"), false);
+      draw = null;
+      return;
+    }
+    draw = { names: names, assignment: res.assignment, note: cleanName($("note").value).slice(0, 200), avoidSwaps: opts.avoidSwaps };
+    revealed = {};
+    current = -1;
+    hideDrawSteps();
+    $("result-note").textContent = draw.note ? "Exchange note: " + draw.note : "";
+    renderPassList();
+    renderLinks();
+    renderSlips();
+    renderOrganizer();
+    show($("results"), true);
+    $("results").scrollIntoView({ block: "start" });
+  }
+
+  function startOver() {
+    draw = null;
+    revealed = {};
+    current = -1;
+    namesEl.value = "";
+    $("note").value = "";
+    exclusions = [];
+    $("avoid-swaps").checked = false;
+    renderExclusions();
+    clearNode($("print-slips"));
+    setMsg($("draw-error"), "");
+    setMsg($("excl-msg"), "");
+    show($("results"), false);
+    namesEl.focus();
+  }
+
+  // ---------- link view ----------
+  var linkData = null;
+  function renderLinkView() {
+    var code = readHashCode(window.location.hash);
+    if (code === null) {
+      show($("link-view"), false);
+      show($("setup-view"), true);
+      return false;
+    }
+    show($("setup-view"), false);
+    show($("link-view"), true);
+    show($("link-result"), false);
+    setMsg($("link-error"), "");
+    linkData = null;
+    try {
+      if (code === "") throw new Error("empty");
+      linkData = decodeReveal(code);
+    } catch (e) {
+      linkData = null;
+    }
+    if (!linkData) {
+      $("link-greeting").textContent = "";
+      setMsg($("link-error"), "This reveal link is not valid or is incomplete. Ask the organizer to send your link again.");
+      show($("link-reveal"), false);
+      return true;
+    }
+    $("link-greeting").textContent = "Hi " + linkData.t + ". Tap the button to see who you are buying a gift for.";
+    show($("link-reveal"), true);
+    return true;
+  }
+
+  function revealLink() {
+    if (!linkData) return;
+    $("link-match").textContent = linkData.m;
+    $("link-note").textContent = linkData.n ? "Exchange note: " + linkData.n : "";
+    show($("link-result"), true);
+    show($("link-reveal"), false);
+  }
+
+  // ---------- wiring ----------
+  namesEl.addEventListener("input", renderExclusions);
+  $("avoid-swaps").addEventListener("change", updateRuleCheck);
+  $("copy-all").addEventListener("click", function () { copyText($("all-links").value, $("copy-all-status")); });
+  $("print-slips-btn").addEventListener("click", printSlips);
+  $("organizer-toggle").addEventListener("click", function () {
+    var open = $("organizer-toggle").getAttribute("aria-expanded") === "true";
+    show($("organizer-list"), !open);
+    $("organizer-toggle").setAttribute("aria-expanded", open ? "false" : "true");
+    $("organizer-toggle").textContent = open ? "Show all matches (organizer)" : "Hide all matches";
+  });
+  $("excl-add").addEventListener("click", addExclusion);
+  $("draw").addEventListener("click", runDraw);
+  $("redraw").addEventListener("click", runDraw);
+  $("reset").addEventListener("click", startOver);
+  $("confirm-no").addEventListener("click", function () {
+    current = -1;
+    hideDrawSteps();
+  });
+  $("confirm-yes").addEventListener("click", function () {
+    if (!draw || current < 0) return;
+    $("reveal-for").textContent = draw.names[current] + ", you are buying a gift for:";
+    $("reveal-match").textContent = draw.names[draw.assignment[current]];
+    $("reveal-note").textContent = draw.note ? "Exchange note: " + draw.note : "";
+    revealed[current] = true;
+    show($("confirm-box"), false);
+    show($("reveal-box"), true);
+    $("reveal-hide").focus();
+  });
+  $("reveal-hide").addEventListener("click", function () {
+    current = -1;
+    hideDrawSteps();
+    $("reveal-match").textContent = "";
+    $("reveal-for").textContent = "";
+    renderPassList();
+  });
+  $("link-reveal").addEventListener("click", revealLink);
+  window.addEventListener("hashchange", renderLinkView);
+
+  renderExclusions();
+  renderLinkView();
+})();
+</script>
+</body>
+</html>
