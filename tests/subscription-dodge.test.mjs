@@ -10,7 +10,7 @@ import { chromiumLaunchOptions, importChromium } from "./playwright-helpers.mjs"
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "games/subscription-dodge/index.html";
 const HOUSE = "Thanks for your time. If this isn't right for you, please share it with someone it could help.";
-const SERVICES = ["MegaCloud+", "StreamBox Ultra", "SnackCrate Pro", "FitPulse VIP", "AudioLoop Max", "DocuVault Gold", "PixelNote Plus", "NewsBrief Prime"];
+const SERVICES = ["BingeLlama Plus", "MysteryTurnip Box", "GherkinCloud Max", "RutabagaFit VIP", "PuddingFax Pro", "YodelStream Ultra", "KazooVault Gold", "BanjoNotes Club"];
 const REAL_BRANDS = [
   "Netflix", "Spotify", "Hulu", "Disney", "Amazon", "Apple", "YouTube", "Peloton", "Adobe", "Dropbox",
   "iCloud", "HBO", "Paramount", "Audible", "Microsoft", "Google", "Xbox", "PlayStation", "Nintendo",
@@ -127,9 +127,9 @@ test("games index card and sitemap list Subscription Dodge", () => {
   const sitemap = read("sitemap.xml");
   assert.match(card, /href="\/games\/subscription-dodge\/"/);
   assert.match(card, />Play Subscription Dodge<\/a>/);
-  assert.ok(card.includes('<h2 id="ci-h">Subscription Dodge</h2>'));
+  assert.ok(card.includes('<h2 id="sd-h">Subscription Dodge</h2>'));
   assert.ok(card.includes("Eight short games"));
-  const start = card.indexOf('<section aria-labelledby="ci-h">');
+  const start = card.indexOf('<section aria-labelledby="sd-h">');
   const end = card.indexOf("</section>", start);
   assert.ok(start !== -1 && end !== -1);
   const section = card.slice(start, end);
