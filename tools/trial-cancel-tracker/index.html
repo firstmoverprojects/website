@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/trial-cancel-tracker/">
+<title>Trial and Subscription Cancel-By Tracker (Free Tool)</title>
+<meta name="description" content="Track free trials and subscriptions with cancel-by dates, countdown badges, and monthly and annual totals. Free, runs in this browser, nothing uploaded.">
+<meta property="og:title" content="Trial and Subscription Cancel-By Tracker (Free Tool)">
+<meta property="og:description" content="Track free trials and subscriptions with cancel-by dates, countdown badges, and monthly and annual totals. Free, runs in this browser, nothing uploaded.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/trial-cancel-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trial and Subscription Cancel-By Tracker (Free Tool)">
+<meta name="twitter:description" content="Track free trials and subscriptions with cancel-by dates, countdown badges, and monthly and annual totals. Free, runs in this browser, nothing uploaded.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9;overflow-wrap:anywhere;max-width:100%}
+main{max-width:960px;margin:0 auto;padding:16px;min-width:0}
+@media (max-width:390px){main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
+h1{font-size:1.6rem;margin:.4em 0}
+h2{font-size:1.15rem;margin:1.2em 0 .4em}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.notice{background:#f0f9ff;border-color:#0284c7}
+.muted{color:#3d4651}
+a{color:#0055ff}
+main p a,main li a{text-decoration:underline;text-underline-offset:2px}
+label{display:block;font-weight:600;margin-top:12px}
+input,select,button,textarea{font:inherit}
+input:not([type="checkbox"]):not([type="file"]),select,textarea{width:100%;max-width:100%;font-size:16px;min-height:44px;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:64px}
+button{min-height:48px;padding:10px 18px;border-radius:8px;cursor:pointer;margin:12px 8px 0 0;max-width:100%;white-space:normal}
+button.primary{background:#0055ff;color:#fff;border:0}
+button.primary:hover{background:#0044cc}
+button.secondary{background:#fff;color:#1b1f24;border:1px solid #dde1e6}
+button.small{min-height:44px;padding:6px 12px;margin:6px 6px 0 0;font-size:.95rem}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.totals{display:flex;flex-wrap:wrap;gap:12px}
+.totals>div{flex:1 1 200px;background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:12px;min-width:0}
+.big{font-size:1.5rem;font-weight:700}
+.list{list-style:none;margin:8px 0;padding:0}
+.item{background:#fff;border:1px solid #dde1e6;border-left:6px solid #b9c0c8;border-radius:10px;padding:12px;margin:10px 0;min-width:0}
+.item.soon{border-left-color:#b7791f}
+.item.today{border-left-color:#c2410c}
+.item.past{border-left-color:#8a1c12}
+.item h3{font-size:1.05rem;margin:0 0 4px}
+.badge{display:inline-block;font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:999px;margin:0 6px 4px 0;background:#e4e8ee;color:#1b1f24}
+.badge.ok{background:#e3f4e6;color:#1d6b2c}
+.badge.soon{background:#fff3d6;color:#7a5200}
+.badge.today{background:#ffedd5;color:#9a3412}
+.badge.past{background:#fde8e6;color:#8a1c12}
+.item .notes{margin:4px 0;white-space:pre-wrap}
+.error{color:#8a1c12;font-weight:600}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1b1f24;padding:.5rem .75rem;z-index:2}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0;box-sizing:border-box}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+.week-strip{background:#fff;border:2px solid #0055ff;border-radius:10px;padding:12px 16px;margin:12px 0}
+.week-strip h2{margin:.2em 0 .4em}
+.week-grid{display:flex;flex-wrap:wrap;gap:12px}
+.week-grid>div{flex:1 1 160px;min-width:0}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}
+.status-row label{margin:0}
+.status-row select{width:auto;min-width:140px}
+.item.closed{opacity:.85;border-left-color:#6b7280}
+.item-math{margin:4px 0;font-weight:600}
+fieldset.mode{border:1px solid #dde1e6;border-radius:8px;margin:12px 0;padding:8px 12px;min-width:0}
+legend{font-weight:600;padding:0 6px}
+label.check{font-weight:400;display:flex;gap:8px;align-items:center;min-height:44px}
+label.check input{width:auto;min-height:auto}
+.print-only{display:none}
+@media print{
+  body{background:#fff}
+  .noprint,.follow-bar,.site-nav,.skip,#item-form,#signup,.actions,.status-row,footer p a{display:none !important}
+  .card,.item,.week-strip,.totals>div{border-color:#999;break-inside:avoid}
+  .print-only{display:block}
+  button{display:none !important}
+  a{color:#1b1f24}
+}
+.table-wrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}
+th,td{border:1px solid #dde1e6;padding:6px 8px;text-align:left;vertical-align:top}
+caption{text-align:left;font-weight:600;padding:4px 0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+footer{margin:8px 0 24px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Trial and Subscription Cancel-By Tracker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://firstmoverprojects.com/tools/trial-cancel-tracker/",
+  "description": "Free tracker for free trials and subscriptions with cancel-by dates, countdown badges, monthly and annual totals, and calendar file download. Your list stays in this browser.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+<h1>Trial and Subscription Cancel-By Tracker</h1>
+<p><strong>List your free trials and subscriptions with the date to cancel by.</strong> See days left, what they cost each month and year, and download a calendar reminder. Free. Runs in this browser.</p>
+
+<section class="card notice" aria-labelledby="privacy-h">
+<h2 id="privacy-h">Privacy</h2>
+<p id="privacy-note">Your list is saved only in this browser, using local storage on this device. Nothing is uploaded. Do not enter card or bank numbers or passwords.</p>
+<p id="calendar-note">The calendar download creates an .ics calendar file for your own calendar app. This page does not send push or email alerts, and it does not cancel subscriptions automatically.</p>
+</section>
+
+<section class="week-strip" id="week-strip" aria-labelledby="week-h">
+<h2 id="week-h">Due this week</h2>
+<div class="week-grid">
+<div><p class="muted">Active items to cancel by in the next 7 days</p><p class="big" id="week-count">0</p></div>
+<div><p class="muted">Their charges</p><p class="big" id="week-total">$0.00</p></div>
+<div><p class="muted">Active items overdue</p><p class="big" id="week-overdue">0</p></div>
+<div><p class="muted">Yearly cost of active items</p><p class="big" id="week-yearly">$0.00</p></div>
+</div>
+</section>
+
+<section class="card noprint" aria-labelledby="form-h">
+<h2 id="form-h">Add a trial or subscription</h2>
+<form id="item-form" novalidate>
+<div class="form-grid">
+<div>
+<label for="f-name">Service name</label>
+<input id="f-name" name="name" type="text" maxlength="80" autocomplete="off" required>
+</div>
+<div>
+<label for="f-mode">Which date are you entering?</label>
+<select id="f-mode" name="dateMode">
+<option value="cancel">Cancel-by date (I already know it)</option>
+<option value="renewal">Renewal or trial-end date (work out cancel-by)</option>
+</select>
+</div>
+<div id="direct-fields">
+<label for="f-date">Cancel-by date</label>
+<input id="f-date" name="cancelBy" type="date">
+</div>
+<div id="renewal-fields" hidden>
+<label for="f-renewal">Renewal or trial-end date</label>
+<input id="f-renewal" name="renewalDate" type="date">
+<label for="f-notice">Notice period in days (optional)</label>
+<input id="f-notice" name="noticeDays" type="number" inputmode="numeric" min="0" max="365" step="1" value="0">
+<p class="muted" id="calc-preview" aria-live="polite"></p>
+</div>
+<div>
+<label for="f-cycle">Billing cycle</label>
+<select id="f-cycle" name="cycle">
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+<option value="annual">Annual</option>
+<option value="trial">One-time trial renewal</option>
+</select>
+</div>
+<div>
+<label for="f-amount">Amount ($)</label>
+<input id="f-amount" name="amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" required>
+</div>
+</div>
+<div>
+<label for="f-status">Status</label>
+<select id="f-status" name="status">
+<option value="active">Active</option>
+<option value="cancelled">Cancelled</option>
+<option value="keeping">Keeping</option>
+</select>
+</div>
+<label for="f-notes">Notes (optional)</label>
+<textarea id="f-notes" name="notes" maxlength="300"></textarea>
+<p id="form-error" class="error" role="alert" hidden></p>
+<p>
+<button type="submit" class="primary" id="save-btn">Add to list</button>
+<button type="button" class="secondary" id="cancel-edit" hidden>Cancel edit</button>
+<button type="button" class="secondary" id="sample-btn">Fill in sample items</button>
+</p>
+<p class="muted">Sample items use made-up names, such as Sample Cloud Drive and Sample Video Plan.</p>
+</form>
+</section>
+
+<section class="card noprint" aria-labelledby="buffer-h">
+<h2 id="buffer-h">Safety buffer</h2>
+<p class="muted">When you enter a renewal or trial-end date, the cancel-by date is that date minus the notice period minus this safety buffer. Default 2 days, from 0 to 14. Changing it applies to items you add or change after that.</p>
+<label for="buffer-days">Safety buffer in days</label>
+<input id="buffer-days" type="number" inputmode="numeric" min="0" max="14" step="1" value="2">
+<p id="buffer-status" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="totals-h">
+<h2 id="totals-h">Total at risk</h2>
+<div class="totals">
+<div><p class="muted">Monthly total at risk</p><p class="big" id="total-monthly">$0.00</p></div>
+<div><p class="muted">Annual total at risk</p><p class="big" id="total-annual">$0.00</p></div>
+<div><p class="muted">One-time trial renewals</p><p class="big" id="total-trial">$0.00</p></div>
+<div><p class="muted">Saved per year (cancelled items)</p><p class="big" id="total-saved">$0.00</p></div>
+</div>
+<p class="muted">Totals at risk count Active items only. Monthly total: weekly items times 52 divided by 12, plus monthly items, plus annual items divided by 12. Annual total: weekly items times 52, plus monthly items times 12, plus annual items. One-time trial renewals are shown on their own. Saved per year adds the yearly cost of items marked Cancelled.</p>
+</section>
+
+<section class="card" id="results" aria-labelledby="list-h">
+<h2 id="list-h">Your list</h2>
+<label for="sort-by">Sort by</label>
+<select id="sort-by">
+<option value="urgency">Urgency (soonest cancel-by date first)</option>
+<option value="amount">Amount (highest first)</option>
+<option value="yearly">Yearly cost (highest first)</option>
+</select>
+<p id="status" role="status" aria-live="polite"></p>
+<p id="empty-note" class="muted">No items yet. Add one above, or fill in the sample items.</p>
+<ul class="list" id="item-list"></ul>
+<p>
+<button type="button" class="primary" id="ics-all">Download calendar file for all items</button>
+<button type="button" class="secondary" id="print-btn">Print</button>
+<button type="button" class="secondary" id="clear-all">Remove all items</button>
+</p>
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="trial-cancel-tracker" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="yearly-h">
+<h2 id="yearly-h">Yearly cost view</h2>
+<p>Cancel these to save: <strong id="year-active">$0.00</strong> per year. This is the combined yearly cost of items marked Active.</p>
+<p id="yearly-empty" class="muted">No items yet.</p>
+<div class="table-wrap" id="yearly-wrap" hidden>
+<table id="yearly-table">
+<caption>Items by yearly cost, highest first</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Cycle</th><th scope="col">Status</th><th scope="col">Yearly cost</th></tr></thead>
+<tbody id="yearly-body"></tbody>
+</table>
+</div>
+<p class="muted">Weekly cost times 52, monthly cost times 12, annual cost as entered. One-time trial renewals show their one-time amount and are not counted in the yearly totals.</p>
+</section>
+
+<section class="card noprint" aria-labelledby="backup-h">
+<h2 id="backup-h">Backup and restore</h2>
+<p class="muted">Export your list as a JSON or CSV file, or import a JSON file saved from this page. An import replaces the list in this browser. Files that do not match the expected format are rejected and your list stays as it is.</p>
+<p><button type="button" class="secondary" id="json-export">Export JSON</button>
+<button type="button" class="secondary" id="csv-export">Export CSV</button></p>
+<label for="json-import">Import JSON file</label>
+<input id="json-import" type="file" accept=".json,application/json">
+<p id="import-status" role="status" aria-live="polite"></p>
+</section>
+
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="trial-cancel-tracker" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>Your list stays in this browser. The weekly deadline email is a separate form.</p>
+<p><a href="/deadlines/#signup">Get the free weekly deadline email</a>.</p>
+</section>
+
+<h2>How it works</h2>
+<ul>
+<li>Days left counts from today on this device to the cancel-by date you enter.</li>
+<li>Items due within 3 days are marked soon. Past due means the cancel-by date has passed.</li>
+<li>The list stays in this browser. Clearing this browser's site data removes it, so export a JSON backup if you want a copy.</li>
+<li>Renewal or trial-end entry: cancel by = that date minus the notice period minus the safety buffer. Each row shows this math.</li>
+<li>Due this week counts Active items with a cancel-by date from today through 7 days from today. Overdue counts Active items whose cancel-by date has passed.</li>
+<li>The calendar file for all items leaves out items marked Cancelled.</li>
+</ul>
+<p id="affiliation">Not affiliated with or endorsed by any listed service.</p>
+<p>General guidance, not legal, tax or IT advice.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer>
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice.</p>
+<p><a href="/privacy.html">Privacy</a> &middot; <a href="/refund-policy.html">Refund Policy</a> &middot; <a href="/tools/">All tools</a></p>
+</footer>
+</main>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

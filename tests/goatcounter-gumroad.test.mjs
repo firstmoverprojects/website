@@ -34,8 +34,9 @@ const QUIET_TOOLS = new Set([
   "tools/tx-franchise-report-check/index.html"
 ]);
 // Sold-order files stay on the device. This page must not call GoatCounter or any other host.
+// The Prompt Fixer library stays in this browser (localStorage) and makes no network requests.
 // The Secret Santa draw is local-only too: names and reveal links never leave the browser.
-const LOCAL_ONLY_TOOLS = new Set(["tools/etsy-profit-per-listing/index.html", "tools/secret-santa/index.html"]);
+const LOCAL_ONLY_TOOLS = new Set(["tools/etsy-profit-per-listing/index.html", "tools/trial-cancel-tracker/index.html", "tools/prompt-fixer/index.html", "tools/secret-santa/index.html"]);
 // Unlisted (noindex) and local-only: the page says it makes no network requests, so it must not call GoatCounter or any other host.
 const LOCAL_ONLY_NOINDEX_TOOLS = new Set(["tools/etsy-case-rate-check/index.html"]);
 const COUNT = '<script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>';
