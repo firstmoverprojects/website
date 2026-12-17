@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="canonical" href="https://firstmoverprojects.com/tools/prompt-fixer/">
+<title>Prompt Fixer and Local Prompt Library (Free Tool)</title>
+<meta name="description" content="Free Prompt Fixer: score a draft prompt on 5 parts with local rule-based checks, flag vague words, and build a structured prompt. Save prompts in this browser.">
+<meta property="og:title" content="Prompt Fixer and Local Prompt Library (Free Tool)">
+<meta property="og:description" content="Free Prompt Fixer: score a draft prompt on 5 parts with local rule-based checks, flag vague words, and build a structured prompt. Save prompts in this browser.">
+<meta property="og:url" content="https://firstmoverprojects.com/tools/prompt-fixer/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta property="og:image:alt" content="First Mover Projects">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prompt Fixer and Local Prompt Library (Free Tool)">
+<meta name="twitter:description" content="Free Prompt Fixer: score a draft prompt on 5 parts with local rule-based checks, flag vague words, and build a structured prompt. Save prompts in this browser.">
+<meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png">
+<meta name="twitter:image:alt" content="First Mover Projects">
+<style>
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1f24;background:#f6f7f9;overflow-wrap:anywhere;max-width:100%}
+main{max-width:900px;margin:0 auto;padding:16px;min-width:0;overflow-x:clip}
+h1{font-size:1.6rem;margin:.4em 0}
+h2{font-size:1.15rem;margin:1.2em 0 .4em}
+h3{font-size:1.02rem;margin:.8em 0 .3em;overflow-wrap:anywhere}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:16px;margin:12px 0;min-width:0;max-width:100%}
+.muted{color:#3d4651}
+a{color:#0055ff}
+main p a,main li a{text-decoration:underline;text-underline-offset:2px}
+label{display:block;font-weight:600;margin-top:12px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=search],select,textarea{width:100%;max-width:100%;font-size:16px;min-height:44px;padding:8px;border:1px solid #b9c0c8;border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:150px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+input[type=file]{display:block;width:100%;max-width:100%;min-width:0;font-size:16px;min-height:44px}
+button{min-height:48px;padding:10px 18px;border-radius:8px;cursor:pointer;margin:12px 8px 0 0;max-width:100%;white-space:normal}
+button.primary{background:#0055ff;color:#fff;border:0}
+button.primary:hover{background:#0044cc}
+button.secondary{background:#fff;color:#1b1f24;border:1px solid #dde1e6}
+button.danger{background:#fff;color:#8a1c12;border:1px solid #d9a19b}
+a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outline:3px solid #1f5fbf;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tabs button{margin:0;background:#e4e8ee;color:#1b1f24;border:1px solid #c9d0d8;font-weight:700}
+.tabs button[aria-selected="true"]{background:#0055ff;color:#fff;border-color:#0055ff}
+.notice{border-left:4px solid #0055ff;background:#eef4ff}
+.privacy{border-left:4px solid #b7791f;background:#fff8e6}
+ul.dims{list-style:none;padding:0;margin:8px 0}
+ul.dims li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;border-bottom:1px solid #eef1f5;padding:8px 0}
+.badge{display:inline-block;font-size:.82rem;font-weight:800;padding:2px 10px;border-radius:999px;min-width:76px;text-align:center}
+.ok{background:#e3f4e6;color:#1d6b2c}
+.miss{background:#fde8e6;color:#8a1c12}
+.warn{background:#fff3d6;color:#7a5200}
+.tag{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:9px;margin:0 6px 6px 0;background:#e4e8ee}
+.big{font-size:1.5rem;font-weight:700;margin:.2em 0}
+pre{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#eef1f5;padding:10px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:.4em 0;min-width:0;max-width:100%}
+.lib-item{border:1px solid #dde1e6;border-radius:8px;padding:12px;margin:10px 0;background:#fff;min-width:0}
+.lib-item pre{max-height:220px;overflow:auto}
+.lib-item button{margin:8px 6px 0 0;min-height:44px;padding:8px 14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}
+.skip{position:absolute;left:-9999px;top:.5rem;background:#fff;color:#1b1f24;padding:.5rem .75rem;z-index:2}
+.skip:focus{left:.5rem}
+[hidden]{display:none !important}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0}
+.compare>div{border:1px solid #dde1e6;border-radius:8px;padding:12px;background:#f9fafb;min-width:0}
+.compare h3{margin:.1em 0}
+.fillbox{border:1px dashed #8b95a1;border-radius:8px;padding:4px 12px 12px;margin:12px 0}
+.fillbox legend{font-weight:700;padding:0 6px}
+ul.plain{padding-left:1.2em}
+ul.plain li{margin:4px 0}
+.flag{border-left:4px solid #b7791f;background:#fff8e6;padding:6px 10px;margin:6px 0;border-radius:4px}
+.ph-box{border:1px solid #dde1e6;border-radius:8px;padding:8px 12px;margin:8px 0;background:#f9fafb}
+.ph-box label{margin-top:6px}
+.lib-item button.primary{background:#0055ff;color:#fff;border:0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+.follow-bar{background:#01060b;color:#f4f7fa;border:1px solid #00d8ff;border-radius:12px;padding:12px;margin:12px 0 0;max-width:100%;min-width:0;box-sizing:border-box}
+.follow-bar-title{margin:0 0 8px;font-weight:800;font-size:.95rem;line-height:1.35;color:#f4f7fa}
+.follow-bar-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.follow-tiktok,.follow-email{flex:1 1 220px;min-width:0;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.follow-tiktok{background:#0c1520;color:#f4f7fa !important;border:1px solid #00d8ff}
+.follow-email{background:linear-gradient(135deg,#22c55e 0%,#4ade80 100%);color:#01060b !important;border:0}
+footer{margin:8px 0 24px}
+@media (max-width:390px){main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Prompt Fixer and Local Prompt Library",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://firstmoverprojects.com/tools/prompt-fixer/",
+  "description": "Free in-browser tool that scores a draft prompt on Role, Context, Constraints, Output Format, and Examples with local rule-based checks, flags vague words, builds a structured prompt, and saves prompts in this browser.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<header class="site-nav">
+<nav aria-label="Site">
+<p class="muted"><a href="https://firstmoverprojects.com/">First Mover Projects</a> · <a href="/tools/">Tools</a> · <a href="/deadlines/">Deadlines</a></p>
+</nav>
+</header>
+<h1>Prompt Fixer and Local Prompt Library</h1>
+<p>Paste a draft prompt to see which parts are present, which vague words to tighten, and a clean structured version you can copy into any AI chat. Save prompts you want to reuse in a local library.</p>
+
+<section class="card notice" id="truth-note" aria-labelledby="truth-h">
+<h2 id="truth-h">How this page works</h2>
+<p id="truth-text">Scoring and prompt structuring use local rule-based checks in this browser: fixed word and phrase patterns written into this page. There is no AI model and no API calls, and nothing leaves this browser. The score shows which parts a prompt includes. It does not judge how good an answer will be.</p>
+</section>
+
+<section class="card privacy" id="privacy-note" aria-labelledby="privacy-h">
+<h2 id="privacy-h">Privacy</h2>
+<p id="privacy-text">Prompts you save in the Local Library stay in this browser only (browser localStorage). Nothing is uploaded. Do not save passwords, API keys, client secrets, or ID numbers in localStorage. Anyone who can use this browser profile can read what is saved, and clearing site data removes it.</p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Prompt Fixer sections">
+<button type="button" role="tab" id="tab-fixer" aria-controls="panel-fixer" aria-selected="true">Prompt Fixer</button>
+<button type="button" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1">Local Library</button>
+</div>
+
+<section class="card" role="tabpanel" id="panel-fixer" aria-labelledby="tab-fixer">
+<h2>1. Paste a draft prompt</h2>
+<label for="draft">Draft prompt</label>
+<textarea id="draft" spellcheck="true" placeholder="Example: write something good about our new product"></textarea>
+<p>
+<button type="button" class="primary" id="analyze">Check and structure prompt</button>
+<button type="button" class="secondary" id="sample">Try a sample draft</button>
+<button type="button" class="secondary" id="clear-draft">Clear</button>
+</p>
+<p id="fixer-status" class="muted" role="status"></p>
+
+<div id="results" hidden>
+<h2>2. Score</h2>
+<p class="big" id="score-line"></p>
+<ul class="dims" id="dims"></ul>
+<h3>Task and Done when checks</h3>
+<p class="muted">Extra checks, not counted in the 5-part score.</p>
+<ul class="dims" id="extra-checks"></ul>
+<h3>Vague words</h3>
+<p id="vague-line"></p>
+<ul id="vague-list"></ul>
+<h3>Conflict and clarity flags</h3>
+<p id="flags-line"></p>
+<ul class="plain" id="flags-list"></ul>
+
+<fieldset class="fillbox" id="fill-missing">
+<legend>Optional: fill in missing parts</legend>
+<p class="muted">All optional. Anything you type here goes into the structured prompt and updates the comparison and the What changed list.</p>
+<div id="fill-fields"></div>
+</fieldset>
+
+<h2>3. Structured prompt</h2>
+<p class="muted">Lines in [square brackets] are suggestions for parts your draft did not include. Edit them before you use the prompt.</p>
+<label for="structured">Structured prompt</label>
+<textarea id="structured" spellcheck="true"></textarea>
+<p>
+<button type="button" class="primary" id="copy-structured">Copy structured prompt</button>
+<button type="button" class="secondary" id="save-structured">Save to Local Library</button>
+</p>
+<p id="copy-status" class="muted" role="status"></p>
+
+<h2>4. Before and after</h2>
+<p id="compare-rule-note"><strong>Local rule-based rubric checks, not AI or LLM scoring.</strong> Both scores count which parts are present using the fixed patterns on this page.</p>
+<p class="muted" id="compare-note">Both scores use the same local rule-based checks. A part counts for the structured prompt only when that section has real content, not a [square bracket] suggestion.</p>
+<div class="compare">
+<div>
+<h3>Draft</h3>
+<p class="big" id="before-score"></p>
+<ul class="plain" id="before-parts"></ul>
+</div>
+<div>
+<h3>Structured prompt</h3>
+<p class="big" id="after-score"></p>
+<ul class="plain" id="after-parts"></ul>
+</div>
+</div>
+
+<h2>5. What changed</h2>
+<p id="changes-rule-note"><strong>Local rule-based rubric checks, not AI or LLM scoring.</strong> Each line says what the fixed rules on this page added or moved, and why.</p>
+<ul class="plain" id="changes-list"></ul>
+
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="prompt-fixer" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+</div>
+
+<details>
+<summary>How the 5 parts are checked</summary>
+<ul>
+<li><strong>Role:</strong> a phrase such as "You are", "Act as", or a "Role:" label.</li>
+<li><strong>Context:</strong> a "Context:", "Background:", or "Audience:" label, or words such as context, background, audience, or situation.</li>
+<li><strong>Constraints:</strong> a limit such as "must", "do not", "avoid", "at most", a word or character count, or a "Constraints:" label.</li>
+<li><strong>Output Format:</strong> a format such as bullet points, a numbered list, a table, JSON, Markdown, or an "Output format:" label.</li>
+<li><strong>Examples:</strong> the word "example", "e.g.", or a "Sample input" or "Sample output" label.</li>
+</ul>
+<p class="muted">Flagged vague words: good, nice, some, things, stuff, better, etc., ASAP, quickly.</p>
+</details>
+</section>
+
+<section class="card" id="signup" aria-labelledby="signup-h">
+<h2 id="signup-h">Email reminders</h2>
+<p>Saved prompts stay in this browser. The weekly deadline email is a separate page.</p>
+<p><a href="/deadlines/#signup">Get the free weekly deadline email</a>.</p>
+</section>
+
+<section class="card" role="tabpanel" id="panel-library" aria-labelledby="tab-library" hidden>
+<h2 id="lib-form-h">Save a prompt</h2>
+<form id="lib-form" novalidate>
+<input type="hidden" id="edit-id" value="">
+<label for="lib-title">Title</label>
+<input type="text" id="lib-title" maxlength="200" autocomplete="off">
+<label for="lib-tags">Tags (comma-separated)</label>
+<input type="text" id="lib-tags" maxlength="400" autocomplete="off" placeholder="email, marketing">
+<label for="lib-body">Prompt</label>
+<textarea id="lib-body"></textarea>
+<p>
+<button type="submit" class="primary" id="lib-save">Save prompt</button>
+<button type="button" class="secondary" id="lib-cancel-edit" hidden>Cancel edit</button>
+</p>
+</form>
+<p id="lib-status" class="muted" role="status"></p>
+
+<h2 id="starters-h">Starter prompts</h2>
+<p class="muted">Seven ready-to-use prompts with {{placeholders}}. Add them to your library with one click, then fill in the blanks before copying. Starter prompts are stored in this browser like your own prompts.</p>
+<p>
+<button type="button" class="secondary" id="lib-starters">Add starter prompts</button>
+</p>
+<p id="starters-status" class="muted" role="status"></p>
+
+<h2>Saved prompts</h2>
+<div class="filters">
+<div>
+<label for="lib-search">Search by keyword</label>
+<input type="search" id="lib-search" autocomplete="off">
+</div>
+<div>
+<label for="lib-tag-filter">Filter by tag</label>
+<select id="lib-tag-filter"><option value="">All tags</option></select>
+</div>
+</div>
+<p id="lib-count" class="muted"></p>
+<div id="lib-list"></div>
+
+<h2>Export and import</h2>
+<p class="muted">Export downloads a JSON file of your saved prompts. Import reads a JSON file exported from this page and adds its prompts to your library. Imported text is shown as plain text.</p>
+<p>
+<button type="button" class="secondary" id="lib-export">Export library as JSON</button>
+</p>
+<label for="lib-import-file">Import library JSON file</label>
+<input type="file" id="lib-import-file" accept=".json,application/json">
+<p id="io-status" class="muted" role="status"></p>
+</section>
+
+<div class="follow-bar">
+<p class="follow-bar-title">Deadline reminders</p>
+<div class="follow-bar-actions">
+<a class="follow-tiktok" data-tool-slug="prompt-fixer" target="_blank" rel="noopener" href="https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&amp;utm_medium=tool_result&amp;utm_campaign=follower_growth">Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)</a>
+<a class="follow-email" href="/deadlines/#signup">Get Free Email Deadline Reminders</a>
+</div>
+</div>
+
+<p>General guidance, not legal, tax or IT advice.</p>
+<p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+<footer>
+<p>First Mover Projects, PO Box 98, Firth, NE 68358. firstmoverprojects@gmail.com. General guidance, not legal, tax or IT advice.</p>
+<p><a href="/tools/">All tools</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund-policy.html">Refund Policy</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "fmp-prompt-fixer-library-v1";
+  var MAX_ITEMS = 500;
+  var MAX_TITLE = 200;
+  var MAX_BODY = 20000;
+  var MAX_TAGS = 20;
+  var MAX_TAG = 40;
+  var MAX_IMPORT_CHARS = 2000000;
+
+  var DIMENSIONS = [
+    { key: "role", label: "Role", missing: "Missing: say who the AI should act as, for example \"You are a patient editor.\"" },
+    { key: "context", label: "Context", missing: "Missing: add background, such as the audience, situation, or source material." },
+    { key: "constraints", label: "Constraints", missing: "Missing: add limits, such as length, tone, or what to avoid." },
+    { key: "format", label: "Output Format", missing: "Missing: say how the answer should be laid out, such as a list, table, or JSON." },
+    { key: "examples", label: "Examples", missing: "Missing: add an example of the input or the answer you want." }
+  ];
+
+  var VAGUE = ["good", "nice", "some", "things", "stuff", "better", "etc.", "asap", "quickly"];
+
+  var SAMPLE = "Write something good about our new product quickly. Make it nice for some customers and mention the features, pricing, etc.";
+
+  var ROLE_RE = /\b(you are|you're|you will act as|act as|acting as|your role is|imagine you are|pretend you are)\b/i;
+  var CONTEXT_RE = /\b(context|background|audience|situation)\b/i;
+  var CONSTRAINT_RE = /\b(must|must not|do not|don't|avoid|never|at most|no more than|no fewer than|at least|fewer than|less than|up to|limit(ed)? to|only use|keep (it|the \w+) (under|below|short)|\d+\s*(words?|characters?|sentences?|bullets?|items?|paragraphs?|lines?))\b/i;
+  var FORMAT_RE = /\b(bullet(ed)?( points?| list)?|numbered list|json|markdown|table|csv|as a list|in a list|output format|plain text|step[- ]by[- ]step|headings)\b/i;
+  var EXAMPLE_RE = /\b(examples?|for example|e\.g\.|sample (input|output))\b/i;
+
+  function scorePrompt(input) {
+    var text = String(input == null ? "" : input);
+    var dims = {
+      role: ROLE_RE.test(text) || /(^|\n)\s*(role|persona)\s*:/i.test(text),
+      context: CONTEXT_RE.test(text) || /(^|\n)\s*(context|background|audience|situation)\s*:/i.test(text),
+      constraints: CONSTRAINT_RE.test(text) || /(^|\n)\s*(constraints?|requirements?|rules|limits)\s*:/i.test(text),
+      format: FORMAT_RE.test(text) || /(^|\n)\s*(output format|output|format|response format)\s*:/i.test(text),
+      examples: EXAMPLE_RE.test(text) || /(^|\n)\s*(examples?|sample (input|output))\s*:/i.test(text)
+    };
+    var score = 0;
+    for (var i = 0; i < DIMENSIONS.length; i++) if (dims[DIMENSIONS[i].key]) score++;
+    return { dims: dims, score: score, max: DIMENSIONS.length, vague: findVague(text) };
+  }
+
+  function escapeRe(s) { return s.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&"); }
+
+  function findVague(text) {
+    var found = [];
+    for (var i = 0; i < VAGUE.length; i++) {
+      var w = VAGUE[i];
+      var re = w === "etc." ? /\betc\b\.?/gi : new RegExp("\\b" + escapeRe(w) + "\\b", "gi");
+      var m = text.match(re);
+      if (m && m.length) found.push({ word: w === "asap" ? "ASAP" : w, count: m.length });
+    }
+    return found;
+  }
+
+  var LABELS = [
+    ["role", /^\s*(role|persona)\s*:\s*(.*)$/i],
+    ["context", /^\s*(context|background|audience|situation)\s*:\s*(.*)$/i],
+    ["task", /^\s*(task|goal|instruction|request)\s*:\s*(.*)$/i],
+    ["constraints", /^\s*(constraints?|requirements?|rules|limits)\s*:\s*(.*)$/i],
+    ["format", /^\s*(output format|output|format|response format)\s*:\s*(.*)$/i],
+    ["examples", /^\s*(examples?|sample (?:input|output))\s*:\s*(.*)$/i]
+  ];
+
+  function splitSections(text) {
+    var lines = text.replace(/\r\n?/g, "\n").split("\n");
+    var sections = {};
+    var current = null;
+    var labeled = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var hit = null;
+      for (var j = 0; j < LABELS.length; j++) {
+        var m = LABELS[j][1].exec(line);
+        if (m) { hit = { key: LABELS[j][0], rest: m[2] }; break; }
+      }
+      if (hit) {
+        labeled = true;
+        current = hit.key;
+        sections[current] = (sections[current] ? sections[current] + "\n" : "") + hit.rest.trim();
+      } else if (current) {
+        sections[current] += "\n" + line;
+      } else {
+        sections._lead = (sections._lead ? sections._lead + "\n" : "") + line;
+      }
+    }
+    for (var k in sections) if (Object.prototype.hasOwnProperty.call(sections, k)) sections[k] = sections[k].trim();
+    sections._labeled = labeled;
+    return sections;
+  }
+
+  function sentences(text) {
+    return text.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function pickSentences(text, re) {
+    return sentences(text).filter(function (s) { return re.test(s); }).join(" ");
+  }
+
+  function buildStructured(input) {
+    var text = String(input == null ? "" : input).trim();
+    var result = scorePrompt(text);
+    var s = splitSections(text);
+    var labeled = s._labeled;
+    var base = labeled ? [s._lead, s.task].filter(Boolean).join("\n\n") : text;
+    var out = {};
+
+    out.role = s.role || pickSentences(base, ROLE_RE) || "[Add a role, for example: You are an experienced editor who writes clearly for beginners.]";
+    out.context = s.context || (labeled ? "" : pickSentences(base, CONTEXT_RE)) || "[Add background: who the answer is for, the situation, and any source material.]";
+    out.task = s.task || (labeled ? (s._lead || "") : text) || "[Describe the task in one or two clear sentences.]";
+
+    var cons = s.constraints || (labeled ? "" : pickSentences(base, CONSTRAINT_RE));
+    if (!cons) cons = "[Add limits, for example length, tone, reading level, or what to leave out.]";
+    if (result.vague.length) {
+      cons += "\nReplace these vague words with specifics: " + result.vague.map(function (v) { return v.word; }).join(", ") + ".";
+    }
+    out.constraints = cons;
+
+    out.format = s.format || (labeled ? "" : pickSentences(base, FORMAT_RE)) || "[Say how the answer should be laid out, for example: a short summary, then a numbered list.]";
+    out.examples = s.examples || (labeled ? "" : pickSentences(base, EXAMPLE_RE)) || "[Optional: add one example of the input or the answer you want.]";
+
+    return "Role:\n" + out.role + "\n\nContext:\n" + out.context + "\n\nTask:\n" + out.task + "\n\nConstraints:\n" + out.constraints + "\n\nOutput Format:\n" + out.format + "\n\nExamples:\n" + out.examples;
+  }
+
+  // Library data: validated plain data only.
+
+  function cleanTags(value) {
+    var list = [];
+    if (Array.isArray(value)) list = value;
+    else if (typeof value === "string") list = value.split(",");
+    else if (value == null) list = [];
+    else return null;
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < list.length; i++) {
+      if (typeof list[i] !== "string") return null;
+      var t = list[i].trim().replace(/\s+/g, " ").slice(0, MAX_TAG);
+      if (!t) continue;
+      var k = t.toLowerCase();
+      if (seen[k]) continue;
+      seen[k] = true;
+      out.push(t);
+      if (out.length >= MAX_TAGS) break;
+    }
+    return out;
+  }
+
+  function newId() {
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function normalizeItem(raw, strict) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    if (typeof raw.title !== "string" || typeof raw.body !== "string") return null;
+    var title = raw.title.trim().slice(0, MAX_TITLE);
+    var body = raw.body.slice(0, MAX_BODY);
+    if (!title || !body.trim()) return null;
+    var tags = cleanTags(raw.tags);
+    if (tags === null) { if (strict) return null; tags = []; }
+    var id = typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(raw.id) ? raw.id : newId();
+    var updatedAt = typeof raw.updatedAt === "string" && raw.updatedAt.length <= 40 ? raw.updatedAt : "";
+    return { id: id, title: title, tags: tags, body: body, updatedAt: updatedAt };
+  }
+
+  function parseImport(text) {
+    if (typeof text !== "string" || text.length > MAX_IMPORT_CHARS) throw new Error("The file is too large to import.");
+    var data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error("That file is not valid JSON."); }
+    var list;
+    if (Array.isArray(data)) list = data;
+    else if (data && typeof data === "object" && Array.isArray(data.prompts)) {
+      if (data.app != null && data.app !== "fmp-prompt-fixer") throw new Error("That JSON file was not exported from this page.");
+      list = data.prompts;
+    } else throw new Error("Expected a JSON object with a \"prompts\" list, or a JSON list of prompts.");
+    if (list.length > MAX_ITEMS) throw new Error("That file has more than " + MAX_ITEMS + " prompts.");
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = normalizeItem(list[i], true);
+      if (!item) throw new Error("Prompt " + (i + 1) + " is not valid. Each prompt needs a text title and a text body, and tags must be text.");
+      out.push(item);
+    }
+    return out;
+  }
+
+  function exportJson(items) {
+    return JSON.stringify({ app: "fmp-prompt-fixer", version: 1, exportedAt: new Date().toISOString(), prompts: items.map(function (p) {
+      return { id: p.id, title: p.title, tags: p.tags.slice(), body: p.body, updatedAt: p.updatedAt };
+    }) }, null, 2);
+  }
+
+  var storageOk = true;
+
+  function loadLibrary() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { storageOk = false; return []; }
+    if (!raw) return [];
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return []; }
+    var list = data && Array.isArray(data.prompts) ? data.prompts : (Array.isArray(data) ? data : []);
+    var out = [];
+    var ids = {};
+    for (var i = 0; i < list.length && out.length < MAX_ITEMS; i++) {
+      var item = normalizeItem(list[i], false);
+      if (!item) continue;
+      if (ids[item.id]) item.id = newId();
+      ids[item.id] = true;
+      out.push(item);
+    }
+    return out;
+  }
+
+  function saveLibrary(items) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ app: "fmp-prompt-fixer", version: 1, prompts: items }));
+      storageOk = true;
+      return true;
+    } catch (e) {
+      storageOk = false;
+      return false;
+    }
+  }
+
+
+  // ---------- Competitor-match upgrades: extra checks, flags, fills, changes, starters, placeholders ----------
+
+  var TASK_LABEL_RE = /(^|\n)\s*(task|goal|instruction|request)\s*:/i;
+  var TASK_VERB_RE = /(^|[.!?:\n]\s*)(please\s+|can you\s+|could you\s+)?(write|rewrite|summari[sz]e|explain|list|compare|draft|create|generate|outline|review|describe|analy[sz]e|make|give|tell|edit|improve|plan|suggest|translate|fix|check|brainstorm|design|prepare|compose|turn|convert|extract|classify|answer|help|build|recommend|evaluate|proofread|shorten|expand|critique)\b/i;
+  var DONE_RE = /(^|\n)\s*(done when|success criteria|acceptance criteria)\s*:|\b(done when|success criteria|acceptance criteria|complete when|you are done when|a good answer)\b/i;
+
+  function extraChecks(input) {
+    var text = String(input == null ? "" : input);
+    return {
+      task: TASK_LABEL_RE.test(text) || TASK_VERB_RE.test(text),
+      done: DONE_RE.test(text)
+    };
+  }
+
+  function findFlags(input) {
+    var text = String(input == null ? "" : input);
+    var flags = [];
+    var brief = /\b(brief|briefly|short|shorter|concise|keep it short|in a few words|one[- ]liners?)\b/i.test(text);
+    var detailed = /\b(comprehensive|comprehensively|detailed|in detail|thorough|thoroughly|in[- ]depth|exhaustive|everything)\b/i.test(text);
+    if (brief && detailed) flags.push({ kind: "conflict", text: "Conflicting instructions: the prompt asks for something brief or short and also for something detailed or comprehensive. Pick one, or say which parts should be short and which should be detailed." });
+    var summ = /\b(summari[sz]e|summary|sum up)\b/i.test(text);
+    var expand = /\b(expand|elaborate|go into detail|longer version)\b/i.test(text);
+    if (summ && expand) flags.push({ kind: "conflict", text: "Conflicting instructions: the prompt asks to summarize and also to expand. Say which one you want." });
+    var formal = /\b(formal|professional tone)\b/i.test(text);
+    var casual = /\b(casual|informal|playful|funny)\b/i.test(text);
+    if (formal && casual) flags.push({ kind: "conflict", text: "Possible conflict: the prompt mentions both a formal tone and a casual, informal, or playful tone. Say which tone you want." });
+    var negs = text.match(/\b(don't|do not|never|avoid|must not|should not|shouldn't)\b/gi) || [];
+    if (negs.length >= 3) flags.push({ kind: "donts", text: "Heavy chain of negative rules: " + negs.length + " \"don't\", \"never\", or \"avoid\" rules. Say what to do instead where you can, so the main goal stays clear." });
+    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    var paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).length : 0;
+    if (words >= 350) flags.push({ kind: "long", text: "Very long prompt: " + words + " words. Put the task first, then use short labeled sections such as Context, Constraints, and Output Format." });
+    else if (paragraphs === 1 && text.length >= 1200) flags.push({ kind: "long", text: "Very long single paragraph: " + text.length + " characters with no paragraph breaks. Split it into labeled sections so each instruction is easy to find." });
+    return flags;
+  }
+
+  var FILL_FIELDS = [
+    { key: "role", label: "Role: who should the AI act as?", placeholder: "You are a patient editor." },
+    { key: "context", label: "Context or audience: who is this for, and what is the background?", placeholder: "The audience is new small-business owners." },
+    { key: "constraints", label: "Constraints: length, tone, or what to avoid", placeholder: "Use at most 120 words." },
+    { key: "format", label: "Output Format: how should the answer be laid out?", placeholder: "A short summary, then a numbered list." },
+    { key: "examples", label: "Examples: an example of the input or answer you want", placeholder: "Input: ... Output: ..." },
+    { key: "done", label: "Done when: how can you tell the answer is complete?", placeholder: "The answer lists 3 options with one pro and one con each." }
+  ];
+
+  function sectionParts(structured) {
+    var s = splitSections(String(structured == null ? "" : structured));
+    var dw = "";
+    var ex = s.examples || "";
+    var m = /(^|\n)\s*done when\s*:\s*/i.exec(ex);
+    if (m) {
+      dw = ex.slice(m.index + m[0].length).trim();
+      ex = ex.slice(0, m.index).trim();
+    }
+    return { role: s.role || "", context: s.context || "", task: s.task || "", constraints: s.constraints || "", format: s.format || "", examples: ex, done: dw };
+  }
+
+  function isSuggestion(v) {
+    var t = String(v || "").trim();
+    if (!t) return true;
+    var first = t.split("\n")[0].trim();
+    return /^\[[^\]]*\]$/.test(first);
+  }
+
+  function scoreStructured(structured) {
+    var p = sectionParts(structured);
+    var dims = {};
+    var score = 0;
+    DIMENSIONS.forEach(function (d) {
+      dims[d.key] = !isSuggestion(p[d.key]);
+      if (dims[d.key]) score++;
+    });
+    var cons = p.constraints;
+    return { dims: dims, score: score, max: DIMENSIONS.length, extra: { task: !isSuggestion(p.task), done: !isSuggestion(p.done) && !!p.done }, constraintsText: cons };
+  }
+
+  function buildStructuredPlus(input, fills) {
+    fills = fills || {};
+    var text = String(input == null ? "" : input).trim();
+    var base = buildStructured(text);
+    var s = splitSections(text);
+    var changes = [];
+    var parts = sectionParts(base);
+    var labels = { role: "Role", context: "Context", constraints: "Constraints", format: "Output Format", examples: "Examples" };
+
+    function fillOf(k) { return typeof fills[k] === "string" ? fills[k].trim() : ""; }
+
+    ["role", "context", "constraints", "format", "examples"].forEach(function (k) {
+      var v = parts[k];
+      var f = fillOf(k);
+      if (isSuggestion(v)) {
+        if (f) {
+          parts[k] = f;
+          changes.push("Filled in " + labels[k] + " with your entry from the optional fill-in fields, because your draft did not include it.");
+        } else {
+          changes.push("Added " + (/^[AEIOU]/.test(labels[k]) ? "an " : "a ") + labels[k] + " section with a [square bracket] suggestion, because your draft did not include " + (k === "role" ? "a role" : k === "context" ? "context or an audience" : k === "constraints" ? "any limits" : k === "format" ? "an output format" : "an example") + ".");
+        }
+      } else if (s[k]) {
+        changes.push("Kept your " + labels[k] + " text under the " + labels[k] + " label.");
+      } else {
+        changes.push("Moved your " + labels[k] + " wording into the " + labels[k] + " section, so each part is easy to find. Your wording is unchanged.");
+      }
+    });
+
+    if (s._labeled) changes.push("Split your labeled draft into the Role, Context, Task, Constraints, Output Format, and Examples sections.");
+    else changes.push("Placed your draft text in the Task section and kept your wording.");
+    if (!isSuggestion(parts.task) && s._labeled && !s.task) changes.push("Used the text before your first label as the Task.");
+
+    var vague = findVague(text);
+    if (vague.length) changes.push("Added a note under Constraints listing the vague words to replace: " + vague.map(function (v) { return v.word; }).join(", ") + ".");
+
+    var doneText = "";
+    var dm = /(^|\n)\s*(done when|success criteria|acceptance criteria)\s*:\s*([^\n]*(\n(?!\s*\n)[^\n]*)*)/i.exec(text);
+    if (dm) {
+      doneText = dm[3].trim() || dm[0].trim();
+      changes.push("Kept your Done when line.");
+    } else if (DONE_RE.test(text)) {
+      doneText = pickSentences(text, DONE_RE);
+      changes.push("Moved your Done when wording into a Done when section.");
+    } else if (fillOf("done")) {
+      doneText = fillOf("done");
+      changes.push("Added a Done when section from your entry in the optional fill-in fields.");
+    } else {
+      doneText = "[Optional: say how to tell the answer is complete.]";
+      changes.push("Added a Done when section with a [square bracket] suggestion, because your draft did not say how to tell the answer is complete.");
+    }
+
+    var cons = parts.constraints;
+    var out = "Role:\n" + parts.role + "\n\nContext:\n" + parts.context + "\n\nTask:\n" + parts.task + "\n\nConstraints:\n" + cons + "\n\nOutput Format:\n" + parts.format + "\n\nExamples:\n" + parts.examples + "\n\nDone when:\n" + doneText;
+    return { text: out, changes: changes };
+  }
+
+  var STARTERS = [
+    { id: "starter-summarize", title: "Summarize a text", tags: ["starter", "summary"], body: "You are a careful editor.\n\nContext: The reader is {{audience}} and needs the main points of the text below.\n\nTask: Summarize the text.\n\nText:\n{{source_text}}\n\nConstraints: Use at most {{word_limit}} words. Do not add facts that are not in the text.\n\nOutput Format: {{format, for example 5 bullet points}}\n\nDone when: The summary covers the main point and the key supporting points." },
+    { id: "starter-email-reply", title: "Reply to an email", tags: ["starter", "email"], body: "You are a helpful {{your_role}}.\n\nContext: I received the email below from {{sender_first_name}}.\n\nEmail:\n{{email_text}}\n\nTask: Write a reply that {{goal_of_reply}}.\n\nConstraints: Keep a {{tone, for example friendly and professional}} tone. Use at most {{word_limit}} words.\n\nOutput Format: A subject line, then the reply." },
+    { id: "starter-checklist", title: "Make a checklist", tags: ["starter", "checklist"], body: "You are an experienced {{field}} planner.\n\nContext: The checklist is for {{audience}} who need to {{goal}}.\n\nTask: Make a checklist for {{task_or_project}}.\n\nConstraints: Use at most {{max_steps}} steps. Start each step with an action verb.\n\nOutput Format: A numbered list, one step per line.\n\nDone when: Someone new to the task could follow the list from start to finish." },
+    { id: "starter-compare", title: "Compare options", tags: ["starter", "decision"], body: "You are a neutral adviser.\n\nContext: I need to choose between these options: {{options}}. What matters most to me: {{priorities}}.\n\nTask: Compare the options.\n\nConstraints: Use only the details I gave. If something is unknown, say it is unknown.\n\nOutput Format: A table with one row per option and columns for pros, cons, and fit with my priorities, then a short recommendation.\n\nDone when: Each option has at least one pro and one con, and the recommendation names which priority it serves." },
+    { id: "starter-meeting-notes", title: "Clean up meeting notes", tags: ["starter", "meetings"], body: "You are an organized assistant.\n\nContext: These are rough notes from a meeting about {{meeting_topic}}.\n\nNotes:\n{{rough_notes}}\n\nTask: Turn the notes into clear meeting notes.\n\nConstraints: Keep names and dates as written. Do not invent decisions or owners.\n\nOutput Format: Three headings: Decisions, Action items (owner and due date if stated), and Open questions." },
+    { id: "starter-product", title: "Write a product description", tags: ["starter", "marketing"], body: "You are a clear product copywriter.\n\nContext: The product is {{product_name}}. It is for {{target_customer}}. Key facts: {{key_facts}}.\n\nTask: Write a product description.\n\nConstraints: Use at most {{word_limit}} words. Use only the facts given. Avoid hype words.\n\nOutput Format: One short paragraph, then 3 bullet points.\n\nExample: A water bottle description might start with who it is for and the one feature they care about most." },
+    { id: "starter-explain", title: "Explain a topic simply", tags: ["starter", "learning"], body: "You are a patient teacher.\n\nContext: The reader is {{reader, for example a curious beginner}} and knows {{what_they_already_know}}.\n\nTask: Explain {{topic}} in plain language.\n\nConstraints: Use at most {{word_limit}} words. Define any term the reader may not know.\n\nOutput Format: A short explanation, then one everyday analogy.\n\nDone when: The reader could explain the topic back in one sentence." }
+  ];
+
+  var PLACEHOLDER_RE = /\{\{\s*([^{}]+?)\s*\}\}/g;
+
+  function findPlaceholders(body) {
+    var out = [];
+    var seen = {};
+    var re = new RegExp(PLACEHOLDER_RE.source, "g");
+    var m;
+    while ((m = re.exec(String(body || ""))) !== null) {
+      var name = m[1].trim();
+      if (!name || name.length > 120) continue;
+      if (!seen[name]) { seen[name] = true; out.push(name); }
+      if (out.length >= 40) break;
+    }
+    return out;
+  }
+
+  function fillPlaceholders(body, values) {
+    return String(body || "").replace(new RegExp(PLACEHOLDER_RE.source, "g"), function (whole, name) {
+      var v = values && Object.prototype.hasOwnProperty.call(values, name.trim()) ? values[name.trim()] : "";
+      return v && String(v).trim() ? String(v) : whole;
+    });
+  }
+
+  window.PromptFixer = {
+    scorePrompt: scorePrompt,
+    buildStructured: buildStructured,
+    parseImport: parseImport,
+    exportJson: exportJson,
+    findVague: findVague,
+    storageKey: KEY,
+    extraChecks: extraChecks,
+    findFlags: findFlags,
+    buildStructuredPlus: buildStructuredPlus,
+    scoreStructured: scoreStructured,
+    starters: STARTERS,
+    findPlaceholders: findPlaceholders,
+    fillPlaceholders: fillPlaceholders
+  };
+
+  if (typeof document === "undefined" || !document.getElementById) return;
+
+  // DOM helpers: safe APIs only (createElement, textContent, setAttribute).
+
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.setAttribute("class", cls);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function clearNode(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  var library = loadLibrary();
+
+  // Tabs
+  var tabs = [byId("tab-fixer"), byId("tab-library")];
+  function selectTab(tab) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i] === tab;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].setAttribute("tabindex", on ? "0" : "-1");
+      byId(tabs[i].getAttribute("aria-controls")).hidden = !on;
+    }
+    tab.focus();
+  }
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        selectTab(tabs[(idx + 1) % tabs.length]);
+      }
+    });
+  });
+
+
+  // Prompt Fixer upgrades: rendering
+  var currentDraft = "";
+  var currentFills = {};
+
+  function renderExtra(text) {
+    var x = extraChecks(text);
+    var ul = byId("extra-checks");
+    clearNode(ul);
+    [["task", "Task", x.task, "Missing: say what you want done, starting with an action such as write, summarize, or compare."],
+     ["done", "Done when", x.done, "Missing: say how to tell the answer is complete, for example \"Done when: the list has 5 steps.\""]].forEach(function (c) {
+      var li = el("li");
+      li.setAttribute("data-check", c[0]);
+      li.appendChild(el("span", "badge " + (c[2] ? "ok" : "miss"), c[2] ? "Present" : "Missing"));
+      li.appendChild(el("strong", null, c[1]));
+      if (!c[2]) li.appendChild(el("span", "muted", c[3]));
+      ul.appendChild(li);
+    });
+  }
+
+  function renderFlags(text) {
+    var flags = findFlags(text);
+    var ul = byId("flags-list");
+    clearNode(ul);
+    if (!flags.length) {
+      byId("flags-line").textContent = "No conflicting instructions, heavy chains of negative rules, or very long prompts found.";
+      return;
+    }
+    byId("flags-line").textContent = flags.length + (flags.length === 1 ? " flag" : " flags") + " to review:";
+    flags.forEach(function (f) {
+      var li = el("li", "flag", f.text);
+      li.setAttribute("data-flag", f.kind);
+      ul.appendChild(li);
+    });
+  }
+
+  function missingFillKeys(text) {
+    var r = scorePrompt(text);
+    var keys = [];
+    ["role", "context", "constraints", "format", "examples"].forEach(function (k) { if (!r.dims[k]) keys.push(k); });
+    if (!extraChecks(text).done) keys.push("done");
+    return keys;
+  }
+
+  function renderFillFields(text) {
+    var box = byId("fill-fields");
+    clearNode(box);
+    var keys = missingFillKeys(text);
+    if (!keys.length) {
+      box.appendChild(el("p", "muted", "Your draft already includes every part, so there is nothing to fill in."));
+      return;
+    }
+    FILL_FIELDS.forEach(function (f) {
+      if (keys.indexOf(f.key) === -1) return;
+      var label = el("label", null, f.label);
+      label.setAttribute("for", "fill-" + f.key);
+      var input = el("input");
+      input.setAttribute("type", "text");
+      input.setAttribute("id", "fill-" + f.key);
+      input.setAttribute("data-fill", f.key);
+      input.setAttribute("maxlength", "500");
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("placeholder", f.placeholder);
+      input.value = currentFills[f.key] || "";
+      input.addEventListener("input", function () {
+        currentFills[f.key] = input.value;
+        updateStructured();
+      });
+      box.appendChild(label);
+      box.appendChild(input);
+    });
+  }
+
+  function partList(ul, dims, extra) {
+    clearNode(ul);
+    DIMENSIONS.forEach(function (d) {
+      var li = el("li", null, d.label + ": " + (dims[d.key] ? "Present" : "Missing"));
+      li.setAttribute("data-dim", d.key);
+      ul.appendChild(li);
+    });
+    if (extra) {
+      ul.appendChild(el("li", "muted", "Task: " + (extra.task ? "Present" : "Missing") + " (extra check)"));
+      ul.appendChild(el("li", "muted", "Done when: " + (extra.done ? "Present" : "Missing") + " (extra check)"));
+    }
+  }
+
+  function renderCompare() {
+    var before = scorePrompt(currentDraft);
+    var after = scoreStructured(byId("structured").value);
+    byId("before-score").textContent = before.score + " of " + before.max;
+    byId("after-score").textContent = after.score + " of " + after.max;
+    var xb = extraChecks(currentDraft);
+    partList(byId("before-parts"), before.dims, xb);
+    partList(byId("after-parts"), after.dims, after.extra);
+  }
+
+  function updateStructured() {
+    var built = buildStructuredPlus(currentDraft, currentFills);
+    byId("structured").value = built.text;
+    var ul = byId("changes-list");
+    clearNode(ul);
+    built.changes.forEach(function (c) { ul.appendChild(el("li", null, c)); });
+    renderCompare();
+  }
+
+  byId("structured").addEventListener("input", renderCompare);
+
+  // Prompt Fixer
+  function renderResults(text) {
+    var r = scorePrompt(text);
+    byId("score-line").textContent = "Score: " + r.score + " of " + r.max + " parts present (" + Math.round(r.score / r.max * 100) + " of 100)";
+    var ul = byId("dims");
+    clearNode(ul);
+    DIMENSIONS.forEach(function (d) {
+      var li = el("li");
+      li.setAttribute("data-dim", d.key);
+      var pass = r.dims[d.key];
+      li.appendChild(el("span", "badge " + (pass ? "ok" : "miss"), pass ? "Present" : "Missing"));
+      li.appendChild(el("strong", null, d.label));
+      if (!pass) li.appendChild(el("span", "muted", d.missing));
+      ul.appendChild(li);
+    });
+    var vl = byId("vague-list");
+    clearNode(vl);
+    if (!r.vague.length) {
+      byId("vague-line").textContent = "No flagged vague words found.";
+    } else {
+      byId("vague-line").textContent = "Flagged " + r.vague.length + " vague " + (r.vague.length === 1 ? "word" : "words") + ". Replace each with a specific detail.";
+      r.vague.forEach(function (v) {
+        vl.appendChild(el("li", null, v.word + (v.count > 1 ? " (x" + v.count + ")" : "")));
+      });
+    }
+    renderExtra(text);
+    renderFlags(text);
+    renderFillFields(text);
+    updateStructured();
+    byId("results").hidden = false;
+  }
+
+  byId("analyze").addEventListener("click", function () {
+    var text = byId("draft").value;
+    if (!text.trim()) {
+      byId("fixer-status").textContent = "Paste a draft prompt first, or try the sample draft.";
+      byId("results").hidden = true;
+      return;
+    }
+    byId("fixer-status").textContent = "";
+    byId("copy-status").textContent = "";
+    if (text !== currentDraft) currentFills = {};
+    currentDraft = text;
+    renderResults(text);
+  });
+
+  byId("sample").addEventListener("click", function () {
+    byId("draft").value = SAMPLE;
+    byId("fixer-status").textContent = "Sample draft loaded.";
+    currentFills = {};
+    currentDraft = SAMPLE;
+    renderResults(SAMPLE);
+  });
+
+  byId("clear-draft").addEventListener("click", function () {
+    byId("draft").value = "";
+    byId("results").hidden = true;
+    byId("fixer-status").textContent = "";
+    byId("draft").focus();
+  });
+
+  function copyText(text, statusEl, area) {
+    function fallback() {
+      if (area) { area.focus(); area.select(); }
+      statusEl.textContent = "Copy did not work automatically. Select the text and copy it from there.";
+    }
+    var clip = navigator.clipboard;
+    if (!clip || !clip.writeText) { fallback(); return; }
+    try {
+      var p = clip.writeText(text);
+      if (p && p.then) p.then(function () { statusEl.textContent = "Copied."; }, fallback);
+      else statusEl.textContent = "Copied.";
+    } catch (e) { fallback(); }
+  }
+
+  byId("copy-structured").addEventListener("click", function () {
+    copyText(byId("structured").value, byId("copy-status"), byId("structured"));
+  });
+
+  function fillForm(title, tags, body, id) {
+    byId("lib-title").value = title;
+    byId("lib-tags").value = tags;
+    byId("lib-body").value = body;
+    byId("edit-id").value = id || "";
+    byId("lib-save").textContent = id ? "Save changes" : "Save prompt";
+    byId("lib-cancel-edit").hidden = !id;
+    byId("lib-form-h").textContent = id ? "Edit a prompt" : "Save a prompt";
+  }
+
+  byId("save-structured").addEventListener("click", function () {
+    fillForm("", "", byId("structured").value, "");
+    selectTab(byId("tab-library"));
+    byId("lib-status").textContent = "Structured prompt added below. Add a title and tags, then choose Save prompt.";
+    byId("lib-title").focus();
+  });
+
+  // Local Library
+  function setStatus(msg) { byId("lib-status").textContent = msg; }
+
+  function allTags() {
+    var seen = {};
+    var out = [];
+    library.forEach(function (p) {
+      p.tags.forEach(function (t) {
+        var k = t.toLowerCase();
+        if (!seen[k]) { seen[k] = true; out.push(t); }
+      });
+    });
+    return out.sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  }
+
+  function renderTagFilter() {
+    var sel = byId("lib-tag-filter");
+    var keep = sel.value;
+    clearNode(sel);
+    var all = el("option", null, "All tags");
+    all.setAttribute("value", "");
+    sel.appendChild(all);
+    allTags().forEach(function (t) {
+      var o = el("option", null, t);
+      o.setAttribute("value", t.toLowerCase());
+      sel.appendChild(o);
+    });
+    sel.value = keep;
+    if (sel.selectedIndex < 0) sel.value = "";
+  }
+
+  function matches(p, q, tag) {
+    if (tag && !p.tags.some(function (t) { return t.toLowerCase() === tag; })) return false;
+    if (!q) return true;
+    var hay = (p.title + "\n" + p.tags.join(" ") + "\n" + p.body).toLowerCase();
+    return q.split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+
+  // Library upgrades: starter prompts and {{placeholder}} fill-in boxes
+  var phValues = {};
+
+  byId("lib-starters").addEventListener("click", function () {
+    var added = 0;
+    STARTERS.forEach(function (st) {
+      if (library.length >= MAX_ITEMS) return;
+      var exists = library.some(function (p) { return p.id === st.id || p.title === st.title; });
+      if (exists) return;
+      library.push({ id: st.id, title: st.title, tags: st.tags.slice(), body: st.body, updatedAt: new Date().toISOString() });
+      added++;
+    });
+    var ok = added ? saveLibrary(library) : true;
+    renderLibrary();
+    byId("starters-status").textContent = (added ? "Added " + added + " starter " + (added === 1 ? "prompt" : "prompts") + " to your library." : "All starter prompts are already in your library.") + (ok ? "" : " This browser did not allow localStorage, so they last for this visit only.");
+  });
+
+  function renderPlaceholderBox(box, p) {
+    var names = findPlaceholders(p.body);
+    if (!names.length) return;
+    var wrap = el("div", "ph-box");
+    wrap.appendChild(el("p", "ph-title", "Fill in the blanks before copying (optional). Empty blanks stay as they are."));
+    var values = phValues[p.id] || (phValues[p.id] = {});
+    var preview = el("pre", "lib-item-body ph-preview");
+    preview.setAttribute("tabindex", "0");
+    function refresh() { preview.textContent = fillPlaceholders(p.body, values); }
+    names.forEach(function (name, i) {
+      var id = "ph-" + p.id.replace(/[^A-Za-z0-9_-]/g, "") + "-" + i;
+      var label = el("label", null, "{{" + name + "}}");
+      label.setAttribute("for", id);
+      var input = el("input");
+      input.setAttribute("type", "text");
+      input.setAttribute("id", id);
+      input.setAttribute("data-placeholder", name);
+      input.setAttribute("maxlength", "2000");
+      input.setAttribute("autocomplete", "off");
+      input.value = values[name] || "";
+      input.addEventListener("input", function () {
+        values[name] = input.value;
+        refresh();
+      });
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+    });
+    wrap.appendChild(el("p", "muted", "Preview with your fill-ins:"));
+    refresh();
+    wrap.appendChild(preview);
+    var btn = el("button", "primary", "Copy with fill-ins");
+    btn.setAttribute("type", "button");
+    btn.setAttribute("data-action", "copy-filled");
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+  }
+
+  function renderLibrary() {
+    renderTagFilter();
+    var q = byId("lib-search").value.trim().toLowerCase();
+    var tag = byId("lib-tag-filter").value;
+    var list = byId("lib-list");
+    clearNode(list);
+    var shown = library.filter(function (p) { return matches(p, q, tag); });
+    if (!library.length) byId("lib-count").textContent = "No saved prompts yet.";
+    else byId("lib-count").textContent = "Showing " + shown.length + " of " + library.length + " saved " + (library.length === 1 ? "prompt" : "prompts") + ".";
+    shown.forEach(function (p) {
+      var box = el("article", "lib-item");
+      box.setAttribute("data-id", p.id);
+      box.appendChild(el("h3", "lib-item-title", p.title));
+      if (p.tags.length) {
+        var tags = el("p", "lib-item-tags");
+        p.tags.forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+        box.appendChild(tags);
+      }
+      var pre = el("pre", "lib-item-body", p.body);
+      pre.setAttribute("tabindex", "0");
+      box.appendChild(pre);
+      renderPlaceholderBox(box, p);
+      [["copy", "secondary", "Copy"], ["edit", "secondary", "Edit"], ["delete", "danger", "Delete"]].forEach(function (b) {
+        var btn = el("button", b[1], b[2]);
+        btn.setAttribute("type", "button");
+        btn.setAttribute("data-action", b[0]);
+        box.appendChild(btn);
+      });
+      var st = el("p", "muted lib-item-status");
+      st.setAttribute("role", "status");
+      box.appendChild(st);
+      list.appendChild(box);
+    });
+  }
+
+  function findItem(id) {
+    for (var i = 0; i < library.length; i++) if (library[i].id === id) return library[i];
+    return null;
+  }
+
+  byId("lib-list").addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-action]") : null;
+    if (!btn) return;
+    var box = btn.closest(".lib-item");
+    var item = box ? findItem(box.getAttribute("data-id")) : null;
+    if (!item) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "copy") {
+      copyText(item.body, box.querySelector(".lib-item-status"), null);
+    } else if (action === "copy-filled") {
+      copyText(fillPlaceholders(item.body, phValues[item.id] || {}), box.querySelector(".lib-item-status"), null);
+    } else if (action === "edit") {
+      fillForm(item.title, item.tags.join(", "), item.body, item.id);
+      setStatus("Editing this prompt. Change it, then choose Save changes.");
+      byId("lib-title").focus();
+    } else if (action === "delete") {
+      if (!window.confirm("Delete this prompt from this browser?")) return;
+      library = library.filter(function (p) { return p.id !== item.id; });
+      var ok = saveLibrary(library);
+      if (byId("edit-id").value === item.id) fillForm("", "", "", "");
+      renderLibrary();
+      setStatus(ok ? "Deleted." : "Deleted for this visit, but this browser did not allow saving.");
+    }
+  });
+
+  byId("lib-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var title = byId("lib-title").value.trim();
+    var body = byId("lib-body").value;
+    var tags = cleanTags(byId("lib-tags").value) || [];
+    if (!title) { setStatus("Add a title before saving."); byId("lib-title").focus(); return; }
+    if (!body.trim()) { setStatus("Add the prompt text before saving."); byId("lib-body").focus(); return; }
+    var editId = byId("edit-id").value;
+    var now = new Date().toISOString();
+    var editing = !!(editId && findItem(editId));
+    if (editing) {
+      library = library.map(function (p) {
+        return p.id === editId ? { id: p.id, title: title.slice(0, MAX_TITLE), tags: tags, body: body.slice(0, MAX_BODY), updatedAt: now } : p;
+      });
+    } else {
+      if (library.length >= MAX_ITEMS) { setStatus("The library holds up to " + MAX_ITEMS + " prompts. Delete one before saving another."); return; }
+      library.unshift({ id: newId(), title: title.slice(0, MAX_TITLE), tags: tags, body: body.slice(0, MAX_BODY), updatedAt: now });
+    }
+    var ok = saveLibrary(library);
+    fillForm("", "", "", "");
+    renderLibrary();
+    setStatus(ok ? (editing ? "Changes saved in this browser." : "Saved in this browser.") : "Saved for this visit only: this browser did not allow localStorage.");
+  });
+
+  byId("lib-cancel-edit").addEventListener("click", function () {
+    fillForm("", "", "", "");
+    setStatus("Edit cancelled.");
+  });
+
+  byId("lib-search").addEventListener("input", renderLibrary);
+  byId("lib-tag-filter").addEventListener("change", renderLibrary);
+
+  byId("lib-export").addEventListener("click", function () {
+    var json = exportJson(library);
+    try {
+      var blob = new Blob([json], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.setAttribute("href", url);
+      a.setAttribute("download", "prompt-library.json");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      byId("io-status").textContent = "Exported " + library.length + " " + (library.length === 1 ? "prompt" : "prompts") + " to prompt-library.json.";
+    } catch (e) {
+      byId("io-status").textContent = "Export did not work in this browser.";
+    }
+  });
+
+  byId("lib-import-file").addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var incoming;
+      try {
+        incoming = parseImport(String(reader.result || ""));
+      } catch (err) {
+        byId("io-status").textContent = "Import stopped: " + (err && err.message ? err.message : "invalid file") + " Your library was not changed.";
+        ev.target.value = "";
+        return;
+      }
+      var ids = {};
+      library.forEach(function (p) { ids[p.id] = true; });
+      var added = 0;
+      var skipped = 0;
+      incoming.forEach(function (p) {
+        var dup = library.some(function (q) { return q.title === p.title && q.body === p.body; });
+        if (dup || library.length >= MAX_ITEMS) { skipped++; return; }
+        if (ids[p.id]) p.id = newId();
+        ids[p.id] = true;
+        library.push(p);
+        added++;
+      });
+      var ok = saveLibrary(library);
+      renderLibrary();
+      byId("io-status").textContent = "Imported " + added + " " + (added === 1 ? "prompt" : "prompts") + (skipped ? ", skipped " + skipped + " duplicate or extra" : "") + "." + (ok ? "" : " This browser did not allow localStorage, so they last for this visit only.");
+      ev.target.value = "";
+    };
+    reader.onerror = function () {
+      byId("io-status").textContent = "Import stopped: the file could not be read. Your library was not changed.";
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  renderLibrary();
+  if (!storageOk) setStatus("This browser did not allow localStorage, so saved prompts will last for this visit only.");
+})();
+</script>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+</body>
+</html>
