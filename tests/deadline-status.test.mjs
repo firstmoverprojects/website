@@ -75,7 +75,7 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
     assert.ok(status, match[1]);
     return { attrs: match[1], label: status[1] };
   });
-  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 8);
+  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 7);
   assert.deepEqual(labels.map((item) => item.label), [
     "Passed Dec 11, 10 AM Pacific",
     "Took effect Nov 1",
@@ -85,7 +85,7 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
     "Took effect Nov 4",
     "Accounts close Nov 30",
     "Expired. Passed Nov 19",
-    "Upcoming",
+    "Passed Dec 15",
     "Upcoming",
     "Upcoming",
     "Upcoming",
@@ -104,6 +104,7 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
   assert.match(main, /<span class="chip chip--past">Passed Nov 2<\/span>/);
   assert.match(main, /<span class="chip chip--past">Deposits stopped Nov 3<\/span>/);
   assert.match(main, />Expired\. Passed Nov 19</);
+  assert.match(main, /data-date="Dec 15, 2026" data-past-label="Passed Dec 15"[\s\S]*?data-chip="status">Passed Dec 15</);
   assert.equal((main.match(/>Expired/g) || []).length, 1);
   const passed = hub.split('id="past-h"')[1];
   assert.match(passed, /Expired\. Passed Oct 13/);
