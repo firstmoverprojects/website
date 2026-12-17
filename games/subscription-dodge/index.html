@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Subscription Dodge is a free 60-second reflex game. Tap Cancel on fictional subscription popups before the fake bill hits. No ads, no real charges." />
+    <title>Subscription Dodge, a 60-second subscription reflex game</title>
+    <link rel="canonical" href="https://firstmoverprojects.com/games/subscription-dodge/" />
+    <link rel="icon" href="data:," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Subscription Dodge, a 60-second subscription reflex game" />
+    <meta property="og:description" content="Subscription Dodge is a free 60-second reflex game. Tap Cancel on fictional subscription popups before the fake bill hits. No ads, no real charges." />
+    <meta property="og:url" content="https://firstmoverprojects.com/games/subscription-dodge/" />
+    <meta property="og:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Subscription Dodge, a 60-second subscription reflex game" />
+    <meta name="twitter:description" content="Subscription Dodge is a free 60-second reflex game. Tap Cancel on fictional subscription popups before the fake bill hits. No ads, no real charges." />
+    <meta name="twitter:image" content="https://firstmoverprojects.com/assets/fmp-logo-460.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1420;
+        --panel: #182132;
+        --card: #f7f4ee;
+        --ink: #f4f7fa;
+        --muted: #b9c4d3;
+        --dark: #121826;
+        --good: #22c55e;
+        --bad: #f87171;
+        --loud: #f59e0b;
+        --line: #33425c;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--ink); }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.4;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .wrap { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; }
+      .crumbs { margin: 0 0 8px; font-size: .95rem; }
+      a { color: #7dd3fc; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+      h1 { font-size: 2.2rem; margin: 8px 0 4px; letter-spacing: -.01em; }
+      .lead { font-size: 1.15rem; margin: 0 0 12px; }
+      .note { color: var(--muted); font-size: .95rem; margin: 0 0 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px; min-width: 44px; padding: 12px 20px; border-radius: 14px;
+        font: inherit; font-weight: 800; font-size: 1.15rem; cursor: pointer;
+        border: 2px solid transparent; touch-action: manipulation;
+      }
+      .btn--go { background: var(--good); color: #04110a; width: 100%; }
+      .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); width: 100%; }
+      .stack { display: grid; gap: 10px; margin: 12px 0; }
+      #hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
+      .stat { background: var(--panel); border-radius: 12px; padding: 8px 10px; text-align: center; }
+      .stat b { display: block; font-size: 1.35rem; }
+      .stat span { color: var(--muted); font-size: .85rem; }
+      #popup {
+        background: var(--card); color: var(--dark); border-radius: 18px; padding: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      }
+      #popup.enter { animation: pop .16s ease-out; }
+      @keyframes pop { from { transform: scale(.97); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+      #svc { font-size: 1.5rem; margin: 0; }
+      #price { font-size: 1.25rem; font-weight: 800; margin: 2px 0 10px; color: #b91c1c; }
+      .bar { height: 12px; background: #e2ddd3; border-radius: 99px; overflow: hidden; margin: 0 0 14px; }
+      .bar i { display: block; height: 100%; width: 100%; background: #dc2626; border-radius: 99px; }
+      #choices { display: grid; gap: 10px; }
+      .choice {
+        width: 100%; justify-content: flex-start; font-size: 1.1rem; border-width: 3px;
+      }
+      .choice[data-role="cancel"] {
+        background: #15803d; border-color: #15803d; border-style: solid; border-radius: 14px; color: #ffffff;
+      }
+      .choice[data-role="cancel"]:focus-visible { outline-color: #ffffff; }
+      .choice[data-decoy="keep"] {
+        background: #ffffff; border-color: #7c2d12; border-style: dashed; border-radius: 999px; color: var(--dark);
+      }
+      .choice[data-decoy="stay"] {
+        background: #fff7ed; border-color: #7c2d12; border-style: double; border-width: 5px; border-radius: 6px; color: var(--dark);
+      }
+      .mark { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; }
+      .mark i { display: block; }
+      .choice[data-role="cancel"] .mark i {
+        width: 9px; height: 16px; border: solid #ffffff; border-width: 0 4px 4px 0; transform: rotate(45deg) translate(-1px, -2px);
+      }
+      .choice[data-decoy="keep"] .mark i { width: 14px; height: 14px; border: 3px solid #7c2d12; transform: rotate(45deg); }
+      .choice[data-decoy="stay"] .mark i {
+        width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 17px solid #7c2d12;
+      }
+      .level-label { font-weight: 800; margin: 4px 0 6px; }
+      #levels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 0 0 6px; border: 0; padding: 0; min-width: 0; }
+      .level {
+        min-height: 48px; min-width: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel);
+        color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation;
+      }
+      .level[aria-pressed="true"] { background: #7dd3fc; border-color: #7dd3fc; color: #04121f; }
+      .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+      .choice .key {
+        display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+        background: var(--dark); color: #ffffff; font-size: .9rem; flex: none;
+      }
+      #feedback { min-height: 1.6em; text-align: center; font-weight: 800; font-size: 1.2rem; margin: 12px 0 0; }
+      #feedback.good { color: var(--good); }
+      #feedback.bad { color: var(--bad); }
+      .results { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 6px; }
+      .results li { background: var(--panel); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px; }
+      .results b { font-size: 1.1rem; }
+      #newbest { color: var(--good); font-weight: 800; margin: 0 0 8px; }
+      #share-text { background: var(--panel); border-radius: 10px; padding: 10px 12px; margin: 0 0 8px; overflow-wrap: anywhere; }
+      #copy-status { min-height: 1.4em; color: var(--muted); margin: 0 0 8px; }
+      .tracker { font-weight: 700; display: inline-block; padding: 12px 0; min-height: 44px; }
+      .thanks, .src { color: var(--muted); font-size: .92rem; }
+      footer { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 10px; }
+      body.playing footer, body.playing .crumbs { display: none; }
+      body.ended footer .thanks { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        #popup.enter { animation: none; }
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Subscription Dodge",
+        "url": "https://firstmoverprojects.com/games/subscription-dodge/",
+        "description": "A fictional parody reflex game. Tap Cancel on made-up subscription popups before the fake bill hits.",
+        "genre": "Arcade",
+        "playMode": "SinglePlayer",
+        "gamePlatform": "Web browser",
+        "author": { "@type": "Organization", "name": "First Mover Projects" }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="crumbs"><a href="/games/">&larr; All games</a></p>
+      <main id="main">
+        <section id="start" aria-labelledby="title">
+          <h1 id="title">Subscription Dodge</h1>
+          <p class="lead">Tap Cancel before the bill hits.</p>
+          <p class="note">A fictional parody game. Fake dollars only, no real charges. Keys 1, 2 and 3 work too.</p>
+          <p class="note" id="best-line">Personal best: $0.00</p>
+          <p class="level-label" id="level-label">Difficulty</p>
+          <div id="levels" role="group" aria-labelledby="level-label">
+            <button type="button" class="level" data-level="easy" aria-pressed="false">Easy</button>
+            <button type="button" class="level" data-level="normal" aria-pressed="true">Normal</button>
+            <button type="button" class="level" data-level="hard" aria-pressed="false">Hard</button>
+          </div>
+          <div class="stack">
+            <button type="button" class="btn btn--go" id="start-btn">Play</button>
+          </div>
+        </section>
+
+        <section id="play" aria-label="Game" hidden>
+          <div id="hud">
+            <p class="stat"><span>Saved</span> <b id="saved">$0.00</b></p>
+            <p class="stat"><span>Streak</span> <b id="streak">0</b></p>
+            <p class="stat"><span>Time</span> <b id="clock">60s</b></p>
+          </div>
+          <div id="popup">
+            <h2 id="svc">MegaCloud+</h2>
+            <p id="price">Bill $9.99</p>
+            <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+            <div id="choices"></div>
+          </div>
+          <p id="feedback" aria-live="polite"></p>
+        </section>
+
+        <section id="end" aria-labelledby="end-h" hidden>
+          <h2 id="end-h">Time's up!</h2>
+          <p id="newbest" hidden>New personal best!</p>
+          <ul class="results">
+            <li><span>Fake dollars saved</span> <b id="r-saved">$0.00</b></li>
+            <li><span>Fake dollars saved per year</span> <b id="r-year">$0.00</b></li>
+            <li><span>Fake dollars charged</span> <b id="r-charged">$0.00</b></li>
+            <li><span>Best streak</span> <b id="r-streak">0</b></li>
+            <li><span>Personal best</span> <b id="r-best">$0.00</b></li>
+          </ul>
+          <p id="share-text"></p>
+          <div class="share-row">
+            <button type="button" class="btn btn--ghost" id="copy">Copy score</button>
+            <button type="button" class="btn btn--ghost" id="share">Share</button>
+          </div>
+          <p id="copy-status" aria-live="polite"></p>
+          <div class="stack">
+            <button type="button" class="btn btn--go" id="again">Play Again</button>
+          </div>
+          <p><a class="tracker" id="tracker-link" href="/tools/trial-cancel-tracker/">Track real trials with our free Trial Cancel Tracker</a></p>
+          <p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+        </section>
+        <noscript><p>Subscription Dodge needs JavaScript to run.</p></noscript>
+      </main>
+      <footer>
+        <p class="src">Made by First Mover Projects with AI coding tools. Every service name here is made up. Not affiliated with or endorsed by any real subscription service. No ads, no accounts, and your best score stays in this browser.</p>
+        <p class="thanks">Thanks for your time. If this isn't right for you, please share it with someone it could help.</p>
+        <p class="src"><a href="/privacy.html">Privacy</a></p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var SERVICES = [
+          { name: "MegaCloud+", cents: 999 },
+          { name: "StreamBox Ultra", cents: 1999 },
+          { name: "SnackCrate Pro", cents: 2499 },
+          { name: "FitPulse VIP", cents: 1499 },
+          { name: "AudioLoop Max", cents: 1199 },
+          { name: "DocuVault Gold", cents: 799 },
+          { name: "PixelNote Plus", cents: 499 },
+          { name: "NewsBrief Prime", cents: 1299 }
+        ];
+        var LABELS = { keep: "Keep My Plan!", stay: "Stay Subscribed", cancel: "Cancel" };
+        var STORE = "subdodge_v1";
+        var LEVEL_STORE = "subdodge_level";
+        var LEVELS = {
+          easy: { label: "Easy", start: 4200, ramp: 15, floor: 2400, decoys: ["keep"] },
+          normal: { label: "Normal", start: 2800, ramp: 25, floor: 1300, decoys: ["keep", "stay"] },
+          hard: { label: "Hard", start: 1900, ramp: 20, floor: 1000, decoys: ["keep", "stay"] }
+        };
+        var level = "normal";
+        try {
+          var savedLevel = localStorage.getItem(LEVEL_STORE);
+          if (savedLevel && LEVELS[savedLevel]) level = savedLevel;
+        } catch (e) { /* storage blocked */ }
+        var SITE = "https://firstmoverprojects.com/games/subscription-dodge/";
+        var params = new URLSearchParams(location.search);
+        var qa = params.get("qa") === "1";
+        var gameMs = 60000;
+        var fixedPopupMs = 0;
+        if (qa) {
+          var secs = parseInt(params.get("secs") || "", 10);
+          if (secs > 0 && secs <= 600) gameMs = secs * 1000;
+          var pm = parseInt(params.get("popup") || "", 10);
+          fixedPopupMs = pm > 0 && pm <= 600000 ? pm : 0;
+        }
+        var forcedLevel = params.get("level") || "";
+        if (LEVELS[forcedLevel]) level = forcedLevel;
+
+        function el(id) { return document.getElementById(id); }
+        var screens = { start: el("start"), play: el("play"), end: el("end") };
+        var ui = {
+          saved: el("saved"), streak: el("streak"), clock: el("clock"), svc: el("svc"), price: el("price"),
+          bar: el("bar"), choices: el("choices"), feedback: el("feedback"), popup: el("popup")
+        };
+
+        function money(cents) {
+          return "$" + (cents / 100).toFixed(2);
+        }
+
+        function loadBest() {
+          try {
+            var raw = JSON.parse(localStorage.getItem(STORE) || "{}");
+            return {
+              best: Number.isFinite(raw.best) && raw.best >= 0 ? Math.floor(raw.best) : 0,
+              bestStreak: Number.isFinite(raw.bestStreak) && raw.bestStreak >= 0 ? Math.floor(raw.bestStreak) : 0
+            };
+          } catch (e) {
+            return { best: 0, bestStreak: 0 };
+          }
+        }
+        function saveBest(rec) {
+          try { localStorage.setItem(STORE, JSON.stringify(rec)); } catch (e) { /* storage blocked */ }
+        }
+
+        var record = loadBest();
+        var s = null;
+        var raf = 0;
+        var nextTimer = 0;
+
+        function show(name) {
+          Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+          document.body.classList.toggle("playing", name === "play");
+          document.body.classList.toggle("ended", name === "end");
+        }
+
+        function renderBestLine() {
+          el("best-line").textContent = "Personal best: " + money(record.best);
+        }
+
+        function shuffle(list) {
+          var a = list.slice();
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        }
+
+        function popupMs(now) {
+          if (fixedPopupMs) return fixedPopupMs;
+          var elapsed = (now - s.startAt) / 1000;
+          var lv = LEVELS[s.level];
+          return Math.max(lv.floor, Math.round(lv.start - elapsed * lv.ramp));
+        }
+
+        function hud() {
+          ui.saved.textContent = money(s.saved);
+          ui.streak.textContent = String(s.streak);
+        }
+
+        function feedback(text, kind) {
+          ui.feedback.textContent = text;
+          ui.feedback.className = kind;
+        }
+
+        function newPopup() {
+          if (!s || s.over) return;
+          var now = performance.now();
+          var pick;
+          do { pick = SERVICES[Math.floor(Math.random() * SERVICES.length)]; } while (s.current && SERVICES.length > 1 && pick === s.current.svc);
+          var order = shuffle(LEVELS[s.level].decoys.concat(["cancel"]));
+          s.current = { svc: pick, order: order, shownAt: now, dur: popupMs(now), done: false };
+          ui.svc.textContent = pick.name;
+          ui.price.textContent = "Bill " + money(pick.cents);
+          while (ui.choices.firstChild) ui.choices.removeChild(ui.choices.firstChild);
+          order.forEach(function (role, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn choice";
+            b.setAttribute("data-role", role === "cancel" ? "cancel" : "decoy");
+            if (role !== "cancel") b.setAttribute("data-decoy", role);
+            var mk = document.createElement("span");
+            mk.className = "mark";
+            mk.setAttribute("aria-hidden", "true");
+            mk.appendChild(document.createElement("i"));
+            b.setAttribute("aria-keyshortcuts", String(i + 1));
+            var k = document.createElement("span");
+            k.className = "key";
+            k.setAttribute("aria-hidden", "true");
+            k.textContent = String(i + 1);
+            var t = document.createElement("span");
+            t.textContent = LABELS[role];
+            b.appendChild(k);
+            b.appendChild(mk);
+            b.appendChild(t);
+            b.addEventListener("click", function () { choose(i); });
+            ui.choices.appendChild(b);
+          });
+          ui.bar.style.width = "100%";
+          ui.popup.classList.remove("enter");
+          void ui.popup.offsetWidth;
+          ui.popup.classList.add("enter");
+        }
+
+        function resolve(won) {
+          var c = s.current;
+          if (!c || c.done) return;
+          c.done = true;
+          if (won) {
+            s.saved += c.svc.cents;
+            s.streak += 1;
+            s.cancels += 1;
+            if (s.streak > s.bestStreak) s.bestStreak = s.streak;
+            feedback("Saved!", "good");
+          } else {
+            s.charged += c.svc.cents;
+            s.streak = 0;
+            feedback("Charged!", "bad");
+          }
+          hud();
+          clearTimeout(nextTimer);
+          nextTimer = setTimeout(newPopup, 350);
+        }
+
+        function choose(i) {
+          if (!s || s.over || !s.current || s.current.done) return;
+          resolve(s.current.order[i] === "cancel");
+        }
+
+        function tick() {
+          if (!s || s.over) return;
+          var now = performance.now();
+          var left = Math.max(0, gameMs - (now - s.startAt));
+          ui.clock.textContent = Math.ceil(left / 1000) + "s";
+          var c = s.current;
+          if (c && !c.done) {
+            var frac = Math.max(0, 1 - (now - c.shownAt) / c.dur);
+            ui.bar.style.width = (frac * 100).toFixed(1) + "%";
+            if (frac <= 0) resolve(false);
+          }
+          if (left <= 0) { finish(); return; }
+          raf = requestAnimationFrame(tick);
+        }
+
+        function start() {
+          clearTimeout(nextTimer);
+          cancelAnimationFrame(raf);
+          s = { level: level, startAt: performance.now(), saved: 0, charged: 0, streak: 0, bestStreak: 0, cancels: 0, current: null, over: false };
+          feedback("", "");
+          hud();
+          ui.clock.textContent = Math.ceil(gameMs / 1000) + "s";
+          show("play");
+          newPopup();
+          raf = requestAnimationFrame(tick);
+        }
+
+        function shareText() {
+          return "I saved " + money(s.saved) + " in fake dollars with a best streak of " + s.bestStreak +
+            " in Subscription Dodge, a free parody reflex game (" + LEVELS[s.level].label + "). Yearly: " +
+            money(s.saved * 12) + " in fake dollars. " + SITE;
+        }
+
+        function finish() {
+          if (!s || s.over) return;
+          s.over = true;
+          clearTimeout(nextTimer);
+          cancelAnimationFrame(raf);
+          var isBest = s.saved > record.best;
+          if (isBest) record.best = s.saved;
+          if (s.bestStreak > record.bestStreak) record.bestStreak = s.bestStreak;
+          saveBest(record);
+          el("r-saved").textContent = money(s.saved);
+          el("r-year").textContent = money(s.saved * 12);
+          el("r-charged").textContent = money(s.charged);
+          el("r-streak").textContent = String(s.bestStreak);
+          el("r-best").textContent = money(record.best);
+          el("newbest").hidden = !(isBest && s.saved > 0);
+          el("share-text").textContent = shareText();
+          el("copy-status").textContent = "";
+          renderBestLine();
+          show("end");
+          el("again").focus();
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.className = "offscreen";
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function shareScore() {
+          var text = el("share-text").textContent;
+          var status = el("copy-status");
+          if (typeof navigator.share === "function") {
+            navigator.share({ title: "Subscription Dodge", text: text }).then(function () {
+              status.textContent = "Shared";
+            }, function (err) {
+              if (err && err.name === "AbortError") { status.textContent = ""; return; }
+              copyScore();
+            });
+          } else {
+            copyScore();
+          }
+        }
+
+        var levelButtons = Array.prototype.slice.call(document.querySelectorAll("#levels .level"));
+        function renderLevels() {
+          levelButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-level") === level ? "true" : "false");
+          });
+        }
+        levelButtons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var pick = b.getAttribute("data-level");
+            if (!LEVELS[pick]) return;
+            level = pick;
+            try { localStorage.setItem(LEVEL_STORE, level); } catch (e) { /* storage blocked */ }
+            renderLevels();
+          });
+        });
+        renderLevels();
+
+        function copyScore() {
+          var text = el("share-text").textContent;
+          var status = el("copy-status");
+          function done(ok) { status.textContent = ok ? "Copied" : "Copy failed. Select the text."; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+          } else {
+            done(fallbackCopy(text));
+          }
+        }
+
+        el("start-btn").addEventListener("click", start);
+        el("again").addEventListener("click", start);
+        el("copy").addEventListener("click", copyScore);
+        el("share").addEventListener("click", shareScore);
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+          if (!screens.play.hidden && s && !s.over) {
+            var n = ["1", "2", "3"].indexOf(ev.key);
+            if (n !== -1) { ev.preventDefault(); choose(n); }
+          }
+        });
+
+        var hiddenAt = 0;
+        document.addEventListener("visibilitychange", function () {
+          if (!s || s.over) return;
+          if (document.hidden) {
+            hiddenAt = performance.now();
+          } else if (hiddenAt) {
+            var gap = performance.now() - hiddenAt;
+            s.startAt += gap;
+            if (s.current) s.current.shownAt += gap;
+            hiddenAt = 0;
+          }
+        });
+
+        renderBestLine();
+        show("start");
+
+        if (qa) {
+          window.SubscriptionDodgeQA = {
+            ready: true,
+            state: function () {
+              return s ? { saved: s.saved, charged: s.charged, streak: s.streak, bestStreak: s.bestStreak, over: s.over, done: s.current ? s.current.done : null, level: s.level, dur: s.current ? s.current.dur : null, buttons: s.current ? s.current.order.length : 0 } : null;
+            },
+            record: function () { return { best: record.best, bestStreak: record.bestStreak }; },
+            endNow: function () { finish(); },
+            level: function () { return level; },
+            levels: function () { return LEVELS; }
+          };
+        }
+      })();
+    </script>
+<script id="fmp-utm">
+(function () {
+  "use strict";
+  var KEY = "fmp_utm_source";
+  var FALLBACK = "site";
+
+  function clean(value) {
+    if (value == null) return "";
+    var s = String(value).replace(/\+/g, " ").trim().toLowerCase();
+    try { s = decodeURIComponent(s); } catch (e) { /* keep the raw token */ }
+    s = s.trim().toLowerCase().replace(/[^a-z0-9\-_]/g, "-").slice(0, 200).replace(/^-+|-+$/g, "");
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(s) || s === FALLBACK) return "";
+    return s;
+  }
+
+  function fromLocation() {
+    var q = "";
+    try { q = location.search || ""; } catch (e) { q = ""; }
+    var m = /(?:^|[?&])utm_source=([^&#]*)/.exec(q);
+    return m ? clean(m[1]) : "";
+  }
+
+  function landingSource() {
+    var fromUrl = fromLocation();
+    var saved = "";
+    try {
+      saved = clean(sessionStorage.getItem(KEY));
+      if (!saved && fromUrl) {
+        sessionStorage.setItem(KEY, fromUrl);
+        saved = fromUrl;
+      }
+    } catch (e) {
+      saved = fromUrl;
+    }
+    return saved || FALLBACK;
+  }
+
+  function patchHref(anchor, source) {
+    if (!anchor || !source || source === FALLBACK || !anchor.getAttribute) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.indexOf("firstmoverprojects.gumroad.com/l/") === -1) return;
+    if (href.indexOf("utm_source=") === -1) return;
+    var next = href.replace(/([?&]utm_source=)[^&#]*/, "$1" + source);
+    if (next !== href) anchor.setAttribute("href", next);
+  }
+
+  function patchAll(source) {
+    if (!document.querySelectorAll) return;
+    var links = document.querySelectorAll('a[href*="firstmoverprojects.gumroad.com/l/"]');
+    for (var i = 0; i < links.length; i++) patchHref(links[i], source);
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    patchHref(t.closest("a"), landingSource());
+  }
+
+  patchAll(landingSource());
+  document.addEventListener("click", onClick, true);
+  document.addEventListener("auxclick", onClick, true);
+})();
+</script>
+  </body>
+</html>
