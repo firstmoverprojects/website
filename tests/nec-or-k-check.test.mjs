@@ -207,7 +207,9 @@ test("each outcome sets its own checklist offer on the existing $9 product", () 
   assert.equal(html.includes("Not affiliated with the IRS."), false);
   const slugs = [...html.matchAll(/firstmoverprojects\.gumroad\.com\/l\/([A-Za-z0-9_-]+)/g)].map((match) => match[1]);
   assert.deepEqual(slugs, ["qzkgfo", "qzkgfo", "qzkgfo"]);
-  assert.equal(html.includes("fire-to-iris-switch-checklist"), false);
+  // The FIRE slug may appear only as the shared kitClickBySlug telemetry key, never as a link.
+  assert.equal(html.includes("gumroad.com/l/" + "fire-to-iris-switch-checklist"), false);
+  assert.equal(html.split("fire-to-iris-switch-checklist").length - 1, html.split('"fire-to-iris-switch-checklist": "click-fire-kit"').length - 1);
 });
 
 test("a no-fit none result keeps the backup withholding exception in the visible lead", () => {

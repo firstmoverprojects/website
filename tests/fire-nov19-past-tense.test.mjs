@@ -203,10 +203,11 @@ test("at the cutoff the kit is hidden and the Nov 19 card is Passed, and before 
   try {
     for (const rel of PAGES) {
       const after = await openAt(rel, "2026-11-19T20:05:00.000Z");
-      assert.equal(after.text.includes("$9"), false, rel + " $9");
+      // Dec 19, 2026 buyer-path fix: the FIRE check shows its static $9 top CTA; other pages stay kit-free.
+      assert.equal(after.text.includes("$9"), rel === "tools/fire-to-iris-check/index.html", rel + " $9");
       assert.equal(after.text.includes("checklist is optional"), false, rel);
       assert.equal(after.text.includes("Refunds:"), false, rel);
-      assert.equal(after.gumroad, 0, rel + " gumroad");
+      assert.equal(after.gumroad, rel === "tools/fire-to-iris-check/index.html" ? 1 : 0, rel + " gumroad");
       assert.equal(after.text.includes(r3), true, rel);
       assert.equal(after.text.includes("before Nov 19"), false, rel);
       assert.equal(after.text.includes("Today (Nov 19"), false, rel);
@@ -219,7 +220,7 @@ test("at the cutoff the kit is hidden and the Nov 19 card is Passed, and before 
     }
     const before = await openAt("tools/fire-to-iris-check/index.html", "2026-11-19T19:59:59.000Z");
     assert.equal(before.nov19.includes("Today (Nov 19, 2026)"), true, before.nov19);
-    assert.equal(before.text.includes("$9"), false);
+    assert.equal(before.text.includes("$9"), true);
     const passed = await openAt("tools/fire-to-iris-check/index.html", "2026-11-19T20:05:00.000Z");
     assert.equal(passed.nov19.includes("Passed (Nov 19, 2026)"), true, passed.nov19);
     assert.equal(passed.nov19.includes("Today (Nov 19"), false, passed.nov19);
@@ -273,8 +274,9 @@ test("after the cutoff a finished check hides the result kit box, and before it 
     for (const flags of flows) {
       const after = await run("2026-11-19T20:00:00.000Z", flags);
       assert.equal(after.boxHidden, false, JSON.stringify(flags));
+      // Dec 19, 2026 buyer-path fix: "$9" now appears in the static top CTA; the other kit phrases stay banned.
       for (const phrase of KIT_BANS) {
-        assert.equal(after.text.includes(phrase), false, phrase + " " + JSON.stringify(flags));
+        assert.equal(after.text.includes(phrase), phrase === "$9", phrase + " " + JSON.stringify(flags));
       }
       if (flags.self && !flags.iris && !flags.open) {
         assert.equal(after.text.includes("flagged before the November"), false, JSON.stringify(flags));
@@ -282,7 +284,7 @@ test("after the cutoff a finished check hides the result kit box, and before it 
       }
       const before = await run("2026-11-19T19:59:59.000Z", flags);
       assert.equal(before.boxHidden, false, JSON.stringify(flags));
-      assert.equal(before.text.includes("$9"), false, JSON.stringify(flags));
+      assert.equal(before.text.includes("$9"), true, JSON.stringify(flags));
     }
   } finally {
     await browser.close();
