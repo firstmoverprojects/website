@@ -14,7 +14,7 @@ const PAGE = path.join(ROOT, "tools/fire-to-iris-check/index.html");
 const html = readFileSync(PAGE, "utf8");
 const QUESTION = "Will you file our tax year 2026 information returns through IRIS?";
 const SHARE_TITLE = "IRS FIRE Replacement: File 1099s in IRIS (Free CSV Check)";
-const SHARE_DESC = "The IRS FIRE system closed Nov 19, 2026. IRIS replaces it for 1099 e-filing. Free check: test your 1099 CSV headers before an IRIS upload. Nothing uploads.";
+const SHARE_DESC = "IRS FIRE closed Nov 19, 2026. File 1099s in the IRIS Taxpayer Portal. Free check: test your 1099 CSV template headers in your browser. Nothing uploads.";
 const LEAD = "The IRS FIRE system closed for filing on Nov 19, 2026 at 3 p.m. ET.";
 const REFUND = "Refunds: within 30 days if a file is corrupt or materially not as described.";
 const DISCLAIMER = "General guidance, not legal, tax or IT advice.";
@@ -63,7 +63,7 @@ function descriptionValues(nodes, out) {
 test("result copy stays on the spec sentences and keeps the house lines", () => {
   assert.equal(html.split(SHARE_TITLE).length - 1, 3);
   assert.equal(SHARE_TITLE.length <= 60, true, SHARE_TITLE.length);
-  assert.equal(SHARE_DESC.length, 155);
+  assert.equal(SHARE_DESC.length, 151);
   assert.equal(html.includes("FIRE filing ends Nov 19"), false);
   assert.equal(metaContent(html, "name", "description"), SHARE_DESC);
   assert.equal(metaContent(html, "property", "og:title"), SHARE_TITLE);
@@ -119,7 +119,7 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
   assert.equal(/"@type":\s*"Product"/.test(html), false);
   assert.equal(/"@type":\s*"Offer"/.test(html), false);
   assert.deepEqual(descriptionValues(blocks), []);
-  assert.equal(faq.dateModified, "2026-12-14");
+  assert.equal(faq.dateModified, "2026-12-18");
   assert.equal(faq.mainEntity.some((item) => item.name === "What is in the $9 checklist?"), false);
   const visibleFaq = html.slice(html.indexOf('id="faq"'), html.indexOf("</section>", html.indexOf('id="faq"')));
   const questions = [...visibleFaq.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
