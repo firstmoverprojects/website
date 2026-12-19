@@ -101,8 +101,9 @@ test("primary kit CTAs emit click-amazon-kit and click-etsy-kit, and the FIRE ki
     assert.equal(paths.some((p) => p && p.includes("gumroad-click")), true, pagePath);
   }
   const closed = await closedFirePage();
-  assert.equal(closed.kitVisible, false);
-  assert.equal(closed.visibleGumroad, 0);
+  // Dec 19, 2026 buyer-path fix: the static $9 top CTA is visible again.
+  assert.equal(closed.kitVisible, true);
+  assert.equal(closed.visibleGumroad, 1);
   assert.equal(closed.keepSelling, false);
   assert.equal(closed.answer.includes("The IRS FIRE system closed for filing on Nov 19, 2026 at 3 p.m. ET."), true);
   assert.equal(closed.answer.includes("IRIS"), true);

@@ -199,11 +199,13 @@ test("?embed=1 hides the site nav and keeps the powered-by link and kit button",
       const early = await open(rel, "?embed=1", BEFORE_CUTOFF);
       assert.deepEqual(early.errors, [], rel + " before cutoff");
       assert.equal(await early.page.locator("#paid-link").count(), 0, rel + " before cutoff");
-      assert.equal(await early.page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0, rel + " before cutoff");
+      assert.equal(await early.page.locator("a[href*='fire-to-iris-switch-checklist']").count(), rel === "tools/fire-to-iris-check/index.html" ? 1 : 0, rel + " before cutoff");
       await early.page.close();
     } else if (fireKit) {
       assert.equal(await page.locator("#paid-link").isVisible(), false, rel);
-      assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), 0, rel);
+      // Dec 19, 2026 buyer-path fix: the FIRE check shows its one static $9 top CTA in embed mode too.
+      const wantFireLinks = rel === "tools/fire-to-iris-check/index.html" ? 1 : 0;
+      assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), wantFireLinks, rel);
       const text = await page.locator("body").innerText();
       const ended = rel === "tools/fire-to-iris-check/index.html"
         ? "The IRS FIRE system closed for filing on Nov 19, 2026 at 3 p.m. ET."
@@ -214,7 +216,7 @@ test("?embed=1 hides the site nav and keeps the powered-by link and kit button",
       const early = await open(rel, "?embed=1", BEFORE_CUTOFF);
       assert.deepEqual(early.errors, [], rel + " before cutoff");
       assert.equal(await early.page.locator("#paid-link").count(), 0, rel + " before cutoff");
-      assert.equal(await early.page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0, rel + " before cutoff");
+      assert.equal(await early.page.locator("a[href*='fire-to-iris-switch-checklist']").count(), rel === "tools/fire-to-iris-check/index.html" ? 1 : 0, rel + " before cutoff");
       await early.page.close();
     } else {
       const kit = page.locator("#paid-link, a.trade-link").first();
