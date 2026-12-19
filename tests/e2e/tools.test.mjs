@@ -763,23 +763,26 @@ test("FIRE to IRIS check before Nov 19 cutoff uses the countdown copy and keeps 
     async (page) => {
       const era = await fireEra(page);
       assert.match(await page.locator("#next-irs").innerText(), FIRE_NEXT_IRS_COUNTDOWN);
-      // Dec 19, 2026 buyer-path fix: the static $9 top CTA is present before the cutoff.
+      // Dec 19, 2026 buyer-path fix: one static $9 top CTA is back on the FIRE check.
       assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
+      assert.equal(await page.locator("#kit-top").getAttribute("data-goatcounter-click"), "cta/fire-check-top");
       await fireBranchChecks(page, era);
     },
     FIRE_BEFORE_CUTOFF
   );
 });
 
-test("FIRE to IRIS check after Nov 19 cutoff uses post-cutoff copy and keeps the top kit CTA", async () => {
+test("FIRE to IRIS check after Nov 19 cutoff uses post-cutoff copy and hides kit offers", async () => {
   await check(
     "/tools/fire-to-iris-check/",
     async (page) => {
       const era = await fireEra(page);
       assert.match(await page.locator("#next-irs").innerText(), FIRE_NEXT_IRS_CLOSED[era]);
       // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible after the cutoff.
+      assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
+      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0);
       await fireBranchChecks(page, era);
     },
     FIRE_AFTER_CUTOFF
@@ -803,9 +806,10 @@ test("FIRE to IRIS check one second before Nov 19 3 p.m. ET keeps kit and countd
     async (page) => {
       const era = await fireEra(page);
       assert.match(await page.locator("#next-irs").innerText(), FIRE_NEXT_IRS_COUNTDOWN);
-      // Dec 19, 2026 buyer-path fix: the static $9 top CTA is present one second before cutoff.
+      // Dec 19, 2026 buyer-path fix: one static $9 top CTA is back on the FIRE check.
       assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
+      assert.equal(await page.locator("#kit-top").getAttribute("data-goatcounter-click"), "cta/fire-check-top");
       if (era === "post140") await assertFirePost140ExactBranches(page);
     },
     FIRE_CUTOFF_ONE_SEC_BEFORE
@@ -926,14 +930,16 @@ test("Sheet Trim Notes reads a local PDF and lists a fix without a third-party c
   });
 });
 
-test("FIRE to IRIS check at Nov 19 3 p.m. ET keeps the top kit CTA and shows post-cutoff copy", async () => {
+test("FIRE to IRIS check at Nov 19 3 p.m. ET hides kit and shows post-cutoff copy", async () => {
   await check(
     "/tools/fire-to-iris-check/",
     async (page) => {
       const era = await fireEra(page);
       assert.match(await page.locator("#next-irs").innerText(), FIRE_NEXT_IRS_CLOSED[era]);
-      // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible at the cutoff instant.
+      // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible after the cutoff.
+      assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
+      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0);
       if (era === "post140") await assertFirePost140ExactBranches(page);
     },
     FIRE_CUTOFF_INSTANT
