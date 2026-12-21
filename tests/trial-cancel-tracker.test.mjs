@@ -7,7 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { blockExternalOnPage, chromiumLaunchOptions, importChromium } from "./playwright-helpers.mjs";
+import { blockExternalOnPage, chromiumLaunchOptions, importChromium, isAllowedAnalyticsUrl } from "./playwright-helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "tools/trial-cancel-tracker/index.html";
@@ -31,7 +31,8 @@ test("page has the canonical, logo social image, WebApplication JSON-LD and no F
   assert.equal(html.includes("FAQPage"), false);
   assert.equal(/<a\b[^>]*gumroad/i.test(html), false, "no paid kit links");
   assert.equal(/kit|\bbuy\b|checkout/i.test(html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<script[\s\S]*?<\/script>/g, "")), false, "no kit pricing or buy buttons");
-  assert.equal(/goatcounter|gc\.zgo\.at/i.test(html), false, "no analytics calls");
+  assert.match(html, /data-goatcounter="https:\/\/firstmoverprojects\.goatcounter\.com\/count"/);
+  assert.match(html, /function trackGumroadClick/);
 });
 
 test("page carries every required Risk disclosure and the house line", () => {
@@ -50,13 +51,15 @@ test("page carries every required Risk disclosure and the house line", () => {
 
 test("page renders with safe DOM APIs only and collects no sensitive fields", () => {
   const html = read(PAGE);
-  for (const src of [html, read("tools/trial-cancel-tracker/app.js")]) {
+  const withoutGc = html
+    .replace(/<script data-goatcounter="[\s\S]*?<\/script>\s*/g, "")
+    .replace(/<script>\s*\(function \(\) \{[\s\S]*?function trackGumroadClick[\s\S]*?<\/script>\s*/g, "");
+  for (const src of [withoutGc, read("tools/trial-cancel-tracker/app.js")]) {
     for (const bad of ["innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function"]) {
       assert.equal(src.includes(bad), false, "unsafe API: " + bad);
     }
-    assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(src), false, "no network calls");
+    assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(src), false, "no network calls outside analytics helper");
   }
-  assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(html), false, "no network calls");
   const inputs = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)].map((m) => m[0]).join("\n");
   assert.equal(/card|bank|routing|ssn|tax.?id|password|account/i.test(inputs), false, "no sensitive fields");
   assert.ok(read("tools/trial-cancel-tracker/app.js").includes("localStorage"));
@@ -135,9 +138,19 @@ async function newPage() {
   const errors = [];
   page.on("pageerror", (err) => errors.push(String(err)));
   page.on("request", (req) => {
-    if (/^https?:/i.test(req.url()) && !req.url().startsWith(origin)) external.push(req.url());
+    const url = req.url();
+    if (/^https?:/i.test(url) && !url.startsWith(origin) && !isAllowedAnalyticsUrl(url)) external.push(url);
   });
   page.on("dialog", (d) => d.accept());
+  await page.route(/goatcounter\.com\/count|gc\.zgo\.at\/count\.js/, (route) => {
+    const url = route.request().url();
+    const script = /count\.js(?:$|\?)/.test(url);
+    return route.fulfill({
+      status: 200,
+      contentType: script ? "application/javascript" : "text/plain",
+      body: script ? "window.goatcounter=window.goatcounter||{count:function(){}};" : ""
+    });
+  });
   await blockExternalOnPage(page);
   const response = await page.goto(origin + URL_PATH, { waitUntil: "load" });
   assert.equal(response.status(), 200);

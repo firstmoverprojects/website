@@ -9,7 +9,13 @@ import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { test, before, after } from "node:test";
-import { blockExternalOnPage, chromiumLaunchOptions, importChromium } from "./playwright-helpers.mjs";
+import { blockExternalOnPage, chromiumLaunchOptions, importChromium, isAllowedAnalyticsUrl } from "./playwright-helpers.mjs";
+
+function withoutGoatCounter(html) {
+  return html
+    .replace(/<script data-goatcounter="[\s\S]*?<\/script>\s*/g, "")
+    .replace(/<script>\s*\(function \(\) \{[\s\S]*?function trackGumroadClick[\s\S]*?<\/script>\s*/g, "");
+}
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "tools/prompt-fixer/index.html";
@@ -33,11 +39,13 @@ function read(rel) {
 
 function loadApi() {
   const html = read(PAGE);
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map((m) => m[1])
+    .filter((body) => !body.includes("function trackGumroadClick") && body.includes("window.PromptFixer"));
   assert.equal(scripts.length, 1, "one inline app script");
   const sandbox = { window: {}, console, Date, Math, JSON };
   vm.createContext(sandbox);
-  vm.runInContext(scripts[0][1], sandbox, { filename: PAGE });
+  vm.runInContext(scripts[0], sandbox, { filename: PAGE });
   return sandbox.window.PromptFixer;
 }
 
@@ -59,11 +67,12 @@ test("the page has the required disclosures, house shell, and safe rendering", (
   assert.equal(ld["@type"], "WebApplication");
   assert.equal(html.includes("FAQPage"), false);
   assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(html), false, "no HTML-string DOM sinks");
-  assert.equal(/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource)\b/.test(html), false, "no network APIs");
-  assert.equal(/<script\b[^>]*\bsrc=/i.test(html), false, "no external scripts");
+  assert.equal(/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource)\b/.test(withoutGoatCounter(html)), false, "no network APIs outside analytics");
+  assert.match(html, /src="https:\/\/gc\.zgo\.at\/count\.js"/);
+  assert.match(html, /data-goatcounter="https:\/\/firstmoverprojects\.goatcounter\.com\/count"/);
   assert.equal(/[\u2013\u2014]/.test(html), false, "no en or em dashes");
   assert.equal(/\b(Danno|Christine)\b/i.test(html), false);
-  const withoutPassThrough = html.replace(/<script id="fmp-utm">[\s\S]*?<\/script>/, "");
+  const withoutPassThrough = withoutGoatCounter(html.replace(/<script id="fmp-utm">[\s\S]*?<\/script>/, ""));
   assert.equal(/gumroad|\$\d/i.test(withoutPassThrough), false, "no paid kit links or prices");
   assert.equal(/<a\b[^>]*gumroad\.com/i.test(html), false, "no Gumroad product links");
   assert.equal(/type="password"/.test(html), false);
@@ -186,12 +195,22 @@ after(async () => {
 
 async function openPage(context) {
   const page = await context.newPage();
+  await page.route(/goatcounter\.com\/count|gc\.zgo\.at\/count\.js/, (route) => {
+    const url = route.request().url();
+    const script = /count\.js(?:$|\?)/.test(url);
+    return route.fulfill({
+      status: 200,
+      contentType: script ? "application/javascript" : "text/plain",
+      body: script ? "window.goatcounter=window.goatcounter||{count:function(){}};" : ""
+    });
+  });
   await blockExternalOnPage(page);
   const errors = [];
   const external = [];
   page.on("pageerror", (err) => errors.push(String(err)));
   page.on("request", (req) => {
-    if (/^https?:/i.test(req.url()) && !req.url().startsWith("http://127.0.0.1:")) external.push(req.url());
+    const url = req.url();
+    if (/^https?:/i.test(url) && !url.startsWith("http://127.0.0.1:") && !isAllowedAnalyticsUrl(url)) external.push(url);
   });
   page.on("dialog", (d) => d.accept());
   await page.goto(baseUrl + "/tools/prompt-fixer/", { waitUntil: "load" });
