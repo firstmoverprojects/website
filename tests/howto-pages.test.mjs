@@ -12,7 +12,7 @@ const PAGES = [
     file: "deadlines/etsy-listing-photo-requirements.html",
     loc: "https://firstmoverprojects.com/deadlines/etsy-listing-photo-requirements.html",
     question: "Etsy listing photo size, dimensions and requirements: what Etsy Help says",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-21",
     offer: "/tools/etsy-photo-audit-check/",
     product: "https://firstmoverprojects.gumroad.com/l/lnfgc",
     sources: [

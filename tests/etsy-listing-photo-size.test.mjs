@@ -76,7 +76,7 @@ test("guide title, H1, and Article headline use the size wording", () => {
   const article = nodes.find((node) => node["@type"] === "Article");
   assert.ok(article);
   assert.equal(article.headline, H1);
-  assert.equal(article.dateModified, "2026-12-16");
+  assert.equal(article.dateModified, "2026-12-21");
   const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList");
   const last = crumbs.itemListElement[crumbs.itemListElement.length - 1];
   assert.equal(last.name, H1);
@@ -106,7 +106,7 @@ test("the guide and the checker link to each other and keep the house line", () 
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}"`));
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}">Check your listings free.</a>`));
   assert.match(guide, new RegExp(`href="${exact(TOOL_HREF)}">Free Etsy listing photo check</a>`));
-  assert.match(tool, new RegExp(`<a href="${exact(GUIDE_HREF)}">Etsy listing photo size and requirements</a>`));
+  assert.match(tool, new RegExp(`<a href="${exact(GUIDE_HREF)}">Etsy listing photo size, dimensions and requirements</a>`));
   assert.equal(tool.includes(`${GUIDE_HREF}?`), false);
   assert.equal(tool.includes(`${GUIDE_HREF}&`), false);
   assert.equal(guide.includes(HOUSE), true);
