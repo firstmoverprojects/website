@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { blockExternalOnPage, chromiumLaunchOptions, importChromium } from "./playwright-helpers.mjs";
+import { blockExternalOnPage, chromiumLaunchOptions, importChromium, isAllowedAnalyticsUrl } from "./playwright-helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const PAGE = "tools/invoice-reminder-builder/index.html";
@@ -68,9 +68,19 @@ async function open(opts = {}) {
   const context = await browser.newContext({ acceptDownloads: true, viewport: opts.viewport || { width: 1280, height: 900 } });
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
   const page = await context.newPage();
+  await page.route(/goatcounter\.com\/count|gc\.zgo\.at\/count\.js/, (route) => {
+    const url = route.request().url();
+    const script = /count\.js(?:$|\?)/.test(url);
+    return route.fulfill({
+      status: 200,
+      contentType: script ? "application/javascript" : "text/plain",
+      body: script ? "window.goatcounter=window.goatcounter||{count:function(){}};" : ""
+    });
+  });
   await blockExternalOnPage(page);
   page.on("request", (req) => {
-    if (/^https?:/i.test(req.url()) && !req.url().startsWith(origin)) externalRequests.push(req.url());
+    const url = req.url();
+    if (/^https?:/i.test(url) && !url.startsWith(origin) && !isAllowedAnalyticsUrl(url)) externalRequests.push(url);
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -128,13 +138,20 @@ test("required disclaimers, privacy warning, and house line are present", () => 
   assert.ok(sitemap.includes("<loc>https://firstmoverprojects.com/tools/invoice-reminder-builder/</loc>"));
 });
 
+function withoutGoatCounter(html) {
+  return html
+    .replace(/<script data-goatcounter="[\s\S]*?<\/script>\s*/g, "")
+    .replace(/<script>\s*\(function \(\) \{[\s\S]*?function trackGumroadClick[\s\S]*?<\/script>\s*/g, "");
+}
+
 test("no sensitive-number fields, no unsafe HTML sinks, no external calls, clean copy", () => {
   const html = read(PAGE);
   const names = [...html.matchAll(/<(?:input|textarea|select)\b[^>]*>/g)].map((m) => m[0]).join(" ");
   assert.equal(/\b(bank|routing|card|iban|ssn|social|tax[-_ ]?id|ein|account)\b/i.test(names), false, names);
   assert.equal(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(html), false);
-  assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(html), false);
-  assert.equal(/<script[^>]+src=/.test(html), false);
+  assert.equal(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(withoutGoatCounter(html)), false);
+  assert.match(html, /src="https:\/\/gc\.zgo\.at\/count\.js"/);
+  assert.match(html, /data-goatcounter="https:\/\/firstmoverprojects\.goatcounter\.com\/count"/);
   for (const rel of [PAGE, "tests/invoice-reminder-builder.test.mjs"]) {
     const s = read(rel);
     assert.equal(s.includes("\u2014"), false, rel + " em-dash");
