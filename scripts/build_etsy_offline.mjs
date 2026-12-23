@@ -35,10 +35,37 @@ let offline = html.replace(
   /<script src="papaparse\.js"><\/script>\s*<script type="module" src="app\.js"><\/script>/,
   () => inline
 );
-offline = offline.replace(
-  "script-src 'self' 'unsafe-inline'",
-  "script-src 'unsafe-inline'"
-);
+
+function stripGoatCounter(source) {
+  let out = source;
+  const marker = out.indexOf("function trackGumroadClick");
+  if (marker !== -1) {
+    const start = out.lastIndexOf("<script>", marker);
+    const end = out.indexOf("</script>", marker);
+    if (start === -1 || end === -1) throw new Error("could not strip GoatCounter helper");
+    out = out.slice(0, start) + out.slice(end + "</script>".length);
+  }
+  out = out.replace(
+    /<script data-goatcounter="https:\/\/firstmoverprojects\.goatcounter\.com\/count"[^>]*src="https:\/\/gc\.zgo\.at\/count\.js"><\/script>\s*/g,
+    ""
+  );
+  out = out
+    .replace(
+      "script-src 'self' 'unsafe-inline' https://gc.zgo.at",
+      "script-src 'unsafe-inline'"
+    )
+  .replace(
+    "connect-src https://firstmoverprojects.goatcounter.com",
+    "connect-src 'none'"
+  )
+  .replace(
+    "img-src 'self' data: https://firstmoverprojects.goatcounter.com",
+    "img-src data:"
+  );
+  return out;
+}
+
+offline = stripGoatCounter(offline);
 
 const outDir = path.join(root, "scripts/dist");
 mkdirSync(outDir, { recursive: true });

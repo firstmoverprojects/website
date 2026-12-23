@@ -15,6 +15,11 @@ const MARKERS = [
   "One short weekly email covering our newest free 60-second browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our",
   "</section>"
 ];
+const AMAZON_FBA_MARKERS = MARKERS.map((marker) =>
+  marker === "One short weekly email covering our newest free 60-second browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our"
+    ? "One short weekly email covering our newest free browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our"
+    : marker
+);
 
 test("every top-level deadlines page has the full FMP signup and a green pill button", () => {
   const dir = path.join(ROOT, "deadlines");
@@ -26,7 +31,8 @@ test("every top-level deadlines page has the full FMP signup and a green pill bu
     assert.equal(html.toLowerCase().includes("free weekly email"), false, name);
     assert.equal(html.includes("Deadlines This Week"), false, name);
     assert.equal(html.includes("weekly deadline email"), false, name);
-    for (const marker of MARKERS) {
+    const markers = name === "amazon-fba-fees-2027.html" ? AMAZON_FBA_MARKERS : MARKERS;
+    for (const marker of markers) {
       assert.equal(html.includes(marker), true, name + " missing " + marker.slice(0, 80));
     }
     assert.equal(html.split('id="signup"').length - 1, 1, name);

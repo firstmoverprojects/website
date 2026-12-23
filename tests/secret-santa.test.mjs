@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { blockExternalOnPage, chromiumLaunchOptions, importChromium } from "./playwright-helpers.mjs";
+import { blockExternalOnPage, chromiumLaunchOptions, importChromium, isAllowedAnalyticsUrl } from "./playwright-helpers.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const REL = "tools/secret-santa/index.html";
@@ -49,6 +49,15 @@ after(async () => {
 async function openPage(url, viewport) {
   const context = await browser.newContext({ viewport: viewport || { width: 1280, height: 900 } });
   const page = await context.newPage();
+  await page.route(/goatcounter\.com\/count|gc\.zgo\.at\/count\.js/, (route) => {
+    const url = route.request().url();
+    const script = /count\.js(?:$|\?)/.test(url);
+    return route.fulfill({
+      status: 200,
+      contentType: script ? "application/javascript" : "text/plain",
+      body: script ? "window.goatcounter=window.goatcounter||{count:function(){}};" : ""
+    });
+  });
   await blockExternalOnPage(page);
   const errors = [];
   const dialogs = [];
@@ -59,7 +68,7 @@ async function openPage(url, viewport) {
   });
   page.on("request", (req) => {
     const u = req.url();
-    if (/^https?:/i.test(u) && !u.startsWith(base)) externalHits.push(u);
+    if (/^https?:/i.test(u) && !u.startsWith(base) && !isAllowedAnalyticsUrl(u)) externalHits.push(u);
   });
   await page.goto(url || base + "/tools/secret-santa/", { waitUntil: "load" });
   return { context, page, errors, dialogs };
@@ -96,11 +105,15 @@ test("page metadata, WebApplication JSON-LD, disclosures and house line are pres
   assert.equal(html.includes("\u2014") || html.includes("\u2013"), false, "no em or en dashes");
   assert.equal(new RegExp("da" + "nno|christ" + "ine", "i").test(html), false);
   assert.equal(/\.innerHTML|insertAdjacentHTML|document\.write|outerHTML/.test(html), false, "no unsafe HTML sinks");
-  const surface = html.replace(/<script id="fmp-utm">[\s\S]*?<\/script>/g, "");
+  const surface = html
+    .replace(/<script id="fmp-utm">[\s\S]*?<\/script>/g, "")
+    .replace(/<script data-goatcounter="[\s\S]*?<\/script>\s*/g, "")
+    .replace(/<script>\s*\(function \(\) \{[\s\S]*?function trackGumroadClick[\s\S]*?<\/script>\s*/g, "");
   assert.equal(/localStorage|sessionStorage|fetch\(|XMLHttpRequest|sendBeacon/.test(surface), false, "no storage or network calls");
-  assert.equal(/goatcounter|gc\.zgo\.at/.test(html), false, "no analytics calls");
-  assert.equal(/href="https:\/\/firstmoverprojects\.gumroad\.com/i.test(html), false, "no paid kit links");
-  assert.equal(/kit/i.test(html), false, "no kit pricing or buttons");
+  assert.match(html, /data-goatcounter="https:\/\/firstmoverprojects\.goatcounter\.com\/count"/);
+  const markup = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  assert.equal(/href="https:\/\/firstmoverprojects\.gumroad\.com/i.test(markup), false, "no paid kit links");
+  assert.equal(/kit/i.test(markup), false, "no kit pricing or buttons");
   const sitemap = read("sitemap.xml");
   const block = sitemap.split("<loc>https://firstmoverprojects.com/tools/secret-santa/</loc>")[1] || "";
   assert.equal(sitemap.split("tools/secret-santa/").length - 1, 1, "listed once in sitemap");

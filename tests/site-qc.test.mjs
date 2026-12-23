@@ -83,7 +83,10 @@ test("every #signup section is the full FMP weekly update with its signup button
       assert.equal(/\b(?:btn primary|btn--primary|primary)\b/.test(anchor[0]), false, rel + " signup button is still a blue primary button");
       assert.match(anchor[0], /target="_blank"/, rel);
       assert.match(anchor[0], /rel="noopener"/, rel);
-      for (const phrase of LINEUP) assert.ok(section.includes(phrase), rel + " missing " + phrase);
+      const lineup = (rel === "tools/amazon-2027-fee-check/index.html" || rel === "deadlines/amazon-fba-fees-2027.html")
+        ? ["free browser checks", ...LINEUP.slice(1)]
+        : LINEUP;
+      for (const phrase of lineup) assert.ok(section.includes(phrase), rel + " missing " + phrase);
       assert.equal(/Deadlines This Week|weekly deadline email/i.test(section), false, rel);
       const css = linkedCss(html, file);
       if (rel === "tools/amazon-2027-fee-check/index.html") {

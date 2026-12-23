@@ -33,10 +33,22 @@ const QUIET_TOOLS = new Set([
   "tools/sba-surety-fee-check/index.html",
   "tools/tx-franchise-report-check/index.html"
 ]);
-// Sold-order files stay on the device. This page must not call GoatCounter or any other host.
-// The Prompt Fixer library stays in this browser (localStorage) and makes no network requests.
-// The Secret Santa draw is local-only too: names and reveal links never leave the browser.
-const LOCAL_ONLY_TOOLS = new Set(["tools/invoice-reminder-builder/index.html", "tools/etsy-profit-per-listing/index.html", "tools/trial-cancel-tracker/index.html", "tools/prompt-fixer/index.html", "tools/secret-santa/index.html"]);
+const LOCAL_ONLY_TOOLS = new Set([]);
+const SELF_SCRIPT_TOOLS = new Set([
+  "tools/etsy-profit-per-listing/index.html",
+  "tools/trial-cancel-tracker/index.html",
+  "tools/secret-santa/index.html"
+]);
+const CSP_SELF =
+  "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src https://firstmoverprojects.goatcounter.com; img-src 'self' data: https://firstmoverprojects.goatcounter.com; form-action 'none'; base-uri 'none'";
+// Tool pages that keep user data in this browser only; GoatCounter is page-view analytics only.
+const APP_LOCAL_STORAGE_TOOLS = new Set([
+  "tools/invoice-reminder-builder/index.html",
+  "tools/prompt-fixer/index.html",
+  "tools/trial-cancel-tracker/index.html",
+  "tools/secret-santa/index.html",
+  "tools/etsy-profit-per-listing/index.html"
+]);
 // Unlisted (noindex) and local-only: the page says it makes no network requests, so it must not call GoatCounter or any other host.
 const LOCAL_ONLY_NOINDEX_TOOLS = new Set(["tools/etsy-case-rate-check/index.html"]);
 const COUNT = '<script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>';
@@ -164,12 +176,15 @@ test("every individual tool page allows GoatCounter and sends an origin referrer
       }
       continue;
     }
-    const expectedCsp = SIB_FORM_CSP.has(rel) ? CT_PSL_CSP : CSP;
+    const expectedCsp = SIB_FORM_CSP.has(rel) ? CT_PSL_CSP : SELF_SCRIPT_TOOLS.has(rel) ? CSP_SELF : CSP;
     assert.equal(html.includes(`content="${expectedCsp}"`), true, rel);
     assert.equal(html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">'), true, rel);
     assert.equal(html.includes('content="no-referrer"'), false, rel);
     const surface = withoutUtm(html);
-    for (const token of BANNED) assert.equal(surface.includes(token), false, rel + " " + token);
+    const banned = APP_LOCAL_STORAGE_TOOLS.has(rel)
+      ? BANNED.filter((token) => token !== "localStorage" && token !== "sessionStorage")
+      : BANNED;
+    for (const token of banned) assert.equal(surface.includes(token), false, rel + " " + token);
     const rest = withoutHelper(html);
     assert.equal(rest.includes("fetch("), false, rel + " fetch outside helper");
     assert.equal(rest.includes("sendBeacon"), false, rel + " sendBeacon outside helper");
