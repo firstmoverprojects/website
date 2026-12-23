@@ -196,7 +196,8 @@ test("tracking pages load the test-exclude helper before count.js", () => {
   assert.match(canonical, /window\.goatcounter = \{ path: function \(p\) \{ return "TEST-EXCLUDE" \+ p; \} \}/);
   assert.match(canonical, /gumroad-click\//);
   assert.match(canonical, /function sendGcEvent/);
-  assert.equal(canonical.includes("click-fire-kit"), false);
+  // Dec 19, 2026 buyer-path fix: the FIRE slug rolls up to click-fire-kit again.
+  assert.match(canonical, /"fire-to-iris-switch-checklist": "click-fire-kit"/);
   assert.match(canonical, /click-amazon-kit/);
   assert.match(canonical, /click-etsy-kit/);
   assert.equal(canonical.includes('"/event/tiktok-follow-click-"'), false);
@@ -215,16 +216,10 @@ test("tracking pages load the test-exclude helper before count.js", () => {
     }
     const amazonHelper = comparableHelper(read("tools/amazon-coi-check/index.html"));
     const mine = comparableHelper(html);
-    const normalized = mine.replace(
-      /"lnfgc": "click-etsy-kit",\n"qzkgfo": "click-workbook-kit"/,
-      '"lnfgc": "click-etsy-kit"'
-    );
-    assert.equal(normalized, amazonHelper, rel);
-    if (rel === "tools/1099-nec-or-1099-k-check/index.html") {
-      assert.match(mine, /"qzkgfo": "click-workbook-kit"/);
-    } else {
-      assert.equal(mine.includes('"qzkgfo"'), false, rel);
-    }
+    assert.equal(mine, amazonHelper, rel);
+    // Dec 19, 2026 buyer-path fix: every tracking page maps qzkgfo and the FIRE slug.
+    assert.match(mine, /"qzkgfo": "click-workbook-kit"/, rel);
+    assert.match(mine, /"fire-to-iris-switch-checklist": "click-fire-kit"/, rel);
     const helperAt = html.indexOf("function trackGumroadClick");
     const countAt = html.indexOf(COUNT);
     assert.ok(helperAt !== -1 && countAt !== -1 && helperAt < countAt, rel);
@@ -412,7 +407,7 @@ test("checkout clicks record gumroad-click/slug and test visits stay under TEST-
   ]);
 });
 
-test("kit slug clicks record click-amazon-kit and click-etsy-kit, and the FIRE slug does not record click-fire-kit", () => {
+test("kit slug clicks record click-amazon-kit, click-etsy-kit, click-workbook-kit, and click-fire-kit", () => {
   const samples = [
     ["https://firstmoverprojects.gumroad.com/l/amazon-1m-insurance-readiness-kit?wanted=true", "click-amazon-kit"],
     ["https://firstmoverprojects.gumroad.com/l/lnfgc?wanted=true", "click-etsy-kit"]
@@ -430,7 +425,20 @@ test("kit slug clicks record click-amazon-kit and click-etsy-kit, and the FIRE s
   fire.sandbox.navigator = { sendBeacon() { return true; } };
   const fireHref = "https://firstmoverprojects.gumroad.com/l/" + "fire-to-iris-switch-checklist?wanted=true";
   click(fire.listeners, fireHref);
-  assert.deepEqual(fire.counts.map((item) => item.path), ["gumroad-click/fire-to-iris-switch-checklist"]);
+  assert.deepEqual(fire.counts.map((item) => item.path), ["gumroad-click/fire-to-iris-switch-checklist", "click-fire-kit"]);
+  const workbook = loadHelper("");
+  workbook.sandbox.fetch = () => Promise.resolve();
+  workbook.sandbox.navigator = { sendBeacon() { return true; } };
+  click(workbook.listeners, "https://firstmoverprojects.gumroad.com/l/qzkgfo?wanted=true");
+  assert.deepEqual(workbook.counts.map((item) => item.path), ["gumroad-click/qzkgfo", "click-workbook-kit"]);
+  const fireTest = loadHelper("?fmp_test=1");
+  fireTest.sandbox.fetch = () => Promise.resolve();
+  fireTest.sandbox.navigator = { sendBeacon() { return true; } };
+  click(fireTest.listeners, fireHref);
+  assert.deepEqual(fireTest.counts.map((item) => item.path), ["TEST-EXCLUDE/gumroad-click/fire-to-iris-switch-checklist", "TEST-EXCLUDE/click-fire-kit"]);
+  const snippet = readFileSync(path.join(ROOT, "scripts/goatcounter-click-helper.snippet.js"), "utf8");
+  assert.match(snippet, /"qzkgfo": "click-workbook-kit"/);
+  assert.match(snippet, /"fire-to-iris-switch-checklist": "click-fire-kit"/);
 });
 
 function clickTikTok(listeners, slug, type = "click", button = 0) {

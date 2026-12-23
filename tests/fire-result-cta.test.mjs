@@ -87,7 +87,10 @@ test("result copy stays on the spec sentences and keeps the house lines", () => 
   assert.equal(html.includes('id="kit-refund"'), false);
   assert.equal(html.includes('data-goatcounter-click="cta/fire-result-need-tcc"'), false);
   assert.equal(html.includes("utm_content=fire-result-need-tcc"), false);
-  assert.equal(html.includes("gumroad.com/l/" + "fire-to-iris-switch-checklist"), false);
+  // Dec 19, 2026 buyer-path fix: exactly one static $9 top CTA; result kit buttons stay removed.
+  assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 1);
+  assert.match(html, /<a target="_blank" class="btn" id="kit-top" data-goatcounter-click="cta\/fire-check-top" href="https:\/\/firstmoverprojects\.gumroad\.com\/l\/fire-to-iris-switch-checklist\?wanted=true/);
+  assert.equal(html.includes('id="kit-result"'), false);
 });
 
 const DELIVERY = "One 3-page PDF checklist in a ZIP, with the IRS dates and links, your FIRE account steps, the IRIS Application for TCC, 2027 prep, and a 1099-NEC add-on.";
@@ -278,7 +281,9 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
     assert.equal(state.linkVisible, false, item.key);
     assert.equal(state.refundVisible, false, item.key);
     assert.equal(await page.locator("#kit-result").count(), 0, item.key);
-    assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0, item.key);
+    // Dec 19, 2026 buyer-path fix: only the static top CTA links the $9 kit; no result kit link.
+    assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 1, item.key);
+    assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0, item.key);
     assert.equal(state.disclaimer, DISCLAIMER, item.key);
     assert.equal(state.disclaimerVisible, true, item.key);
     assert.ok(state.steps >= 1 && state.steps <= 3, item.key);
@@ -316,7 +321,8 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
   await tagged.goto(pathToFileURL(PAGE).href + "?utm_source=tiktok", { waitUntil: "load" });
   await tagged.click("#go");
   assert.equal(await tagged.locator("#kit-result").count(), 0);
-  assert.equal(await tagged.locator("a[href*='fire-to-iris-switch-checklist']").count(), 0);
+  assert.equal(await tagged.locator("a[href*='fire-to-iris-switch-checklist']").count(), 1);
+  assert.equal(await tagged.locator("#results a[href*='gumroad.com']").count(), 0);
 
   const closed = await context.newPage();
   await closed.clock.install({ time: new Date(AFTER_CUTOFF) });
@@ -326,8 +332,9 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
   const answer = await closed.locator("#aeo-answer").innerText();
   assert.equal(answer.includes(LEAD), true);
   assert.equal(answer.includes(IRIS_GUIDANCE), true);
-  assert.equal(await closed.locator("#kit-top").isVisible(), false);
-  assert.equal(await closed.locator("a[href*='gumroad.com']:visible").count(), 0);
+  // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible after the cutoff.
+  assert.equal(await closed.locator("#kit-top").isVisible(), true);
+  assert.equal(await closed.locator("a[href*='gumroad.com']:visible").count(), 1);
   assert.equal(await closed.evaluate(() => window.FMP_FIRE_KIT_KEEP_SELLING), false);
   assert.equal(
     await closed.locator("#deadline-reminder-h").innerText(),
@@ -367,7 +374,7 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
   assert.equal(closedState.question, QUESTION);
   assert.equal(closedState.linkVisible, false);
   assert.equal(closedState.refundVisible, false);
-  assert.equal(closedState.gumroad, 0);
+  assert.equal(closedState.gumroad, 1);
   for (const item of shown) {
     await closedBoxes(item.flags);
     closedState = await closed.evaluate(() => {
@@ -389,7 +396,7 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
     assert.equal(closedState.boxVisible, false, item.key);
     assert.equal(closedState.linkVisible, false, item.key);
     assert.equal(closedState.refundVisible, false, item.key);
-    assert.equal(closedState.gumroad, 0, item.key);
+    assert.equal(closedState.gumroad, 1, item.key);
   }
   await closed.close();
   } finally {

@@ -28,9 +28,8 @@ const OFFERS = [
     file: "tools/fire-to-iris-check/index.html",
     slug: "fire-to-iris-switch-checklist",
     cta: "#kit-top",
-    // After Nov 19, 2026, 20:00 UTC the page hides this button.
-    // FMP_FIRE_KIT_KEEP_SELLING stays false, so the 390px check must not scroll to it.
-    closedKit: true
+    // Dec 19, 2026 buyer-path fix: the static $9 top CTA is visible again, so it is
+    // checked like the other offer CTAs (visible, fits 390px, https Gumroad href).
   },
   {
     id: "amazon",
@@ -425,7 +424,7 @@ test("each offer page loads, internal links resolve, and Gumroad buy links are h
 
     const buys = buyLinks(html);
     if (buys.length === 0 && offer.id !== "fire") failures.push(`${offer.name}: no Gumroad buy link`);
-    if (offer.id === "fire" && buys.length !== 0) failures.push(`${offer.name}: FIRE kit Gumroad link is still present`);
+    if (offer.id === "fire" && buys.length !== 1) failures.push(`${offer.name}: expected exactly one FIRE kit Gumroad link, found ${buys.length}`);
     for (const href of buys) {
       const problem = buyProblem(href, offer.slug);
       if (problem) failures.push(`${offer.name}: ${problem}`);

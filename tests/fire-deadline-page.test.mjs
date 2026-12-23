@@ -106,7 +106,11 @@ test("the FIRE checklist Gumroad links are gone", () => {
   assert.equal(html.includes("(instant PDF)"), false);
   assert.equal(html.includes("FIRE→IRIS"), false);
   assert.equal(html.split(PRODUCT).length - 1, 0);
-  assert.equal(tool.split(PRODUCT).length - 1, 0);
+  // Dec 19, 2026 buyer-path fix: the FIRE check page carries exactly one static $9 top CTA.
+  assert.equal(tool.split(PRODUCT).length - 1, 1);
+  assert.equal(tool.split('id="kit-top"').length - 1, 1);
+  assert.match(tool, /id="kit-top" data-goatcounter-click="cta\/fire-check-top"/);
+  assert.equal(tool.includes('id="kit-result"'), false);
   const hrefs = [...html.matchAll(/https:\/\/firstmoverprojects\.gumroad\.com\/l\/[^"']+/g)];
   assert.equal(hrefs.length, 0);
 });

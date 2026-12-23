@@ -192,8 +192,11 @@ test("each tool result has one accessible reminder form on the existing list", (
       assert.match(decoded, /utm_content=result-bridge/);
       assert.match(decoded, /utm_content=paid-kit/);
     } else if (page.rel === "tools/fire-to-iris-check/index.html") {
-      assert.equal(kitClicks.length, 0, page.rel + " kit buttons " + kitClicks.length);
-      assert.equal(html.includes("gumroad.com/l/" + "fire-to-iris-switch-checklist"), false, page.rel);
+      // Dec 19, 2026 buyer-path fix: exactly one $9 top CTA, still no result kit button.
+      assert.equal(kitClicks.length, 1, page.rel + " kit buttons " + kitClicks.length);
+      assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 1, page.rel);
+      assert.equal(html.includes('id="kit-result"'), false, page.rel);
+      assert.match(kitClicks[0], /id="kit-top"[^>]*data-goatcounter-click="cta\/fire-check-top"/, page.rel);
     } else {
       assert.ok(kitClicks.length >= 3, page.rel + " kit buttons " + kitClicks.length);
       assert.match(html, /id="kit-result"[^>]*data-goatcounter-click="cta\/[a-z0-9-]+"/, page.rel);
