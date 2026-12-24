@@ -107,7 +107,9 @@ test("every tool checker has a follow bar under the result kit button and the ma
     const copies = singleResultCta || fireKitRemoved ? 1 : 2;
     assert.equal(bars.length, copies, rel);
     assert.equal(html.split(`data-tool-slug="${slug}"`).length - 1, copies, rel);
-    const tiktokLabel = rel === "tools/amazon-2027-fee-check/index.html"
+    const tiktokLabel = rel === "tools/amazon-coi-check/index.html"
+      ? "Follow @firstmoverprojects on TikTok"
+      : rel === "tools/amazon-2027-fee-check/index.html"
       ? "Follow @firstmoverprojects on TikTok (Daily Checklists)"
       : TIKTOK_LABEL;
     const expectedTiktok = CLEAN_TIKTOK_PAGES.has(rel) ? CLEAN_TIKTOK_LABEL : tiktokLabel;
