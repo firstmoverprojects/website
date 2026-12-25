@@ -24,8 +24,8 @@ const LEADS = {
   empty: "Because you have not checked a listing row, paste up to 10 listing rows, or fill in one listing with the toggles.",
   mockup: "Because you marked a first photo as a mockup or a computer picture, add at least one unedited photo of the real item on a real background. The checklist lists which photos to take for each kind of item, plus a sheet with one row per listing.",
   disclosure: "Because you marked a production partner as not disclosed on the listing, add the production-partner disclosure before you rely on the listing.",
-  fix: "Because you have something to fix on your listing, the checklist lists which photos to take for each kind of item, plus a sheet with one row per listing.",
-  ontrack: "Because you checked rows and these checks did not find a problem, the checklist is optional. It lists which photos to take for each kind of item, plus a sheet with one row per listing."
+  fix: "Because this check found something to fix on your listing, start with the free next steps above.",
+  ontrack: "Because these checks did not find a problem on the rows you entered, there is nothing to fix from this check."
 };
 const PROBLEMS = {
   empty: "No listing rows were checked.",
@@ -40,7 +40,9 @@ test("result copy stays on the page facts and keeps the house lines", () => {
     assert.equal(html.includes(LEADS[key]), true, key);
     assert.equal(LEADS[key].includes("\u2014"), false, key);
     assert.equal(LEADS[key].includes("\u2013"), false, key);
-    assert.equal(LEADS[key].startsWith("Because you "), true, key);
+    if (key === "fix") assert.equal(LEADS[key].startsWith("Because this check "), true, key);
+    else if (key === "ontrack") assert.equal(LEADS[key].startsWith("Because these checks "), true, key);
+    else assert.equal(LEADS[key].startsWith("Because you "), true, key);
   }
   assert.equal(html.includes(THANKS), true);
   assert.equal(html.includes("Thank you for your time."), false);
@@ -244,7 +246,7 @@ test("all five outcomes set the lead, offer, and gumroad click at 1280 and 390",
     {
       key: "fix",
       paste: "FAKE blue mug,5,real,missing,not-needed",
-      hide: false,
+      hide: true,
       quiet: false,
       content: "etsy-photo-result-fix",
       file: "etsy-photo-fix"
@@ -252,7 +254,7 @@ test("all five outcomes set the lead, offer, and gumroad click at 1280 and 390",
     {
       key: "ontrack",
       paste: "FAKE blue mug,5,real,linked,not-needed",
-      hide: false,
+      hide: true,
       quiet: true,
       content: "etsy-photo-result-ontrack",
       file: "etsy-photo-ontrack"
@@ -354,11 +356,11 @@ test("all five outcomes set the lead, offer, and gumroad click at 1280 and 390",
   await runPaste("FAKE mug,1,real,linked,not-needed");
   priority = await offerState();
   assert.equal(priority.problem, PROBLEMS.ontrack);
-  assert.equal(priority.linkText, QUIET);
-  assert.equal(priority.offerText.includes("$9"), true);
-  assert.equal(priority.afterVisible, true);
+  assert.equal(priority.lead, LEADS.ontrack);
+  assert.equal(priority.linkVisible, false);
+  assert.equal(priority.offerVisible, false);
+  assert.equal(priority.afterVisible, false);
   assert.equal(priority.afterText, AFTER);
-  assert.equal(priority.content, "etsy-photo-result-ontrack");
 
   const footer = await page.evaluate(() => {
     window.__gc = [];
@@ -375,6 +377,8 @@ test("all five outcomes set the lead, offer, and gumroad click at 1280 and 390",
 
   const tagged = await context.newPage();
   await tagged.goto(pathToFileURL(PAGE).href + "?utm_source=tiktok", { waitUntil: "load" });
+  // An empty run no longer shows the result button, so use a mockup row, which still shows it.
+  await tagged.fill("#inp", "FAKE wall print,1,mockup,missing,missing");
   await tagged.click("#go");
   const kept = await tagged.evaluate(() => {
     const url = new URL(document.getElementById("kit-result").href);
@@ -388,9 +392,9 @@ test("all five outcomes set the lead, offer, and gumroad click at 1280 and 390",
     };
   });
   assert.equal(kept.source, "tiktok");
-  assert.equal(kept.content, "etsy-photo-result-fix");
+  assert.equal(kept.content, "etsy-photo-result-mockup");
   assert.equal(kept.text, BUTTON);
-  assert.equal(kept.lead, LEADS.fix);
+  assert.equal(kept.lead, LEADS.mockup);
   assert.equal(kept.after, AFTER);
   assert.equal(kept.afterHidden, false);
 
