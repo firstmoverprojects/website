@@ -78,5 +78,5 @@ test("the re-check line, share line, advice comma, and sitemap date match the No
   assert.equal(html.includes("legal, tax, or IT advice"), false);
   assert.equal(html.includes("legal, tax or IT advice"), true);
   const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/deadlines\/amazon-holiday-returns-2026\.html<\/loc>\s*<lastmod>2026-11-25<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/deadlines\/amazon-holiday-returns-2026\.html<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });

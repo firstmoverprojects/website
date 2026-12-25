@@ -138,7 +138,7 @@ test("games index card and sitemap list Subscription Dodge", () => {
   assert.ok(section.includes("Not affiliated with or endorsed by any real subscription service."));
   assert.equal(/[\u2013\u2014]/.test(card + sitemap), false);
   assert.equal(sitemap.split("<loc>https://firstmoverprojects.com/games/subscription-dodge/</loc>").length - 1, 1);
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/games\/subscription-dodge\/<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/games\/subscription-dodge\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });
 
 test("Subscription Dodge fits 390x844 with big touch targets and a short HUD", async () => {

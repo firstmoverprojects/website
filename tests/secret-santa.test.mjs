@@ -117,7 +117,7 @@ test("page metadata, WebApplication JSON-LD, disclosures and house line are pres
   const sitemap = read("sitemap.xml");
   const block = sitemap.split("<loc>https://firstmoverprojects.com/tools/secret-santa/</loc>")[1] || "";
   assert.equal(sitemap.split("tools/secret-santa/").length - 1, 1, "listed once in sitemap");
-  assert.match(block.slice(0, 80), /<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(block.slice(0, 80), /<lastmod>2026-12-25<\/lastmod>/);
   const tools = read("tools/index.html");
   assert.ok(tools.includes('href="/tools/secret-santa/"'));
 });
