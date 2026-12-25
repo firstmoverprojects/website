@@ -6,238 +6,328 @@ METHOD:PUBLISH
 X-WR-CALNAME:Small Business Deadline Calendar (vendor changes)
 X-WR-TIMEZONE:America/Chicago
 BEGIN:VEVENT
-UID:whiteboard-azure-20261016@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART;VALUE=DATE:20261016
-DTEND;VALUE=DATE:20261017
-SUMMARY:Old Microsoft Whiteboards still in Azure are deleted
-DESCRIPTION:Who: Work or school accounts with Whiteboards not migrated to
-  OneDrive\nWhat to check: Check the 'Not migrated' section in Whiteboard 
- and export what you need.\nOfficial source: https://support.microsoft.com
- /en-us/whiteboard/migration-of-whiteboards-from-azure-to-onedrive\nDetail
- s: https://firstmoverprojects.com/deadlines/whiteboard-azure-oct-16.html\
- nGeneral guidance\, not legal\, tax or IT advice. Dates from the official
-  source\; re-check it before you act.
-URL:https://firstmoverprojects.com/deadlines/whiteboard-azure-oct-16.html
+UID:iris-replaces-fire-20270101@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:After Jan 1\, 2027\, IRIS is the IRS e-file system for information 
+ returns
+DESCRIPTION:Who: Businesses that e-file Forms 1099 and other information re
+ turns. Foreign filers without a U.S. TIN use IDES.\nWhat to check: After J
+ an 1\, 2027\, IRIS is the IRS e-file system for information returns. Confi
+ rm an IRIS TCC if you e-file yourself.\nOfficial source: https://www.irs.g
+ ov/e-file-providers/filing-information-returns-electronically-fire\nDetail
+ s: https://firstmoverprojects.com/tools/fire-to-iris-check/\nGeneral guida
+ nce\, not legal\, tax or IT advice. Dates from the official source\; re-ch
+ eck it before you act.
+URL:https://firstmoverprojects.com/tools/fire-to-iris-check/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Old Microsoft Whiteboards still in Azure are deleted
+DESCRIPTION:After Jan 1\, 2027\, IRIS is the IRS e-file system for informat
+ ion returns
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:openai-custom-gpt-creation-20261026@firstmoverprojects.com
-DTSTAMP:20261030T120000Z
-DTSTART;VALUE=DATE:20261026
-DTEND;VALUE=DATE:20261027
-SUMMARY:ChatGPT Enterprise: new GPT creation ended (FedRAMP exempt)
-DESCRIPTION:Who: Affected ChatGPT Enterprise workspaces. FedRAMP workspaces
-  are exempt.\nWhat to check: New GPT creation ended on Oct 26\, 2026. The 
- creation freeze does not prevent edits to existing\, unmigrated GPTs befor
- e their applicable retirement date. For new reusable workflows\, OpenAI sa
- ys to use Plugin Creator. A deferral alone does not preserve eligibility t
- o create new GPTs.\nSource: https://help.openai.com/en/articles/20001519-c
- ustom-gpt-retirement-and-migration-faq\nDetails: https://firstmoverproject
- s.com/deadlines/custom-gpt-retirement-dec-11.html\nGeneral guidance\, not 
- legal\, tax or IT advice. Dates from OpenAI's FAQ\; re-check it before you
-  act.
-URL:https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.h
- tml
+UID:pa-annual-report-enforce-20270104@firstmoverprojects.com
+DTSTAMP:20261103T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Pennsylvania annual report enforcement date
+DESCRIPTION:Who: Most domestic and foreign Pennsylvania filing associations
+ \nWhat to check: January 4\, 2027 is the statutory start\, not the filing 
+ day. Corporations file by June 30\, LLCs by September 30\, and limited par
+ tnerships and similar associations by December 31. File at file.dos.pa.gov
+ .\nOfficial source: https://www.pa.gov/agencies/dos/programs/business/type
+ s-of-filings-and-registrations/annual-reports\nDetails: https://firstmover
+ projects.com/deadlines/pennsylvania-annual-report-2027.html\nGeneral guida
+ nce\, not legal\, tax or IT advice.
+URL:https://firstmoverprojects.com/deadlines/pennsylvania-annual-report-202
+ 7.html
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ChatGPT Enterprise: new GPT creation ended (FedRAMP exempt)
-TRIGGER:-P2D
+DESCRIPTION:Pennsylvania annual report enforcement date
+TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:eu-product-identifiers-20261101@firstmoverprojects.com
-DTSTAMP:20261020T140000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:EU product identifiers become mandatory for low-value e-commerce im
- ports
-DESCRIPTION:Who: Sellers outside the EU who ship online orders up to EUR 15
- 0 to EU consumers\, and whoever declares those parcels\nWhat to check: Che
- ck that every product variant has a unique code and a manufacturer code\, 
- and ask your carrier or customs agent what product data they need.\nOffici
- al source: https://taxation-customs.ec.europa.eu/news/guidance-and-legal-t
- ext-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-202
- 8-2026-06-08_en\nDetails: https://firstmoverprojects.com/deadlines/eu-prod
- uct-identifiers-nov-1.html\nGeneral guidance\, not legal\, tax or IT advic
+UID:etsy-share-save-reversion-20270104@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Etsy Share & Save rate returns to 4% after January 4\, 2027
+DESCRIPTION:Who: Etsy sellers enrolled in Share & Save.\nWhat to check: Fro
+ m October 20\, 2026 to January 4\, 2027\, enrolled sellers earn 6.5% back 
+ on eligible orders. After January 4\, 2027 the rate returns to 4% (per Ets
+ y's Community announcement).\nOfficial source: https://help.etsy.com/hc/en
+ -us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-P
+ rogram\nDetails: https://firstmoverprojects.com/tools/etsy-profit-per-list
+ ing/\nGeneral guidance\, not legal\, tax or IT advice. Dates from the offi
+ cial source\; re-check it before you act.
+URL:https://firstmoverprojects.com/tools/etsy-profit-per-listing/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Etsy Share & Save rate returns to 4% after January 4\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-bundle-packing-20270111@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Amazon bundle packing rule starts January 11\, 2027
+DESCRIPTION:Who: Amazon sellers listing most bundles as one product.\nWhat 
+ to check: Amazon's seller notice says that on January 11\, 2027 most bundl
+ es listed as one product must be packed by the original manufacturer or br
+ and. This is a packing rule\, not a fee rate.\nOfficial source: https://se
+ llercentral.amazon.com/seller-forums/discussions/t/da850a57-839d-4e38-a96f
+ -298dbc450b69\nDetails: https://firstmoverprojects.com/tools/amazon-2027-f
+ ee-check/\nGeneral guidance\, not legal\, tax or IT advice. Dates from the
+  official source\; re-check it before you act.
+URL:https://firstmoverprojects.com/tools/amazon-2027-fee-check/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon bundle packing rule starts January 11\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-fba-fees-20270115@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Most 2027 US Amazon FBA fee changes take effect
+DESCRIPTION:Who: Amazon.com sellers who use Fulfillment by Amazon.\nWhat to
+  check: Amazon's November 5\, 2026 letter says most 2027 US referral and F
+ BA fee changes take effect on January 15\, 2027. Average FBA fulfillment f
+ ee change: $0.19 per unit. Storage fees change February 1\, 2027.\nOfficia
+ l source: https://sellingpartners.aboutamazon.com/update-to-us-referral-an
+ d-fulfillment-by-amazon-fees-for-2027\nDetails: https://firstmoverprojects
+ .com/deadlines/amazon-fba-fees-2027.html\nGeneral guidance\, not legal\, t
+ ax or IT advice. Dates from the official source\; re-check it before you a
+ ct.
+URL:https://firstmoverprojects.com/deadlines/amazon-fba-fees-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Most 2027 US Amazon FBA fee changes take effect
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-holiday-returns-apple-20270115@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Amazon.com Apple brand holiday returns end January 15\, 2027
+DESCRIPTION:Who: Amazon.com sellers\, FBA and FBM.\nWhat to check: Apple br
+ and products bought November 1 through December 31\, 2026 can be returned 
+ until January 15\, 2027.\nOfficial source: https://sellercentral.amazon.co
+ m/seller-forums/discussions/t/fcc4e6f3-5e86-4b04-be84-82f9bcc2558a\nDetail
+ s: https://firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.ht
+ ml\nGeneral guidance\, not legal\, tax or IT advice. Dates from the offici
+ al source\; re-check it before you act.
+URL:https://firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.ht
+ ml
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon.com Apple brand holiday returns end January 15\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-ads-legacy-reports-readonly-20270118@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Amazon Ads legacy reports become read-only January 18\, 2027
+DESCRIPTION:Who: Amazon advertisers using saved or scheduled reports from t
+ he older reports pages.\nWhat to check: Amazon Ads says existing reports b
+ ecome read-only on January 18\, 2027: net new report creation and editing 
+ will be disabled\, and existing reports stay available in read-only mode a
+ nd continue to deliver until shutdown.\nOfficial source: https://advertisi
+ ng.amazon.com/help/GK3JZZE5QLTF8U8A\nDetails: https://firstmoverprojects.c
+ om/deadlines/amazon-ads-legacy-reports-dec-31.html\nGeneral guidance\, not
+  legal\, tax or IT advice. Amazon says these dates are subject to change. 
+ Re-check the official source before you act.
+URL:https://firstmoverprojects.com/deadlines/amazon-ads-legacy-reports-dec-
+ 31.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon Ads legacy reports become read-only January 18\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tx-franchise-forfeiture-20270129@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Texas franchise tax: revive the right to transact business before J
+ anuary 29\, 2027
+DESCRIPTION:Who: Texas taxable entities that have not satisfied franchise t
+ ax filing or payment requirements.\nWhat to check: If the right to transac
+ t business is not revived before Jan. 29\, 2027\, the entity's registratio
+ n with the Secretary of State will be forfeited.\nOfficial source: https:/
+ /comptroller.texas.gov/taxes/tax-policy-news/2026-october.php\nDetails: ht
+ tps://firstmoverprojects.com/deadlines/texas-franchise-tax-forfeiture-rein
+ statement.html\nGeneral guidance\, not legal\, tax or IT advice. Dates fro
+ m the official source\; re-check it before you act.
+URL:https://firstmoverprojects.com/deadlines/texas-franchise-tax-forfeiture
+ -reinstatement.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Texas franchise tax: revive the right to transact business befo
+ re January 29\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-holiday-returns-end-20270131@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Amazon.com holiday returns end January 31\, 2027
+DESCRIPTION:Who: Amazon.com sellers\, FBA and FBM.\nWhat to check: Items bo
+ ught November 1 through December 31\, 2026 can be returned until January 3
+ 1\, 2027\, except Apple brand products\, which can be returned until Janua
+ ry 15\, 2027.\nOfficial source: https://sellercentral.amazon.com/seller-fo
+ rums/discussions/t/fcc4e6f3-5e86-4b04-be84-82f9bcc2558a\nDetails: https://
+ firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.html\nGeneral
+  guidance\, not legal\, tax or IT advice. Dates from the official source\;
+  re-check it before you act.
+URL:https://firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.ht
+ ml
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon.com holiday returns end January 31\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-ads-legacy-reports-shutdown-20270131@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Amazon Ads legacy Sponsored Ads and DSP reports shut down January 3
+ 1\, 2027
+DESCRIPTION:Who: Amazon advertisers using saved or scheduled reports from t
+ he older reports pages.\nWhat to check: Amazon Ads says the Sponsored ads 
+ reports and Amazon DSP reports pages shut down on January 31\, 2027. Saved
+  reports\, schedules\, and historical data left there are deleted.\nOffici
+ al source: https://advertising.amazon.com/help/GK3JZZE5QLTF8U8A\nDetails: 
+ https://firstmoverprojects.com/deadlines/amazon-ads-legacy-reports-dec-31.
+ html\nGeneral guidance\, not legal\, tax or IT advice. Amazon says these d
+ ates are subject to change. Re-check the official source before you act.
+URL:https://firstmoverprojects.com/deadlines/amazon-ads-legacy-reports-dec-
+ 31.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon Ads legacy Sponsored Ads and DSP reports shut down Janua
+ ry 31\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amazon-fba-storage-fees-20270201@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Amazon FBA storage fee changes take effect February 1\, 2027
+DESCRIPTION:Who: Amazon.com sellers who use Fulfillment by Amazon.\nWhat to
+  check: Amazon's November 5\, 2026 letter says that on February 1\, 2027 A
+ mazon will eliminate the storage utilization surcharge and combine the age
+ d-inventory surcharge with monthly storage into one age-based rate. Effect
+ ive February 1\, the low-inventory-level fee applies only below 28 days of
+  supply.\nOfficial source: https://sellingpartners.aboutamazon.com/update-
+ to-us-referral-and-fulfillment-by-amazon-fees-for-2027\nDetails: https://f
+ irstmoverprojects.com/deadlines/amazon-fba-fees-2027.html\nGeneral guidanc
+ e\, not legal\, tax or IT advice. Dates from the official source\; re-chec
+ k it before you act.
+URL:https://firstmoverprojects.com/deadlines/amazon-fba-fees-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amazon FBA storage fee changes take effect February 1\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irs-1099-nec-20270201@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-NEC for 2026 payments due February 1\, 2027
+DESCRIPTION:Who: Businesses that paid nonemployee compensation in 2026.\nWh
+ at to check: 2026 Forms 1099-NEC go to recipients and the IRS by Feb 1\, 2
+ 027 (Jan 31 is a Sunday). File through IRIS.\nOfficial source: https://www
+ .irs.gov/pub/irs-pdf/i1099mec.pdf\nDetails: https://firstmoverprojects.com
+ /tools/fire-to-iris-check/\nGeneral guidance\, not legal\, tax or IT advic
  e. Dates from the official source\; re-check it before you act.
-URL:https://firstmoverprojects.com/deadlines/eu-product-identifiers-nov-1.h
- tml
+URL:https://firstmoverprojects.com/tools/fire-to-iris-check/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:EU product identifiers become mandatory for low-value e-commerc
- e imports
+DESCRIPTION:Form 1099-NEC for 2026 payments due February 1\, 2027
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irs-fire-test-20261101@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:IRS FIRE: last day for test files
-DESCRIPTION:Who: Businesses that e-file 1099s themselves through FIRE\nWh
- at to check: Check who files your 1099s and which system they use.\nOffic
- ial source: https://www.irs.gov/e-file-providers/filing-information-retur
- ns-electronically-fire\nDetails: https://firstmoverprojects.com/deadlines
- /irs-fire-retirement-nov-19.html\nGeneral guidance\, not legal\, tax or I
- T advice. Dates from the official source\; re-check it before you act.
-URL:https://firstmoverprojects.com/deadlines/irs-fire-retirement-nov-19.h
- tml
+UID:amazon-fba-oversize-fees-20270217@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Amazon small and medium oversize FBA fees change February 17\, 2027
+DESCRIPTION:Who: Amazon.com FBA sellers with small or medium oversize items
+ .\nWhat to check: Seller Central says small and medium oversize average fu
+ lfillment fees will be higher than the November 5 rates from February 17\,
+  2027\, and the November 5 rates apply to those two tiers through February
+  16\, 2027.\nOfficial source: https://sellercentral.amazon.com/help/hub/re
+ ference/external/GABBX6GZPA8MSZGW\nDetails: https://firstmoverprojects.com
+ /tools/amazon-2027-fee-check/\nGeneral guidance\, not legal\, tax or IT ad
+ vice. Dates from the official source\; re-check it before you act.
+URL:https://firstmoverprojects.com/tools/amazon-2027-fee-check/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:IRS FIRE: last day for test files
+DESCRIPTION:Amazon small and medium oversize FBA fees change February 17\, 
+ 2027
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:amazon-insurance-20261102@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART;VALUE=DATE:20261102
-DTEND;VALUE=DATE:20261103
-SUMMARY:Amazon commercial liability insurance changes start
-DESCRIPTION:Who: Amazon sellers in categories with enhanced safety listin
- g requirements\; sellers based in Mainland China\nWhat to check: Check wh
- ether your category is covered and whether your policy is on file with Am
- azon.\nOfficial source: https://sellercentral.amazon.com/seller-forums/di
- scussions/t/287d5c33-8278-4802-ba69-2f58f7dda408\nDetails: https://firstm
- overprojects.com/deadlines/amazon-insurance-nov-2.html\nGeneral guidance\
- , not legal\, tax or IT advice. Dates from the official source\; re-check
-  it before you act.
-URL:https://firstmoverprojects.com/deadlines/amazon-insurance-nov-2.html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amazon commercial liability insurance changes start
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:zenbusiness-deposits-20261103@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART;VALUE=DATE:20261103
-DTEND;VALUE=DATE:20261104
-SUMMARY:ZenBusiness Banking: deposits stop
-DESCRIPTION:Who: ZenBusiness Banking account holders\nWhat to check: Chec
- k everything that pays into the account and send new bank details.\nOffic
- ial source: https://help.zenbusiness.com/zenbusiness-banking/banking-clos
- ure-faq\nDetails: https://firstmoverprojects.com/deadlines/zenbusiness-ba
- nking-closure.html\nGeneral guidance\, not legal\, tax or IT advice. Date
- s from the official source\; re-check it before you act.
-URL:https://firstmoverprojects.com/deadlines/zenbusiness-banking-closure.
- html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ZenBusiness Banking: deposits stop
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:irs-fire-tcc-20261109@firstmoverprojects.com
-DTSTAMP:20261110T134002Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261109
-DTEND;VALUE=DATE:20261110
-SUMMARY:Nov 9, 2026 was the last day to change FIRE IR Applications for TCC
-DESCRIPTION:Who: Businesses that file through FIRE\nWhat to check: Check wh
- ether an IRIS Application for TCC is started (the IRS says current FIRE us
- ers who will e-file in IRIS themselves must complete a separate IRIS Appli
- cation for TCC).\nOfficial source: https://www.irs.gov/e-file-providers/fi
- ling-information-returns-electronically-fire\nDetails: https://firstmoverp
- rojects.com/deadlines/irs-fire-retirement-nov-19.html\nGeneral guidance\, 
- not legal\, tax or IT advice. Dates from the official source\; re-check it
-  before you act.
-URL:https://firstmoverprojects.com/deadlines/irs-fire-retirement-nov-19.h
- tml
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Nov 9, 2026 was the last day to change FIRE IR Applicatio
- ns for TCC
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:irs-fire-last-20261119@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART:20261119T190000Z
-DTEND:20261119T200000Z
-SUMMARY:IRS FIRE: last day to file information returns (3 p.m. ET)
-DESCRIPTION:Who: Businesses that file 1099s through FIRE\nWhat to check: 
- Check for open corrections or late returns and ask your provider if they 
- are on IRIS.\nOfficial source: https://www.irs.gov/e-file-providers/filin
- g-information-returns-electronically-fire | https://www.irs.gov/filing/e-
- file-information-returns-with-iris\nDetails: https://firstmoverprojects.c
- om/deadlines/irs-fire-retirement-nov-19.html\nGeneral guidance\, not lega
- l\, tax or IT advice. Dates from the official source\; re-check it before
-  you act.
-URL:https://firstmoverprojects.com/deadlines/irs-fire-retirement-nov-19.h
- tml
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:IRS FIRE: last day to file information returns (3 p.m. ET)
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:zenbusiness-close-20261130@firstmoverprojects.com
-DTSTAMP:20261013T194913Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:ZenBusiness Banking: accounts close
-DESCRIPTION:Who: ZenBusiness Banking account holders\nWhat to check: Chec
- k balance moved\, payments switched\, debit card charges moved\, mailing 
- address current.\nOfficial source: https://help.zenbusiness.com/zenbusine
- ss-banking/banking-closure-faq | https://help.zenbusiness.com/zenbusiness
- -banking/move-your-money-from-zenbusiness-banking\nDetails: https://first
- moverprojects.com/deadlines/zenbusiness-banking-closure.html\nGeneral gui
- dance\, not legal\, tax or IT advice. Dates from the official source\; re
- -check it before you act.
-URL:https://firstmoverprojects.com/deadlines/zenbusiness-banking-closure.
- html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ZenBusiness Banking: accounts close
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:openai-custom-gpt-retirement-20261211@firstmoverprojects.com
-DTSTAMP:20261030T120000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:ChatGPT custom GPTs: standard retirement was 10 AM Pacific
-DESCRIPTION:Who: Anyone who created or relies on a custom GPT. Standard ret
- irement was December 11\, 2026 at 10 AM Pacific (18:00 UTC). FedRAMP works
- paces and affected Enterprise workspaces with a qualifying\, approved defe
- rral: Feb 28\, 2027. A deferral alone does not preserve eligibility to cre
- ate new GPTs.\nWhat to check: After December 11\, My GPTs > Migrate to plu
- gin is available only to deferred customers. Enterprise admins can use the
-  ChatGPT Admin plugin until February 28\, 2027. This does not extend use o
- f the original GPTs. Voice with custom GPTs ended on December 11\, 2026. E
- veryone else: check the creator's replacement\, or rebuild as a project or
-  plugin from saved instructions and files. Custom actions do not transfer.
- \nSource: https://help.openai.com/en/articles/20001519-custom-gpt-retireme
- nt-and-migration-faq\nDetails: https://firstmoverprojects.com/deadlines/cu
- stom-gpt-retirement-dec-11.html\nGeneral guidance\, not legal\, tax or IT 
- advice. Dates from OpenAI's FAQ\; re-check it before you act.
+UID:openai-custom-gpt-deferral-20270228@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:ChatGPT custom GPTs: FedRAMP and approved deferral retirement Febru
+ ary 28\, 2027
+DESCRIPTION:Who: FedRAMP workspaces and affected Enterprise workspaces with
+  a qualifying\, approved deferral.\nWhat to check: OpenAI says this later 
+ date does not apply to every workspace. Enterprise admins can use the Chat
+ GPT Admin plugin until February 28\, 2027. This does not extend use of the
+  original GPTs.\nOfficial source: https://help.openai.com/en/articles/2000
+ 1519-custom-gpt-retirement-and-migration-faq\nDetails: https://firstmoverp
+ rojects.com/deadlines/custom-gpt-retirement-dec-11.html\nGeneral guidance\
+ , not legal\, tax or IT advice. Dates from the official source\; re-check 
+ it before you act.
 URL:https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.h
  tml
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ChatGPT custom GPTs: standard retirement was 10 AM Pacific
+DESCRIPTION:ChatGPT custom GPTs: FedRAMP and approved deferral retirement F
+ ebruary 28\, 2027
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT
@@ -262,132 +352,6 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Exchange Online: EWS fully and permanently disabled
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:form-941-q3-20261102@firstmoverprojects.com
-DTSTAMP:20261030T200000Z
-DTSTART;VALUE=DATE:20261102
-DTEND;VALUE=DATE:20261103
-SUMMARY:File Form 941 for the third quarter of 2026
-DESCRIPTION:Who: Employers who file Form 941\nWhat to check: File by Nov 2\
- , 2026\, or Nov 10 if deposits were on time and in full. Deposit FUTA owe
- d through September if more than $500.\nOfficial source: https://www.irs.
- gov/publications/p509\nDetails: https://firstmoverprojects.com/deadlines/
- form-941-q3-due-nov-2.html\nGeneral guidance\, not legal\, tax or IT advi
- ce.
-URL:https://firstmoverprojects.com/deadlines/form-941-q3-due-nov-2.html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:File Form 941 for the third quarter of 2026
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:form-941-q3-extended-20261110@firstmoverprojects.com
-DTSTAMP:20261030T200000Z
-DTSTART;VALUE=DATE:20261110
-DTEND;VALUE=DATE:20261111
-SUMMARY:Form 941 third quarter file-by date if deposits were in full
-DESCRIPTION:Who: Employers who deposited third-quarter 2026 Form 941 tax on
-  time and in full\nWhat to check: Publication 509 allows filing on Nov 10
- \, 2026 only in that case.\nOfficial source: https://www.irs.gov/publicat
- ions/p509\nDetails: https://firstmoverprojects.com/deadlines/form-941-q3-
- due-nov-2.html\nGeneral guidance\, not legal\, tax or IT advice.
-URL:https://firstmoverprojects.com/deadlines/form-941-q3-due-nov-2.html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Form 941 third quarter file-by date if deposits were in full
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ebay-payments-terms-20261104@firstmoverprojects.com
-DTSTAMP:20261030T200000Z
-DTSTART;VALUE=DATE:20261104
-DTEND;VALUE=DATE:20261105
-SUMMARY:eBay Payments Terms of Use take effect for other sellers
-DESCRIPTION:Who: eBay Managed Payments sellers who have not already accepte
- d the October 21\, 2026 terms\nWhat to check: Read the PDF\, finish ident
- ity verification if you use eBay balance\, and confirm the payout schedul
- e in Seller Hub.\nOfficial source: https://ir.ebaystatic.com/cr/v/c01/us-
- payments-terms-of-use-2026-10-21b.pdf\nDetails: https://firstmoverproject
- s.com/deadlines/ebay-payments-terms-nov-4.html\nGeneral guidance\, not le
- gal\, tax or IT advice.
-URL:https://firstmoverprojects.com/deadlines/ebay-payments-terms-nov-4.html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:eBay Payments Terms of Use take effect for other sellers
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:amazon-holiday-returns-20261101@firstmoverprojects.com
-DTSTAMP:20261030T200000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:Amazon.com holiday return window starts
-DESCRIPTION:Who: Amazon.com sellers\, FBA and FBM\nWhat to check: Purchases
-  from Nov 1 through Dec 31\, 2026 can be returned until Jan 31\, 2027. Ap
- ple brand products until Jan 15\, 2027.\nOfficial source: https://sellerc
- entral.amazon.com/seller-forums/discussions/t/fcc4e6f3-5e86-4b04-be84-82f
- 9bcc2558a\nDetails: https://firstmoverprojects.com/deadlines/amazon-holid
- ay-returns-2026.html\nGeneral guidance\, not legal\, tax or IT advice.
-URL:https://firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.ht
- ml
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amazon.com holiday return window starts
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:federal-tax-payments-20261215@firstmoverprojects.com
-DTSTAMP:20261030T200000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Federal small-business tax payments due
-DESCRIPTION:Who: Calendar-year corporations\, partnerships that file Form 8
- 813\, and monthly employment-tax depositors\nWhat to check: December 15\,
-  2026 is the corporate fourth estimated-tax installment. It is not the so
- le proprietor's Form 1040-ES date.\nOfficial source: https://www.irs.gov/
- publications/p509\nDetails: https://firstmoverprojects.com/deadlines/fede
- ral-tax-payments-dec-15.html\nGeneral guidance\, not legal\, tax or IT ad
- vice.
-URL:https://firstmoverprojects.com/deadlines/federal-tax-payments-dec-15.ht
- ml
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Federal small-business tax payments due
-TRIGGER:-P7D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pa-annual-report-enforce-20270104@firstmoverprojects.com
-DTSTAMP:20261103T120000Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Pennsylvania annual report enforcement date
-DESCRIPTION:Who: Most domestic and foreign Pennsylvania filing associations
- \nWhat to check: January 4\, 2027 is the statutory start\, not the filing 
- day. Corporations file by June 30\, LLCs by September 30\, and limited par
- tnerships and similar associations by December 31. File at file.dos.pa.gov
- .\nOfficial source: https://www.pa.gov/agencies/dos/programs/business/type
- s-of-filings-and-registrations/annual-reports\nDetails: https://firstmover
- projects.com/deadlines/pennsylvania-annual-report-2027.html\nGeneral guida
- nce\, not legal\, tax or IT advice.
-URL:https://firstmoverprojects.com/deadlines/pennsylvania-annual-report-202
- 7.html
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Pennsylvania annual report enforcement date
 TRIGGER:-P7D
 END:VALARM
 END:VEVENT

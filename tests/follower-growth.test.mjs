@@ -8,8 +8,13 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const TIKTOK = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&utm_medium=tool_result&utm_campaign=follower_growth";
 const HUB = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&utm_medium=hub_banner&utm_campaign=follower_growth";
 const TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)";
+const CLEAN_TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily Checklists)";
+const CLEAN_TIKTOK_PAGES = new Set([
+  "tools/etsy-photo-audit-check/index.html"
+]);
 const EMAIL_LABEL = "Get Free Email Deadline Reminders";
 const HUB_LABEL = "Watch our 60-second live-drawing deadline checklists on TikTok (@firstmoverprojects) →";
+const TOOLS_HUB_LABEL = "Watch our live-drawing deadline checklists on TikTok (@firstmoverprojects) →";
 // Unlisted checkers whose own scripts forbid GoatCounter, and usually the word
 // "gumroad", so the public follow bar does not belong on them:
 // scripts/test_deadline_checkers.js, scripts/test_nj_contractor_check.js,
@@ -103,10 +108,13 @@ test("every tool checker has a follow bar under the result kit button and the ma
     assert.equal(html.split(`data-tool-slug="${slug}"`).length - 1, copies, rel);
     const tiktokLabel = rel === "tools/amazon-coi-check/index.html"
       ? "Follow @firstmoverprojects on TikTok"
+      : rel === "tools/fire-to-iris-check/index.html"
+      ? "Follow @firstmoverprojects on TikTok</a>"
       : rel === "tools/amazon-2027-fee-check/index.html"
       ? "Follow @firstmoverprojects on TikTok (Daily Checklists)"
       : TIKTOK_LABEL;
-    assert.equal(html.split(tiktokLabel).length - 1, copies, rel);
+    const expectedTiktok = CLEAN_TIKTOK_PAGES.has(rel) ? CLEAN_TIKTOK_LABEL : tiktokLabel;
+    assert.equal(html.split(expectedTiktok).length - 1, copies, rel);
     const emailCopies = rel === "tools/amazon-2027-fee-check/index.html" ? copies + 2 : copies;
     assert.equal(html.split(EMAIL_LABEL).length - 1, emailCopies, rel);
     assert.ok(html.includes(TIKTOK.replace(/&/g, "&amp;")), rel);
@@ -164,7 +172,8 @@ test("tools, deadlines, and games hubs show the TikTok banner beside email remin
   };
   for (const [rel, email] of Object.entries(hubs)) {
     const html = read(rel);
-    assert.equal(html.split(HUB_LABEL).length - 1, 1, rel);
+    const hubLabel = rel === "tools/index.html" ? TOOLS_HUB_LABEL : HUB_LABEL;
+    assert.equal(html.split(hubLabel).length - 1, 1, rel);
     assert.ok(html.includes(HUB.replace(/&/g, "&amp;")), rel);
     const heroAt = html.indexOf('class="hero"');
     assert.notEqual(heroAt, -1, rel);

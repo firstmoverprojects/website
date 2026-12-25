@@ -51,7 +51,7 @@ test("the finder, IRIS TCC page, and feed use the self-filer TCC line", () => {
   assert.equal(feed.includes("guid isPermaLink=\"false\">irs-fire-tcc-20261109@firstmoverprojects.com</guid>"), true);
 });
 
-test("the FIRE TCC calendar event is CRLF, folded to 75 octets, and names self-filers", () => {
+test("the public deadline calendar is CRLF, folded to 75 octets, and keeps only upcoming 2027 events", () => {
   const bytes = readFileSync(path.join(ROOT, "deadlines/deadlines.ics"));
   const text = bytes.toString("utf8");
   assert.equal(text.endsWith("\r\n"), true);
@@ -78,15 +78,27 @@ test("the FIRE TCC calendar event is CRLF, folded to 75 octets, and names self-f
   }
   assert.equal(logical.filter((line) => line === "BEGIN:VEVENT").length, events.length);
   assert.equal(logical.filter((line) => line === "BEGIN:VALARM").length, logical.filter((line) => line === "END:VALARM").length);
-  const event = events.find((lines) => lines.includes("UID:irs-fire-tcc-20261109@firstmoverprojects.com"));
-  assert.ok(event);
-  assert.equal(events.filter((lines) => lines.includes("UID:irs-fire-tcc-20261109@firstmoverprojects.com")).length, 1);
-  assert.equal(event.includes("DTSTAMP:20261110T134002Z"), true);
-  assert.equal(event.includes("SEQUENCE:1"), true);
-  assert.equal(event.includes("DTSTAMP:20261013T194913Z"), false);
-  assert.equal(event.includes(DESCRIPTION), true);
-  assert.equal(event.some((line) => line.includes(PAREN_OLD)), false);
-  assert.equal(text.includes("DTSTAMP:20261013T194913Z"), true);
+  const uids = events.map((lines) => lines.find((line) => line.startsWith("UID:")));
+  assert.equal(uids.length, new Set(uids).size);
+  assert.equal(events.some((lines) => lines.includes("UID:irs-fire-tcc-20261109@firstmoverprojects.com")), false);
+  assert.equal(text.includes("DTSTART;VALUE=DATE:2026"), false);
+  assert.equal(text.includes("DTSTART:2026"), false);
+  for (const uid of [
+    "UID:pa-annual-report-enforce-20270104@firstmoverprojects.com",
+    "UID:exchange-online-ews-shutdown-20270401@firstmoverprojects.com",
+    "UID:irs-1099-nec-20270201@firstmoverprojects.com",
+    "UID:amazon-fba-fees-20270115@firstmoverprojects.com",
+    "UID:etsy-share-save-reversion-20270104@firstmoverprojects.com"
+  ]) {
+    assert.equal(uids.includes(uid), true, uid);
+  }
+  for (const lines of events) {
+    assert.equal(lines.some((line) => line.startsWith("DTSTAMP:")), true);
+    assert.equal(lines.some((line) => line.startsWith("DTSTART")), true);
+    assert.equal(lines.some((line) => line.startsWith("SUMMARY:")), true);
+    assert.equal(lines.some((line) => line.startsWith("DESCRIPTION:")), true);
+    assert.equal(lines.some((line) => line.startsWith("URL:https://firstmoverprojects.com/")), true);
+  }
 });
 
 test("the FIRE kit content bullets are gone", () => {
