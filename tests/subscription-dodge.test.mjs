@@ -95,10 +95,10 @@ test("Subscription Dodge page is static, safe, and uses only made-up service nam
   assert.ok(html.includes("prefers-reduced-motion: reduce"));
 
   // Naming update: display title is Subscription Dodge everywhere; the slug stays /games/subscription-dodge/.
-  assert.ok(html.includes("<title>Subscription Dodge, a 60-second subscription reflex game</title>"));
+  assert.ok(html.includes("<title>Subscription Dodge, a subscription reflex game that lasts 60 seconds</title>"));
   assert.ok(html.includes('<h1 id="title">Subscription Dodge</h1>'));
   assert.ok(html.includes('"name": "Subscription Dodge"'));
-  assert.equal(html.split('content="Subscription Dodge, a 60-second subscription reflex game"').length - 1, 2);
+  assert.equal(html.split('content="Subscription Dodge, a subscription reflex game that lasts 60 seconds"').length - 1, 2);
   assert.equal(html.includes(["Cancel", "It!"].join(" ")), false, "old display title is gone");
   assert.equal(read("llms.txt").includes(["Cancel", "It!"].join(" ")), false);
   assert.equal(read("games/index.html").includes(["Cancel", "It!"].join(" ")), false);
