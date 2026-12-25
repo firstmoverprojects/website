@@ -81,5 +81,5 @@ test("listings use the plain date, and titles and meta use January 12-13, 2027",
   assert.equal(feed.includes("Jan 12, 2027:"), false);
   assert.equal(llms.includes(END_LABEL), true);
   assert.equal(llms.includes("end of support is January 12, 2027"), false);
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/windows-server-2016-check\/<\/loc>\s*<lastmod>2026-11-28<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/windows-server-2016-check\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });

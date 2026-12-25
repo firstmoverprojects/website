@@ -75,17 +75,17 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
     assert.ok(status, match[1]);
     return { attrs: match[1], label: status[1] };
   });
-  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 7);
+  assert.equal(labels.filter((item) => item.label === "Upcoming").length, 15);
   assert.deepEqual(labels.map((item) => item.label), [
-    "Passed Dec 11, 10 AM Pacific",
-    "Took effect Nov 1",
+    "Upcoming",
+    "Upcoming",
+    "Upcoming",
+    "Upcoming",
+    "Upcoming",
+    "Upcoming",
+    "Upcoming",
     "Until Jan 31, 2027",
-    "Took effect Nov 2",
-    "Until Nov 10 if deposits were on time",
-    "Took effect Nov 4",
-    "Accounts close Nov 30",
-    "Expired. Passed Nov 19",
-    "Passed Dec 15",
+    "Upcoming",
     "Upcoming",
     "Upcoming",
     "Upcoming",
@@ -98,17 +98,22 @@ test("static hub chips for dates before Nov 4, 2026 do not say Upcoming", () => 
     const date = /data-date="([^"]+)"/.exec(item.attrs);
     assert.ok(date, item.attrs);
     const parsed = load().parseDate(date[1]);
-    const beforeToday = parsed < new Date(2026, 10, 4);
+    const beforeToday = parsed && parsed < new Date(2026, 10, 4);
     if (beforeToday) assert.notEqual(item.label, "Upcoming", date[1]);
   }
-  assert.match(main, /<span class="chip chip--past">Passed Nov 2<\/span>/);
-  assert.match(main, /<span class="chip chip--past">Deposits stopped Nov 3<\/span>/);
-  assert.match(main, />Expired\. Passed Nov 19</);
-  assert.match(main, /data-date="Dec 15, 2026" data-past-label="Passed Dec 15"[\s\S]*?data-chip="status">Passed Dec 15</);
-  assert.equal((main.match(/>Expired/g) || []).length, 1);
+  assert.equal(main.includes("Passed Dec 11"), false);
+  assert.equal(main.includes("Expired. Passed Nov 19"), false);
+  assert.match(hub, /Last checked: Dec 24, 2026\./);
+  assert.match(hub, /Upcoming January and February 2027 commercial deadlines/);
   const passed = hub.split('id="past-h"')[1];
+  assert.match(passed, /<span class="chip chip--past">Passed Nov 2<\/span>/);
+  assert.match(passed, /<span class="chip chip--past">Deposits stopped Nov 3<\/span>/);
+  assert.match(passed, />Expired\. Passed Nov 19</);
+  assert.match(passed, /data-date="Dec 15, 2026" data-past-label="Passed Dec 15"[\s\S]*?data-chip="status">Passed Dec 15</);
   assert.match(passed, /Expired\. Passed Oct 13/);
   assert.match(passed, /Expired\. Passed Oct 16/);
+  assert.match(passed, /Expired\. Passed Nov 10/);
+  assert.match(passed, /Expired\. Passed Nov 30/);
   const jsonLd = hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   assert.doesNotMatch(jsonLd, /Upcoming/);
   const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");

@@ -7,13 +7,13 @@ import { test } from "node:test";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const TIKTOK = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&utm_medium=tool_result&utm_campaign=follower_growth";
 const HUB = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverprojects&utm_medium=hub_banner&utm_campaign=follower_growth";
-const TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)";
+const TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily Checklists)";
 const CLEAN_TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily Checklists)";
 const CLEAN_TIKTOK_PAGES = new Set([
   "tools/etsy-photo-audit-check/index.html"
 ]);
 const EMAIL_LABEL = "Get Free Email Deadline Reminders";
-const HUB_LABEL = "Watch our 60-second live-drawing deadline checklists on TikTok (@firstmoverprojects) →";
+const HUB_LABEL = "Watch our live-drawing deadline checklists on TikTok (@firstmoverprojects) →";
 const TOOLS_HUB_LABEL = "Watch our live-drawing deadline checklists on TikTok (@firstmoverprojects) →";
 // Unlisted checkers whose own scripts forbid GoatCounter, and usually the word
 // "gumroad", so the public follow bar does not belong on them:

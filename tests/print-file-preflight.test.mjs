@@ -73,7 +73,7 @@ test("the page keeps the house shell, the disclosure, and the thank-you line", (
   const tools = read("tools/index.html");
   assert.match(tools, /href="\/tools\/print-file-preflight\/">Open free check<\/a>/);
   const sitemap = read("sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/print-file-preflight\/<\/loc>\s*<lastmod>2026-11-21<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/print-file-preflight\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });
 
 test("the size table matches the sourced paperback and poster rows", () => {
