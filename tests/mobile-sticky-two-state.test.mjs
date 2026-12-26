@@ -46,7 +46,8 @@ const PAGES = [
         document.getElementById("entity").value = "Sample Goods LLC";
         document.getElementById("expiry").value = "2027-01-01";
       }, CLEAN_COI);
-      await page.click("#go");
+      // A clean certificate now hides the buy links, so use the built-in sample, which still shows them.
+      await page.click("#sample");
     }
   },
   {

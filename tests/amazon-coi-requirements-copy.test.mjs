@@ -116,5 +116,5 @@ test("amazon-coi-check has one FAQPage and its questions match the visible FAQ",
   assert.equal(visible.some((item) => /certificate holder/i.test(item.q)), false);
   assert.equal(/P\.O\. Box|PO Box|410 Terry/i.test(requirements.a), false);
   const sitemap = read("sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/amazon-coi-check\/<\/loc>\s*<lastmod>2026-11-26<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/amazon-coi-check\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });
