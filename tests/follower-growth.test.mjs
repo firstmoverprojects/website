@@ -10,7 +10,6 @@ const HUB = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverpro
 const TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)";
 const CLEAN_TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily Checklists)";
 const CLEAN_TIKTOK_PAGES = new Set([
-  "tools/etsy-photo-audit-check/index.html",
   "tools/custom-gpt-retirement-checker/index.html"
 ]);
 const EMAIL_LABEL = "Get Free Email Deadline Reminders";
@@ -107,7 +106,7 @@ test("every tool checker has a follow bar under the result kit button and the ma
     const copies = singleResultCta || fireKitRemoved ? 1 : 2;
     assert.equal(bars.length, copies, rel);
     assert.equal(html.split(`data-tool-slug="${slug}"`).length - 1, copies, rel);
-    const tiktokLabel = rel === "tools/amazon-coi-check/index.html"
+    const tiktokLabel = rel === "tools/amazon-coi-check/index.html" || rel === "tools/etsy-photo-audit-check/index.html"
       ? "Follow @firstmoverprojects on TikTok"
       : rel === "tools/fire-to-iris-check/index.html"
       ? "Follow @firstmoverprojects on TikTok</a>"
