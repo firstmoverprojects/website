@@ -83,9 +83,11 @@ test("render shows the line before the date and hides it after", () => {
 test("both tool pages mark the real deadline and start hidden", () => {
   const fire = readFileSync(path.join(ROOT, "tools/fire-to-iris-check/index.html"), "utf8");
   const amazon = readFileSync(path.join(ROOT, "tools/amazon-coi-check/index.html"), "utf8");
-  assert.equal(fire.split('data-deadline="2026-11-01"').length - 1, 1);
+  assert.equal(fire.split('data-deadline="2027-02-01"').length - 1, 1);
+  assert.equal(fire.includes('data-deadline="2026-11-01"'), false);
   assert.equal(amazon.split('data-deadline="2026-11-02"').length - 1, 3);
-  assert.equal(fire.includes('data-deadline-label="Nov 1, 2026 IRS FIRE test-file cutoff"'), true);
+  assert.equal(fire.includes('data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC"'), true);
+  assert.equal(fire.includes('data-deadline-label="Nov 1, 2026 IRS FIRE test-file cutoff"'), false);
   assert.equal(amazon.includes('data-deadline-label="Nov 2, 2026 Amazon COI deadline"'), true);
   assert.match(fire, /\.deadline-count\{[^}]*color:#1b1f24/);
   assert.match(fire, /\.deadline-count\{[^}]*background:#fff/);
