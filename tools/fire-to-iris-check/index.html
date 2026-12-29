@@ -312,6 +312,12 @@ picture:has(> img){display:block;max-width:100%}
 <p id="who"><strong>Who it's for:</strong> small businesses and bookkeepers who e-filed Forms 1099 or other information returns through the IRS FIRE system or are preparing a CSV export for the IRIS Taxpayer Portal.</p>
 
 <div class="cd" aria-label="IRS FIRE and IRIS dates">
+ <div id="cd-feb1">
+  <div class="muted">2026 Forms 1099-NEC due (recipients and IRS)</div>
+  <div class="big">Feb 1, 2027</div>
+  <div class="muted" data-k="v"></div>
+  <div class="muted">The usual Jan 31 due date moves to Feb 1, 2027 because Jan 31 is a Sunday. Source: <a href="https://www.irs.gov/pub/irs-pdf/i1099mec.pdf" rel="noopener noreferrer">IRS Instructions for Forms 1099-MISC and 1099-NEC</a>.</div>
+ </div>
  <div id="cd-nov9">
   <div class="muted">IR TCC changes closed</div>
   <div class="big" data-passed-end="nov9" data-passed-base="Nov 9, 2026">Nov 9, 2026 (passed)</div>
@@ -379,9 +385,10 @@ picture:has(> img){display:block;max-width:100%}
 <li data-passed-end="nov9" data-passed-base="Changes to an old IRS application stop on Nov 9, 2026.">Changes to an old IRS application stop on Nov 9, 2026 (passed).</li>
 <li>Nov 19, 2026 at 3 p.m. Eastern was the last day to file information returns through FIRE.</li>
 <li>After Jan 1, 2027, IRIS is the IRS e-file system for information returns (foreign filers without a U.S. TIN use IDES).</li>
+<li>2026 Forms 1099-NEC are due to recipients and the IRS by Feb 1, 2027 (Jan 31 is a Sunday).</li>
 </ul>
 </div>
-<p class="deadline-count" data-deadline="2026-11-01" data-deadline-label="Nov 1, 2026 IRS FIRE test-file cutoff" hidden></p>
+<p class="deadline-count" data-deadline="2027-02-01" data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC" hidden></p>
 <div id="provider-copy" class="provider-copy" hidden>
 <p id="provider-question" class="provider-question" tabindex="0">Will you file our tax year 2026 information returns through IRIS?</p>
 <button type="button" class="sec" id="copy-provider">Copy question</button>
@@ -500,6 +507,7 @@ picture:has(> img){display:block;max-width:100%}
 "use strict";
 var SAMPLE_HEADER = "Vendor Name,Vendor Tax ID,Street Address,City,State,ZIP,Total 1099-NEC Box 1";
 var DATES = [
+  { id: "cd-feb1", y: 2027, m: 1, d: 1, label: "Feb 1, 2027" },
   { id: "cd-nov1", y: 2026, m: 10, d: 1, label: "Nov 1, 2026" },
   { id: "cd-nov9", y: 2026, m: 10, d: 9, label: "Nov 9, 2026" },
   { id: "cd-nov19", y: 2026, m: 10, d: 19, label: "Nov 19, 2026" },
@@ -531,7 +539,7 @@ function updateDays(now) {
     }
     if (diff > 0) el.textContent = diff + (diff === 1 ? " day left" : " days left");
     else if (diff === 0) el.textContent = "Today (" + D.label + ")";
-    else el.textContent = "Passed (" + D.label + ")";
+    else el.textContent = (D.id === "cd-jan1" ? "In effect since " : "Passed (") + D.label + (D.id === "cd-jan1" ? "" : ")");
   });
 }
 
