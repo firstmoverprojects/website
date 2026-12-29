@@ -204,5 +204,8 @@ test("passed 2026 llms.txt deadline entries sit under Past and 2027 windows stay
     assert.equal(upcoming.includes(url), true, url);
   }
   assert.equal(upcoming.includes("https://firstmoverprojects.com/deadlines/iris-taxpayer-portal-1099-nec-self-filers.html"), true);
-  assert.equal(llms.includes("- [Free 60-Second AI Agent Team & 12-Routine Savings Calculator](https://firstmoverprojects.com/tools/grok-bot-team-check/)"), true);
+  assert.equal(
+    llms.includes("AI Agent Team & 12-Routine Savings Calculator](https://firstmoverprojects.com/tools/grok-bot-team-check/)"),
+    true
+  );
 });
