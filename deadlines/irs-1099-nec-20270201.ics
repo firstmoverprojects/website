@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//First Mover Projects//Small Business Deadline Calendar DRAFT//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Small Business Deadline Calendar (vendor changes)
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:irs-1099-nec-20270201@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-NEC for 2026 payments due February 1\, 2027
+DESCRIPTION:Who: Businesses that paid nonemployee compensation in 2026.\nWh
+ at to check: 2026 Forms 1099-NEC go to recipients and the IRS by Feb 1\, 2
+ 027 (Jan 31 is a Sunday). File through IRIS.\nOfficial source: https://www
+ .irs.gov/pub/irs-pdf/i1099mec.pdf\nDetails: https://firstmoverprojects.com
+ /tools/fire-to-iris-check/\nGeneral guidance\, not legal\, tax or IT advic
+ e. Dates from the official source\; re-check it before you act.\nBack to t
+ he free check: https://firstmoverprojects.com/tools/fire-to-iris-check/?ut
+ m_source=calendar&utm_medium=reminder&utm_campaign=fire_iris_2027\nNot aff
+ iliated with or endorsed by the IRS.
+URL:https://firstmoverprojects.com/tools/fire-to-iris-check/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Form 1099-NEC for 2026 payments due February 1\, 2027
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
