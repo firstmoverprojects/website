@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//First Mover Projects//Small Business Deadline Calendar DRAFT//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Small Business Deadline Calendar (vendor changes)
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:amazon-fba-fees-20270115@firstmoverprojects.com
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Most 2027 US Amazon FBA fee changes take effect
+DESCRIPTION:Who: Amazon.com sellers who use Fulfillment by Amazon.\nWhat to
+  check: Amazon's November 5\, 2026 letter says most 2027 US referral and F
+ BA fee changes take effect on January 15\, 2027. Average FBA fulfillment f
+ ee change: $0.19 per unit. Storage fees change February 1\, 2027.\nOfficia
+ l source: https://sellingpartners.aboutamazon.com/update-to-us-referral-an
+ d-fulfillment-by-amazon-fees-for-2027\nDetails: https://firstmoverprojects
+ .com/deadlines/amazon-fba-fees-2027.html\nGeneral guidance\, not legal\, t
+ ax or IT advice. Dates from the official source\; re-check it before you a
+ ct.\nBack to the free check: https://firstmoverprojects.com/tools/amazon-2
+ 027-fee-check/?utm_source=calendar&utm_medium=reminder&utm_campaign=amazon
+ _fee_2027\nNot affiliated with or endorsed by Amazon.
+URL:https://firstmoverprojects.com/deadlines/amazon-fba-fees-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Most 2027 US Amazon FBA fee changes take effect
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

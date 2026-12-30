@@ -102,6 +102,9 @@ textarea.fmp-snippet{width:100%;max-width:100%;min-height:8.5em;box-sizing:borde
 .fmp-powered{margin:8px 0 16px;font-size:.95rem}
 .subhead{font-size:1.08rem;line-height:1.45;margin:.2em 0 .6em}
 .kit-top{margin:0 0 16px}
+.cal-reminder{margin:.6em 0 0}
+.cal-reminder[hidden]{display:none !important}
+.cal-reminder a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:8px 2px;text-decoration:underline}
 .next-irs{margin:.4em 0 0;color:#1b1f24;font-size:1rem;font-weight:400;line-height:1.45}
 #provider-copy[hidden]{display:none !important}
 .provider-copy{background:#eef1f5;border:1px solid #b9c0c8;border-radius:8px;padding:12px;margin:12px 0 0}
@@ -247,6 +250,7 @@ picture:has(> img){display:block;max-width:100%}
 <div class="kit-top">
 <p><a target="_blank" class="btn" id="kit-top" data-goatcounter-click="cta/fire-check-top" href="https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist?wanted=true&amp;utm_source=site&amp;utm_medium=site&amp;utm_campaign=fire-to-iris-check&amp;utm_content=fire-check-top" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">See the $9 FIRE to IRIS checklist</a></p>
 <p class="kit-note">Paid kit: 3-page printable PDF FIRE-to-IRIS switch checklist in a ZIP (instant download on Gumroad).</p>
+<p class="cal-reminder" id="cal-reminder" hidden>Want a reminder? Add Feb 1, 2027 to your calendar: <a id="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Form%201099-NEC%20for%202026%20payments%20due%20February%201%2C%202027&amp;dates=20270201%2F20270202&amp;details=Who%3A%20Businesses%20that%20paid%20nonemployee%20compensation%20in%202026.%0AWhat%20to%20check%3A%202026%20Forms%201099-NEC%20go%20to%20recipients%20and%20the%20IRS%20by%20Feb%201%2C%202027%20(Jan%2031%20is%20a%20Sunday).%20File%20through%20IRIS.%0AOfficial%20source%3A%20https%3A%2F%2Fwww.irs.gov%2Fpub%2Firs-pdf%2Fi1099mec.pdf%0ADetails%3A%20https%3A%2F%2Ffirstmoverprojects.com%2Ftools%2Ffire-to-iris-check%2F%0AGeneral%20guidance%2C%20not%20legal%2C%20tax%20or%20IT%20advice.%20Dates%20from%20the%20official%20source%3B%20re-check%20it%20before%20you%20act.%0ABack%20to%20the%20free%20check%3A%20https%3A%2F%2Ffirstmoverprojects.com%2Ftools%2Ffire-to-iris-check%2F%3Futm_source%3Dcalendar%26utm_medium%3Dreminder%26utm_campaign%3Dfire_iris_2027%0ANot%20affiliated%20with%20or%20endorsed%20by%20the%20IRS." data-goatcounter-click="click-cal-google-fire" target="_blank" rel="noopener">Google Calendar</a> · <a id="cal-ics" href="/deadlines/irs-1099-nec-20270201.ics" data-goatcounter-click="click-cal-ics-fire">Apple/Outlook (.ics)</a></p>
 <p class="next-irs" id="next-irs"><span data-next-irs-copy="">FIRE is closed. After Jan 1, 2027, IRIS is the IRS e-file system for information returns (foreign filers without a U.S. TIN use IDES).</span> Source: <a href="https://www.irs.gov/e-file-providers/filing-information-returns-electronically-fire" rel="noopener noreferrer">irs.gov/fire</a> · <a href="https://www.irs.gov/filing/e-file-information-returns-with-iris" rel="noopener noreferrer">irs.gov/iris</a></p>
 <script id="fmp-next-irs">
 (function () {
@@ -882,6 +886,38 @@ updateDays(new Date());
   }
   document.addEventListener("click", trackGumroadClick);
   document.addEventListener("auxclick", trackGumroadClick);
+})();
+</script>
+<script id="fmp-cal-reminder">
+(function () {
+  "use strict";
+  var DEADLINE = "2027-02-01";
+  function chicagoYmd(date) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(date);
+    var map = { year: "", month: "", day: "" };
+    for (var i = 0; i < parts.length; i++) {
+      if (Object.prototype.hasOwnProperty.call(map, parts[i].type)) map[parts[i].type] = parts[i].value;
+    }
+    if (!map.year || !map.month || !map.day) return "";
+    return map.year + "-" + map.month + "-" + map.day;
+  }
+  function stillOpen(now) {
+    var ymd = "";
+    try { ymd = chicagoYmd(now || new Date()); } catch (e) { return false; }
+    return !!ymd && ymd <= DEADLINE;
+  }
+  function apply(now) {
+    var el = document.getElementById("cal-reminder");
+    if (!el) return;
+    el.hidden = !stillOpen(now);
+  }
+  apply(new Date());
+  if (typeof window !== "undefined") window.FMP_CAL_REMINDER = { DEADLINE: DEADLINE, chicagoYmd: chicagoYmd, stillOpen: stillOpen, apply: apply };
 })();
 </script>
 <script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>
