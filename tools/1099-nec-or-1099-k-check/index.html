@@ -312,6 +312,11 @@ legend{font-weight:700;padding:0 6px}
 <p><a id="result-bridge-link" target="_blank" data-goatcounter-click="cta/1099-result-workbook" data-goatcounter-title="1099 result workbook" href="https://firstmoverprojects.gumroad.com/l/qzkgfo?wanted=true&amp;utm_source=site&amp;utm_medium=checker_result&amp;utm_campaign=1099-nec-check&amp;utm_content=result-bridge" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">See the $19 workbook</a></p>
 <p id="result-bridge-cant" class="cant-line">It does not file forms or decide what you owe. Ask your tax preparer.</p>
 </div>
+<div id="copy-result">
+<button type="button" class="sec" id="copy-result-link">Copy a link to this result</button>
+<p class="muted" id="copy-result-help">Send it to your bookkeeper. The link holds only your answers to these questions, nothing else.</p>
+<p id="copy-result-status" class="muted" role="status" tabindex="-1" hidden></p>
+</div>
 <p class="disclaimer">General guidance, not legal, tax or IT advice.</p>
 <p id="result-irs">Not affiliated with or endorsed by the IRS.</p>
 <p class="next-step-invite">Or <a href="/deadlines/#signup">get the free weekly deadline email</a>. <a href="/tools/fire-to-iris-check/">Open the free FIRE to IRIS check</a>.</p>
@@ -605,6 +610,123 @@ function setTopOffer(nofit) {
   if (free) free.hidden = !nofit;
 }
 
+var SHARE_FIELDS = ["purpose", "who", "method", "noncard"];
+var SHARE_VALUES = {
+  purpose: { business: 1, personal: 1, unsure: 1 },
+  who: { contractor: 1, attorney: 1, employee: 1, corporation: 1, unsure: 1 },
+  method: { noncard: 1, card: 1, mixed: 1, unsure: 1 },
+  noncard: { under: 1, least: 1, none: 1, unsure: 1 }
+};
+
+function hashFromAnswers(answers) {
+  var parts = [];
+  var i;
+  var name;
+  var value;
+  for (i = 0; i < SHARE_FIELDS.length; i++) {
+    name = SHARE_FIELDS[i];
+    value = answers && answers[name];
+    if (SHARE_VALUES[name] && SHARE_VALUES[name][value]) parts.push(name + ":" + value);
+  }
+  return parts.length ? "#a=" + parts.join(",") : "";
+}
+
+function answersFromHash(hash) {
+  var raw = hash == null ? "" : String(hash);
+  if (raw.charAt(0) === "#") raw = raw.slice(1);
+  if (raw.slice(0, 2) !== "a=") return null;
+  var answers = {};
+  var parts = raw.slice(2).split(",");
+  var i;
+  var piece;
+  var cut;
+  var key;
+  var value;
+  for (i = 0; i < parts.length; i++) {
+    piece = parts[i];
+    cut = piece.indexOf(":");
+    if (cut < 1) continue;
+    key = piece.slice(0, cut);
+    value = piece.slice(cut + 1);
+    if (!SHARE_VALUES[key] || !SHARE_VALUES[key][value]) continue;
+    if (!answers[key]) answers[key] = value;
+  }
+  return answers;
+}
+
+function answersFromDom() {
+  var answers = {};
+  var i;
+  var name;
+  var value;
+  for (i = 0; i < SHARE_FIELDS.length; i++) {
+    name = SHARE_FIELDS[i];
+    value = selected(name);
+    if (SHARE_VALUES[name][value]) answers[name] = value;
+  }
+  return answers;
+}
+
+function shareEventPath(path, search) {
+  var testVisit = /(?:^|[?&])(?:fmp_test=1|utm_source=fmp_test_exclude)(?:&|$)/.test(search || "");
+  return (testVisit ? "TEST-EXCLUDE/" : "") + path;
+}
+
+function writeShareHash() {
+  var hash = hashFromAnswers(answersFromDom());
+  try {
+    var search = location.search || "";
+    var next = location.pathname + search + hash;
+    var current = location.pathname + search + (location.hash || "");
+    if (next === current) return;
+    if (history && typeof history.replaceState === "function") history.replaceState(null, "", next);
+  } catch (err) {}
+}
+
+function sendShareEvent(path) {
+  if (!path) return;
+  var search = "";
+  try { search = location.search || ""; } catch (err) { search = ""; }
+  var full = shareEventPath(path, search);
+  var title = path === "share/1099-nec-check" ? "Copy a link to this result" : path;
+  var payload = { path: full, title: title, event: true };
+  function emit() {
+    if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return false;
+    window.goatcounter.count(payload);
+    return true;
+  }
+  if (emit()) return;
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries += 1;
+    if (emit() || tries >= 40) clearInterval(timer);
+  }, 250);
+}
+
+function applyShareHash() {
+  var hash = "";
+  try { hash = location.hash || ""; } catch (err) { return false; }
+  var answers = answersFromHash(hash);
+  if (!answers) return false;
+  var applied = 0;
+  var i;
+  var name;
+  var nodes;
+  var j;
+  for (i = 0; i < SHARE_FIELDS.length; i++) {
+    name = SHARE_FIELDS[i];
+    if (!answers[name]) continue;
+    nodes = document.getElementsByName(name);
+    for (j = 0; j < nodes.length; j++) {
+      if (nodes[j].value === answers[name]) {
+        nodes[j].checked = true;
+        applied++;
+      }
+    }
+  }
+  return applied > 0;
+}
+
 function render() {
   var result = decide({
     purpose: selected("purpose"),
@@ -632,6 +754,7 @@ function render() {
   if (bridge) bridge.hidden = !workbookBridge(result.id);
   box.hidden = false;
   box.setAttribute("data-cta", offer.nofit ? "nofit" : "buy");
+  writeShareHash();
   if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
   return result;
 }
@@ -643,11 +766,56 @@ window.FMP_1099 = {
   decide: decide,
   offerFor: offerFor,
   workbookBridge: workbookBridge,
-  render: render
+  render: render,
+  hashFromAnswers: hashFromAnswers,
+  answersFromHash: answersFromHash,
+  shareEventPath: shareEventPath
 };
 
 var go = document.getElementById("go");
 if (go && go.addEventListener) go.addEventListener("click", render);
+
+var copyBtn = document.getElementById("copy-result-link");
+var copyStatus = document.getElementById("copy-result-status");
+if (copyBtn && copyBtn.addEventListener) {
+  function showFallback() {
+    if (!copyStatus) return;
+    var href = "";
+    try { href = location.href; } catch (err) { href = ""; }
+    copyStatus.hidden = false;
+    copyStatus.textContent = href;
+    if (copyStatus.focus) copyStatus.focus();
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(copyStatus);
+      var sel = window.getSelection && window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    } catch (err2) {}
+  }
+  copyBtn.addEventListener("click", function () {
+    sendShareEvent("share/1099-nec-check");
+    var clip = typeof navigator !== "undefined" && navigator ? navigator.clipboard : null;
+    if (!clip || !clip.writeText) {
+      showFallback();
+      return;
+    }
+    try {
+      var pending = clip.writeText(location.href);
+      if (!pending || !pending.then) return;
+      pending.then(function () {}, showFallback);
+    } catch (err3) {
+      showFallback();
+    }
+  });
+}
+
+if (applyShareHash()) {
+  render();
+  sendShareEvent("shared-open/1099-nec-check");
+}
 })();
 </script>
 <script>
