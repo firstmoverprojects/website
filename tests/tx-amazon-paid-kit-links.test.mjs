@@ -61,8 +61,8 @@ test("Texas and Amazon pages keep the required paid-kit markup in the initial HT
   assert.equal(tx.includes(TX_COPY), true);
   assert.equal((tx.match(new RegExp(TX_COPY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length, 2);
   assert.equal(tx.includes("FIRE to IRIS Switch Checklist"), true);
-  assert.match(tx, /id="product-jsonld"/);
-  assert.match(tx, /"price": 9/);
+  assert.equal(tx.includes('id="product-jsonld"'), false);
+  assert.equal(/"@type":\s*"Product"/.test(tx), false);
   assert.equal((tx.match(new RegExp(TX_LINK.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length, 2);
   assert.equal(tx.includes('id="tx-iris-kit-top"'), true);
   assert.equal(tx.includes('id="tx-iris-kit-result"'), true);
