@@ -74,13 +74,13 @@ const PASSED_LLMS = [
   "https://firstmoverprojects.com/deadlines/zenbusiness-banking-closure.html",
   "https://firstmoverprojects.com/deadlines/form-941-q3-due-nov-2.html",
   "https://firstmoverprojects.com/deadlines/federal-tax-payments-dec-15.html",
-  "https://firstmoverprojects.com/deadlines/ebay-payments-terms-nov-4.html"
+  "https://firstmoverprojects.com/deadlines/ebay-payments-terms-nov-4.html",
+  "https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.html",
+  "https://firstmoverprojects.com/tools/custom-gpt-retirement-checker/",
+  "https://firstmoverprojects.com/tools/eu-product-id-check/"
 ];
 
 const KEPT_UPCOMING = [
-  "https://firstmoverprojects.com/deadlines/custom-gpt-retirement-dec-11.html",
-  "https://firstmoverprojects.com/tools/custom-gpt-retirement-checker/",
-  "https://firstmoverprojects.com/tools/eu-product-id-check/",
   "https://firstmoverprojects.com/deadlines/amazon-holiday-returns-2026.html",
   "https://firstmoverprojects.com/deadlines/file-1099-nec-2027-iris.html",
   "https://firstmoverprojects.com/deadlines/amazon-fba-fees-2027.html"
