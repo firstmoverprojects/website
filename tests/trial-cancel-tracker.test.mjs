@@ -83,7 +83,7 @@ test("no em-dashes, en-dashes, or personal names in the new files and added line
 test("sitemap and tools index list the tracker", () => {
   const sitemap = read("sitemap.xml");
   assert.equal(sitemap.split("<loc>https://firstmoverprojects.com/tools/trial-cancel-tracker/</loc>").length - 1, 1);
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/trial-cancel-tracker\/<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/trial-cancel-tracker\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
   const index = read("tools/index.html");
   assert.ok(index.includes('href="/tools/trial-cancel-tracker/"'));
   assert.ok(index.includes('id="trial-cancel-tracker-card"'));

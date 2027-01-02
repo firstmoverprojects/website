@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const HEADING = "Get the First Mover Projects Weekly Update";
 const BUTTON = "Sign up for the weekly FMP email (1-click)";
 const LINEUP = [
-  "free 60-second browser checks",
+  "free browser checks",
   "ready-to-use kits",
   "compliance deadlines",
   "cozy browser puzzle games"
@@ -83,9 +83,7 @@ test("every #signup section is the full FMP weekly update with its signup button
       assert.equal(/\b(?:btn primary|btn--primary|primary)\b/.test(anchor[0]), false, rel + " signup button is still a blue primary button");
       assert.match(anchor[0], /target="_blank"/, rel);
       assert.match(anchor[0], /rel="noopener"/, rel);
-      const lineup = (rel === "tools/amazon-2027-fee-check/index.html" || rel === "deadlines/amazon-fba-fees-2027.html" || rel === "tools/index.html")
-        ? ["free browser checks", ...LINEUP.slice(1)]
-        : LINEUP;
+      const lineup = LINEUP;
       for (const phrase of lineup) assert.ok(section.includes(phrase), rel + " missing " + phrase);
       assert.equal(/Deadlines This Week|weekly deadline email/i.test(section), false, rel);
       const css = linkedCss(html, file);

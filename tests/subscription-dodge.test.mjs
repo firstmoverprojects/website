@@ -95,10 +95,10 @@ test("Subscription Dodge page is static, safe, and uses only made-up service nam
   assert.ok(html.includes("prefers-reduced-motion: reduce"));
 
   // Naming update: display title is Subscription Dodge everywhere; the slug stays /games/subscription-dodge/.
-  assert.ok(html.includes("<title>Subscription Dodge, a 60-second subscription reflex game</title>"));
+  assert.ok(html.includes("<title>Subscription Dodge, a subscription reflex game that lasts 60 seconds</title>"));
   assert.ok(html.includes('<h1 id="title">Subscription Dodge</h1>'));
   assert.ok(html.includes('"name": "Subscription Dodge"'));
-  assert.equal(html.split('content="Subscription Dodge, a 60-second subscription reflex game"').length - 1, 2);
+  assert.equal(html.split('content="Subscription Dodge, a subscription reflex game that lasts 60 seconds"').length - 1, 2);
   assert.equal(html.includes(["Cancel", "It!"].join(" ")), false, "old display title is gone");
   assert.equal(read("llms.txt").includes(["Cancel", "It!"].join(" ")), false);
   assert.equal(read("games/index.html").includes(["Cancel", "It!"].join(" ")), false);
@@ -138,7 +138,7 @@ test("games index card and sitemap list Subscription Dodge", () => {
   assert.ok(section.includes("Not affiliated with or endorsed by any real subscription service."));
   assert.equal(/[\u2013\u2014]/.test(card + sitemap), false);
   assert.equal(sitemap.split("<loc>https://firstmoverprojects.com/games/subscription-dodge/</loc>").length - 1, 1);
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/games\/subscription-dodge\/<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/games\/subscription-dodge\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
 });
 
 test("Subscription Dodge fits 390x844 with big touch targets and a short HUD", async () => {

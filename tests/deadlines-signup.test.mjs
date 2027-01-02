@@ -12,14 +12,10 @@ const MARKERS = [
   'class="signup-cta"',
   'target="_blank" rel="noopener"',
   ">Sign up for the weekly FMP email (1-click)</a>",
-  "One short weekly email covering our newest free 60-second browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our",
+  "One short weekly email covering our newest free browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our",
   "</section>"
 ];
-const AMAZON_FBA_MARKERS = MARKERS.map((marker) =>
-  marker === "One short weekly email covering our newest free 60-second browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our"
-    ? "One short weekly email covering our newest free browser checks, ready-to-use kits, small-business tech &amp; compliance deadlines, and cozy browser puzzle games. Double opt-in; unsubscribe anytime. See our"
-    : marker
-);
+const AMAZON_FBA_MARKERS = MARKERS;
 
 test("every top-level deadlines page has the full FMP signup and a green pill button", () => {
   const dir = path.join(ROOT, "deadlines");

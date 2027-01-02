@@ -80,7 +80,7 @@ test("the page has the required disclosures, house shell, and safe rendering", (
   const index = read("tools/index.html");
   assert.match(index, /href="\/tools\/prompt-fixer\/">Open free tool<\/a>/);
   const sitemap = read("sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/prompt-fixer\/<\/loc>\s*<lastmod>2026-12-17<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/firstmoverprojects\.com\/tools\/prompt-fixer\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
   for (const rel of ["tools/index.html", "sitemap.xml"]) {
     for (const line of read(rel).split("\n")) {
       if (line.includes("prompt-fixer") || line.includes("Prompt Fixer")) assert.equal(/[\u2013\u2014]/.test(line), false, rel);
