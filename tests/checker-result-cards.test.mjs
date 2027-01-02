@@ -306,7 +306,8 @@ test("EU product ID checker shows one result, the November 1 rule, and the remin
   assert.equal(await page.locator("#results").isVisible(), true);
   await assertReminder(page, "signup/eu-product-id-check", "tools/eu-product-id-check/index.html");
   assert.equal(await page.locator("#result-cta").isVisible(), true);
-  assert.equal(await page.locator("#result-cta a").count(), 0);
+  assert.equal(await page.locator("#result-cta a").count(), 1);
+  assert.deepEqual(await page.locator("#result-cta a").evaluateAll((els) => els.map((el) => el.getAttribute("href"))), ["/tools/etsy-photo-audit-check/"]);
   assert.equal(await page.locator("#kit-result, #paid-link, a[href*='fetwsm'], a[href*='gumroad.com']").count(), 0);
   assert.equal(await page.locator("#results .follow-bar, #results .kit-conv-box, #results .email-cap-box, #results .btn-buy-now").count(), 0);
   assert.match(await page.innerText("#result-problem"), /4 of 6 rows need a fix\. Product identifiers have been mandatory since November 1, 2026/);
@@ -337,7 +338,8 @@ test("EU product ID checker shows one result, the November 1 rule, and the remin
   await page.click("#go");
   assert.match(await page.innerText("#result-problem"), /No problems found in these checks/);
   assert.match(await page.innerText("#result-problem"), /November 1, 2026/);
-  assert.equal(await page.locator("#result-cta a").count(), 0);
+  assert.equal(await page.locator("#result-cta a").count(), 1);
+  assert.deepEqual(await page.locator("#result-cta a").evaluateAll((els) => els.map((el) => el.getAttribute("href"))), ["/tools/etsy-photo-audit-check/"]);
 
   await page.fill("#inp", "");
   await page.click("#go");
