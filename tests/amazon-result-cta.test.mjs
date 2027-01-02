@@ -25,11 +25,14 @@ const SALES_RULE = "Amazon's existing rule already applies: insurance within 30 
 const AIA_RULE = "Amazon's page says Mainland China sellers must get the policy through the Amazon Insurance Accelerator (AIA) program unless Amazon agrees otherwise in writing. From Nov 2, Amazon says it will reject newly submitted policies not obtained through AIA.";
 const AMAZON_DECIDES = "Amazon decides. Check Amazon's own help pages.";
 const GUMROAD_KIT = "https://firstmoverprojects.gumroad.com/l/amazon-1m-insurance-readiness-kit";
+// Clean Yes results (sunset clause the only key term left to check by hand) now hide the buy links.
+const LEAD_CLEAN = "Because the sunset clause is the only key term left to check by hand, start with this free step.";
+const STEP_SUNSET = "Ask your broker to confirm in writing there is no sunset clause (a COI usually doesn't show this).";
 const BEYOND_HEADING = "What the $19 kit adds beyond a free check";
 const BEYOND_INTRO = "The free check lists mismatches in the certificate text you paste. It stays in your browser. The $19 kit is a downloadable ZIP you keep.";
 const BEYOND_BULLETS = [
   "That download is a 12-file ZIP: a policy-terms checklist that quotes Amazon word for word, a COI pre-submission checker, a category screen, a broker email, and an Excel workbook.",
-  "A copy-paste broker email that asks for the exact certificate wording. The free check gives you a fix list, not that email.",
+  "A copy-paste email that asks a broker for advice and a quote, and whether the policy they propose meets each Amazon term. The free check gives you a fix list, not that email.",
   "The workbook puts each field you type next to Amazon's quoted term, including the additional insured wording and the legal-entity name with the single-member LLC trade-name exception, with a column for your broker's answer."
 ];
 const BEYOND_NOTE = "The kit is an organizing tool, not insurance.";
@@ -301,9 +304,11 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
     {
       key: "check",
       file: "amazon-coi-check",
-      nofit: false,
+      nofit: true,
       quiet: false,
       content: "amazon-coi-result-check",
+      lead: LEAD_CLEAN,
+      next: STEP_SUNSET,
       run: (page) => runClean(page),
       problem: "Some lines on your certificate still need a check by hand before you upload it to Amazon.",
       deadline: "From Nov 2, 2026, Amazon's page says you need USD 1 million coverage for those products regardless of sales."
@@ -311,9 +316,11 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
     {
       key: "ontrack",
       file: "amazon-coi-ontrack",
-      nofit: false,
+      nofit: true,
       quiet: true,
       content: "amazon-coi-result-ontrack",
+      lead: LEAD_CLEAN,
+      next: STEP_SUNSET,
       run: (page) => runOnTrack(page),
       problem: "The seven key terms on your certificate look right for Amazon's commercial liability insurance requirements.",
       deadline: "From Nov 2, 2026, Amazon's page says you need USD 1 million coverage for those products regardless of sales."
@@ -326,8 +333,9 @@ test("all outcomes set the lead, offer, and gumroad click", async () => {
       await item.run(page);
       const state = await offerState(page);
       const label = width + " " + item.key;
-      assert.equal(state.lead, LEADS[item.key], label);
-      if (item.key === "ontrack") assert.equal(state.lead.startsWith("Because the "), true, label);
+      assert.equal(state.lead, item.lead || LEADS[item.key], label);
+      if (item.lead) assert.equal(state.lead.startsWith("Because the "), true, label);
+      else if (item.key === "ontrack") assert.equal(state.lead.startsWith("Because the "), true, label);
       else assert.equal(state.lead.startsWith("Because you "), true, label);
       assert.equal(state.deadline, item.deadline, label);
       assert.equal(state.beyondHeading, BEYOND_HEADING, label);

@@ -271,8 +271,9 @@ test("Etsy checks, redaction, cap, and 390px layout", async () => {
   assert.equal(await page.getAttribute("#results", "hidden"), null);
   assert.equal(await page.locator("#result-cta").isVisible(), true);
   assert.match(await page.innerText("#result-problem"), /did not find a problem/);
-  assert.equal(await page.locator("#result-cta a.btn").count(), 0);
-  assert.equal(await page.locator("#kit-result.paid-quiet").isVisible(), true);
+  assert.equal(await page.locator("#result-cta a.btn:visible").count(), 0);
+  // A clean result with no mockup now hides the result buy link.
+  assert.equal(await page.locator("#kit-result").isVisible(), false);
   const shown = await page.innerText("#results");
   assert.equal(shown.includes("555-010-1999"), false);
   assert.equal(shown.includes("pat@secret.test"), false);

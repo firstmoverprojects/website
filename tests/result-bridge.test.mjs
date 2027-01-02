@@ -261,12 +261,11 @@ test("bridge stays hidden until a result, then links the existing kit", { timeou
         assert.equal(clicked.filter((row) => row.path === ran).length, 1, label);
 
         await spec.runFine(page);
-        const fine = await page.locator("#result-bridge-meaning").innerText();
-        assert.match(fine, new RegExp(SOFT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), label + " " + fine);
-        assert.equal(await shown(page, "#result-bridge"), true, label + " fine still shown");
+        // A fine (clean) result now hides the bridge on both pages, so the soft line is no longer shown.
+        await page.locator("#results").waitFor({ state: "visible" });
+        assert.equal(await shown(page, "#result-bridge"), false, label + " fine bridge hidden");
         const fineFit = await bridgeFit(page);
         assert.equal(fineFit.sw, fineFit.cw, label + " fine h-scroll");
-        assert.ok(fineFit.bottom <= fineFit.ih + 1 && fineFit.right <= fineFit.iw + 1, label + " fine fit " + JSON.stringify(fineFit));
 
         await page.locator("#clear").click();
         assert.equal(await shown(page, "#results"), false, label + " cleared results");
