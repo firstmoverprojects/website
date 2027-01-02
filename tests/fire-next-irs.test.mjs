@@ -50,7 +50,8 @@ test("static HTML states the Nov 19 filing day in the past tense and keeps the I
   assert.match(html, /data-deadline="2027-02-01" data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC"/);
   assert.match(html, /<li>2026 Forms 1099-NEC are due to recipients and the IRS by Feb 1, 2027 \(Jan 31 is a Sunday\)\.<\/li>/);
   // Dec 19, 2026 buyer-path fix: exactly one $9 top CTA on the FIRE check.
-  assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 1);
+  // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM.
+  assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 2);
   assert.equal(html.split('id="kit-top"').length - 1, 1);
 });
 

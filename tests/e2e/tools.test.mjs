@@ -782,7 +782,9 @@ test("FIRE to IRIS check after Nov 19 cutoff uses post-cutoff copy and hides kit
       // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible after the cutoff.
       assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
-      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0);
+      // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; it stays hidden until a qualifying check.
+      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 1);
+      assert.equal(await page.locator("#result-kit-cta").isVisible(), false);
       await fireBranchChecks(page, era);
     },
     FIRE_AFTER_CUTOFF
@@ -939,7 +941,9 @@ test("FIRE to IRIS check at Nov 19 3 p.m. ET hides kit and shows post-cutoff cop
       // Dec 19, 2026 buyer-path fix: the static $9 top CTA stays visible after the cutoff.
       assert.equal(await page.locator("#kit-top").count(), 1);
       assert.equal(await page.locator("#kit-top").isVisible(), true);
-      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0);
+      // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; it stays hidden until a qualifying check.
+      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 1);
+      assert.equal(await page.locator("#result-kit-cta").isVisible(), false);
       if (era === "post140") await assertFirePost140ExactBranches(page);
     },
     FIRE_CUTOFF_INSTANT
