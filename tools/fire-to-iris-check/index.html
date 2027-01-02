@@ -102,6 +102,9 @@ textarea.fmp-snippet{width:100%;max-width:100%;min-height:8.5em;box-sizing:borde
 .fmp-powered{margin:8px 0 16px;font-size:.95rem}
 .subhead{font-size:1.08rem;line-height:1.45;margin:.2em 0 .6em}
 .kit-top{margin:0 0 16px}
+.cal-reminder{margin:.6em 0 0}
+.cal-reminder[hidden]{display:none !important}
+.cal-reminder a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:8px 2px;text-decoration:underline}
 .next-irs{margin:.4em 0 0;color:#1b1f24;font-size:1rem;font-weight:400;line-height:1.45}
 #provider-copy[hidden]{display:none !important}
 .provider-copy{background:#eef1f5;border:1px solid #b9c0c8;border-radius:8px;padding:12px;margin:12px 0 0}
@@ -247,6 +250,7 @@ picture:has(> img){display:block;max-width:100%}
 <div class="kit-top">
 <p><a target="_blank" class="btn" id="kit-top" data-goatcounter-click="cta/fire-check-top" href="https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist?wanted=true&amp;utm_source=site&amp;utm_medium=site&amp;utm_campaign=fire-to-iris-check&amp;utm_content=fire-check-top" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">See the $9 FIRE to IRIS checklist</a></p>
 <p class="kit-note">Paid kit: 3-page printable PDF FIRE-to-IRIS switch checklist in a ZIP (instant download on Gumroad).</p>
+<p class="cal-reminder" id="cal-reminder" hidden>Want a reminder? Add Feb 1, 2027 to your calendar: <a id="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Form%201099-NEC%20for%202026%20payments%20due%20February%201%2C%202027&amp;dates=20270201%2F20270202&amp;details=Who%3A%20Businesses%20that%20paid%20nonemployee%20compensation%20in%202026.%0AWhat%20to%20check%3A%202026%20Forms%201099-NEC%20go%20to%20recipients%20and%20the%20IRS%20by%20Feb%201%2C%202027%20(Jan%2031%20is%20a%20Sunday).%20File%20through%20IRIS.%0AOfficial%20source%3A%20https%3A%2F%2Fwww.irs.gov%2Fpub%2Firs-pdf%2Fi1099mec.pdf%0ADetails%3A%20https%3A%2F%2Ffirstmoverprojects.com%2Ftools%2Ffire-to-iris-check%2F%0AGeneral%20guidance%2C%20not%20legal%2C%20tax%20or%20IT%20advice.%20Dates%20from%20the%20official%20source%3B%20re-check%20it%20before%20you%20act.%0ABack%20to%20the%20free%20check%3A%20https%3A%2F%2Ffirstmoverprojects.com%2Ftools%2Ffire-to-iris-check%2F%3Futm_source%3Dcalendar%26utm_medium%3Dreminder%26utm_campaign%3Dfire_iris_2027%0ANot%20affiliated%20with%20or%20endorsed%20by%20the%20IRS." data-goatcounter-click="click-cal-google-fire" target="_blank" rel="noopener">Google Calendar</a> · <a id="cal-ics" href="/deadlines/irs-1099-nec-20270201.ics" data-goatcounter-click="click-cal-ics-fire">Apple/Outlook (.ics)</a></p>
 <p class="next-irs" id="next-irs"><span data-next-irs-copy="">FIRE is closed. After Jan 1, 2027, IRIS is the IRS e-file system for information returns (foreign filers without a U.S. TIN use IDES).</span> Source: <a href="https://www.irs.gov/e-file-providers/filing-information-returns-electronically-fire" rel="noopener noreferrer">irs.gov/fire</a> · <a href="https://www.irs.gov/filing/e-file-information-returns-with-iris" rel="noopener noreferrer">irs.gov/iris</a></p>
 <script id="fmp-next-irs">
 (function () {
@@ -312,6 +316,12 @@ picture:has(> img){display:block;max-width:100%}
 <p id="who"><strong>Who it's for:</strong> small businesses and bookkeepers who e-filed Forms 1099 or other information returns through the IRS FIRE system or are preparing a CSV export for the IRIS Taxpayer Portal.</p>
 
 <div class="cd" aria-label="IRS FIRE and IRIS dates">
+ <div id="cd-feb1">
+  <div class="muted">2026 Forms 1099-NEC due (recipients and IRS)</div>
+  <div class="big">Feb 1, 2027</div>
+  <div class="muted" data-k="v"></div>
+  <div class="muted">The usual Jan 31 due date moves to Feb 1, 2027 because Jan 31 is a Sunday. Source: <a href="https://www.irs.gov/pub/irs-pdf/i1099mec.pdf" rel="noopener noreferrer">IRS Instructions for Forms 1099-MISC and 1099-NEC</a>.</div>
+ </div>
  <div id="cd-nov9">
   <div class="muted">IR TCC changes closed</div>
   <div class="big" data-passed-end="nov9" data-passed-base="Nov 9, 2026">Nov 9, 2026 (passed)</div>
@@ -379,9 +389,10 @@ picture:has(> img){display:block;max-width:100%}
 <li data-passed-end="nov9" data-passed-base="Changes to an old IRS application stop on Nov 9, 2026.">Changes to an old IRS application stop on Nov 9, 2026 (passed).</li>
 <li>Nov 19, 2026 at 3 p.m. Eastern was the last day to file information returns through FIRE.</li>
 <li>After Jan 1, 2027, IRIS is the IRS e-file system for information returns (foreign filers without a U.S. TIN use IDES).</li>
+<li>2026 Forms 1099-NEC are due to recipients and the IRS by Feb 1, 2027 (Jan 31 is a Sunday).</li>
 </ul>
 </div>
-<p class="deadline-count" data-deadline="2026-11-01" data-deadline-label="Nov 1, 2026 IRS FIRE test-file cutoff" hidden></p>
+<p class="deadline-count" data-deadline="2027-02-01" data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC" hidden></p>
 <div id="provider-copy" class="provider-copy" hidden>
 <p id="provider-question" class="provider-question" tabindex="0">Will you file our tax year 2026 information returns through IRIS?</p>
 <button type="button" class="sec" id="copy-provider">Copy question</button>
@@ -500,6 +511,7 @@ picture:has(> img){display:block;max-width:100%}
 "use strict";
 var SAMPLE_HEADER = "Vendor Name,Vendor Tax ID,Street Address,City,State,ZIP,Total 1099-NEC Box 1";
 var DATES = [
+  { id: "cd-feb1", y: 2027, m: 1, d: 1, label: "Feb 1, 2027" },
   { id: "cd-nov1", y: 2026, m: 10, d: 1, label: "Nov 1, 2026" },
   { id: "cd-nov9", y: 2026, m: 10, d: 9, label: "Nov 9, 2026" },
   { id: "cd-nov19", y: 2026, m: 10, d: 19, label: "Nov 19, 2026" },
@@ -531,7 +543,7 @@ function updateDays(now) {
     }
     if (diff > 0) el.textContent = diff + (diff === 1 ? " day left" : " days left");
     else if (diff === 0) el.textContent = "Today (" + D.label + ")";
-    else el.textContent = "Passed (" + D.label + ")";
+    else el.textContent = (D.id === "cd-jan1" ? "In effect since " : "Passed (") + D.label + (D.id === "cd-jan1" ? "" : ")");
   });
 }
 
@@ -874,6 +886,38 @@ updateDays(new Date());
   }
   document.addEventListener("click", trackGumroadClick);
   document.addEventListener("auxclick", trackGumroadClick);
+})();
+</script>
+<script id="fmp-cal-reminder">
+(function () {
+  "use strict";
+  var DEADLINE = "2027-02-01";
+  function chicagoYmd(date) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(date);
+    var map = { year: "", month: "", day: "" };
+    for (var i = 0; i < parts.length; i++) {
+      if (Object.prototype.hasOwnProperty.call(map, parts[i].type)) map[parts[i].type] = parts[i].value;
+    }
+    if (!map.year || !map.month || !map.day) return "";
+    return map.year + "-" + map.month + "-" + map.day;
+  }
+  function stillOpen(now) {
+    var ymd = "";
+    try { ymd = chicagoYmd(now || new Date()); } catch (e) { return false; }
+    return !!ymd && ymd <= DEADLINE;
+  }
+  function apply(now) {
+    var el = document.getElementById("cal-reminder");
+    if (!el) return;
+    el.hidden = !stillOpen(now);
+  }
+  apply(new Date());
+  if (typeof window !== "undefined") window.FMP_CAL_REMINDER = { DEADLINE: DEADLINE, chicagoYmd: chicagoYmd, stillOpen: stillOpen, apply: apply };
 })();
 </script>
 <script data-goatcounter="https://firstmoverprojects.goatcounter.com/count" data-goatcounter-settings="{&quot;no_events&quot;:true}" async src="https://gc.zgo.at/count.js"></script>

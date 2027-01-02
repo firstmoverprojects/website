@@ -92,7 +92,8 @@ test("the page is indexable and cites the official Amazon pages", () => {
   assert.match(html, /utm_content=result-bridge-unsure/);
   assert.equal(html.includes("utm_content=result-bridge\""), false);
   assert.equal(html.includes("utm_content=result-bridge&"), false);
-  assert.match(html, /The buy button appears only after you say you sell with FBA and that Amazon has asked you for a \$1 million liability certificate\./);
+  assert.match(html, /The result-area buy button appears only after you say you sell with FBA and that Amazon has asked you for a \$1 million liability certificate\./);
+  assert.match(html, /The optional link below the checker is for Amazon sellers that need to prepare that certificate\./);
   const kitLinkAt = html.indexOf('id="result-bridge-link"');
   const buyerFaqAt = html.indexOf('id="buyer-faq"');
   const yesEmailAt = html.indexOf('id="bridge-yes-email"');

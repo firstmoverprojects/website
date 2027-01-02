@@ -71,7 +71,10 @@ assert(tool.indexOf("Coming soon: $9 revival checklist kit") === -1, "tool no co
 assert(tool.indexOf('data-goatcounter-click="tx_kit_interest"') !== -1, "tool tx kit interest event");
 assert(tool.indexOf("https://comptroller.texas.gov/forms/05-391.pdf") !== -1, "tool links 05-391");
 assert(tool.indexOf("SIGNUP_SOURCE\" value=\"tx-forfeiture\"") !== -1, "signup source");
-assert(!/<a\b[^>]*gumroad\.com\/l\//i.test(tool), "tool has no gumroad product link");
+assert(tool.indexOf("https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist") !== -1, "tool links the FIRE to IRIS checklist");
+assertEq((tool.match(/<a\b[^>]*gumroad\.com\/l\/fire-to-iris-switch-checklist/gi) || []).length, 2, "tool has two FIRE kit links");
+assert(!/<a\b[^>]*gumroad\.com\/l\/(?!fire-to-iris-switch-checklist)/i.test(tool), "tool has no other gumroad product link");
+assert(!/revival checklist/i.test(tool), "tool does not advertise a Texas kit");
 assertEq(forbiddenHit(tool), "", "tool wording");
 
 assert(sitemap.indexOf("https://firstmoverprojects.com/deadlines/texas-franchise-tax-forfeiture-reinstatement.html") !== -1, "sitemap deadline");

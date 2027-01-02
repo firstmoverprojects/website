@@ -39,11 +39,16 @@ test("static HTML states the Nov 19 filing day in the past tense and keeps the I
   assert.match(html, /<a href="https:\/\/www\.irs\.gov\/filing\/e-file-information-returns-with-iris" rel="noopener noreferrer">irs\.gov\/iris<\/a>/);
   assert.equal(html.includes("Next IRS date: Nov 9, 2026"), false);
   const cards = html.slice(html.indexOf('aria-label="IRS FIRE and IRIS dates"'), html.indexOf('aria-labelledby="facts-h"'));
-  const order = ["cd-nov9", "cd-nov19", "cd-jan1", "cd-nov1"].map((id) => cards.indexOf('id="' + id + '"'));
+  const order = ["cd-feb1", "cd-nov9", "cd-nov19", "cd-jan1", "cd-nov1"].map((id) => cards.indexOf('id="' + id + '"'));
   assert.deepEqual(order, order.slice().sort((a, b) => a - b));
   assert.ok(order[0] >= 0);
+  assert.match(cards, /id="cd-feb1"[\s\S]*2026 Forms 1099-NEC due \(recipients and IRS\)[\s\S]*Feb 1, 2027/);
   assert.match(cards, /id="cd-jan1"[\s\S]*IRIS replaces FIRE \(Jan 2027\)[\s\S]*Jan 1, 2027/);
   assert.match(cards, /id="cd-nov1"[\s\S]*Nov 1, 2026 \(passed\)/);
+  assert.match(html, /\{ id: "cd-feb1", y: 2027, m: 1, d: 1, label: "Feb 1, 2027" \}/);
+  assert.match(html, /D\.id === "cd-jan1" \? "In effect since " : "Passed \("/);
+  assert.match(html, /data-deadline="2027-02-01" data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC"/);
+  assert.match(html, /<li>2026 Forms 1099-NEC are due to recipients and the IRS by Feb 1, 2027 \(Jan 31 is a Sunday\)\.<\/li>/);
   // Dec 19, 2026 buyer-path fix: exactly one $9 top CTA on the FIRE check.
   assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 1);
   assert.equal(html.split('id="kit-top"').length - 1, 1);

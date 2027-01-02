@@ -10,7 +10,8 @@ const HUB = "https://www.tiktok.com/@firstmoverprojects?utm_source=firstmoverpro
 const TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily 60-Sec Checklists)";
 const CLEAN_TIKTOK_LABEL = "Follow @firstmoverprojects on TikTok (Daily Checklists)";
 const CLEAN_TIKTOK_PAGES = new Set([
-  "tools/etsy-photo-audit-check/index.html"
+  "tools/etsy-photo-audit-check/index.html",
+  "tools/custom-gpt-retirement-checker/index.html"
 ]);
 const EMAIL_LABEL = "Get Free Email Deadline Reminders";
 const HUB_LABEL = "Watch our 60-second live-drawing deadline checklists on TikTok (@firstmoverprojects) →";

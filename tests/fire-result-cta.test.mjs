@@ -110,7 +110,9 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
   }
   html.split("\n").forEach((line, index) => {
     // IRS source PDFs (Publication 5903, the 1099-NEC instructions, and the IRIS TCC slides) are not the retired checklist download.
-    const withoutIrsPdf = line.replace(/https:\/\/www\.irs\.gov\/pub\/irs-(?:pdf|efile)\/[^"\\\s]+\.pdf/gi, "");
+    const withoutIrsPdf = line
+      .replace(/https:\/\/www\.irs\.gov\/pub\/irs-(?:pdf|efile)\/[^"\\\s]+\.pdf/gi, "")
+      .replace(/https%3A%2F%2Fwww\.irs\.gov%2Fpub%2Firs-(?:pdf|efile)%2F[^"\\\s&]+\.pdf/gi, "");
     if (!/PDF/i.test(withoutIrsPdf)) return;
     assert.match(withoutIrsPdf, /ZIP/, "line " + (index + 1) + " names a PDF without ZIP");
   });

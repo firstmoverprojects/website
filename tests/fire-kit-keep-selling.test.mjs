@@ -28,7 +28,9 @@ const REMINDER_PAGES = [
 ];
 const REMOVED_PAGES = [
   "tools/index.html",
-  "deadlines/irs-fire-retirement-nov-19.html",
+  "deadlines/irs-fire-retirement-nov-19.html"
+];
+const RESTORED_SEO_PAGES = [
   "deadlines/fire-to-iris-transition-checklist.html",
   "deadlines/iris-tcc-application-how-long.html",
   "deadlines/file-1099-nec-2027-iris.html"
@@ -77,6 +79,13 @@ test("every remaining FIRE kit script has the same keep-selling flag line, defau
     assert.equal(html.includes('<script id="fmp-fire-kit">'), false, rel);
     assert.equal(html.includes('data-fire-kit="1"'), false, rel);
     assert.equal(html.includes(PERMALINK), false, rel);
+  }
+  for (const rel of RESTORED_SEO_PAGES) {
+    const html = read(rel);
+    assert.equal(html.includes(FLAG_LINE), false, rel);
+    assert.equal(html.includes('<script id="fmp-fire-kit">'), false, rel);
+    assert.equal(html.includes('data-fire-kit="1"'), false, rel);
+    assert.equal(html.split(PERMALINK).length - 1, 1, rel);
   }
 });
 

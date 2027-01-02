@@ -44,8 +44,10 @@ test("each landing page answers first, cites Publication 5717 and the IRIS pages
     assert.match(sitemap, new RegExp(`<loc>https://firstmoverprojects.com/deadlines/${name}\\.html</loc>`));
     assert.match(hub, new RegExp(`href="${name}\\.html"`));
     const hrefs = [...html.matchAll(/<a\b[^>]*href="(https:\/\/firstmoverprojects\.gumroad\.com\/l\/[^"]+)"/g)].map((match) => match[1].replace(/&amp;/g, "&"));
-    assert.equal(hrefs.length, 0, rel);
-    assert.equal(html.includes(PRODUCT), false, rel);
+    assert.equal(hrefs.length, 1, rel);
+    assert.equal(hrefs[0].startsWith(PRODUCT + "?"), true, rel);
+    assert.equal(html.includes(PRODUCT), true, rel);
+    assert.equal(html.includes("See the $9 FIRE to IRIS checklist"), true, rel);
     assert.equal(html.includes(">Get the $9 checklist (PDF in a ZIP)<"), false, rel);
     assert.equal(html.includes("(PDF, instant download)"), false, rel);
     assert.equal(html.includes("(instant PDF)"), false, rel);
