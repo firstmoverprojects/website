@@ -13,14 +13,16 @@ const PAGES = [
   "tools/1099-nec-or-1099-k-check/index.html",
   "deadlines/index.html",
   "deadlines/finder/index.html",
-  "deadlines/fire-to-iris-transition-checklist.html",
-  "deadlines/iris-tcc-application-how-long.html",
-  "deadlines/file-1099-nec-2027-iris.html",
   "deadlines/whiteboard-azure-oct-16.html",
   "deadlines/office-2021-windows-11-24h2-oct-13.html"
 ];
 const SHARE_PAGES = [
   "tools/1099-nec-or-1099-k-check/index.html",
+  "deadlines/fire-to-iris-transition-checklist.html",
+  "deadlines/iris-tcc-application-how-long.html",
+  "deadlines/file-1099-nec-2027-iris.html"
+];
+const KIT_FREE_JSON_PAGES = [
   "deadlines/fire-to-iris-transition-checklist.html",
   "deadlines/iris-tcc-application-how-long.html",
   "deadlines/file-1099-nec-2027-iris.html"
@@ -126,7 +128,7 @@ test("E1 to E6 use the approved past-tense lines", () => {
 });
 
 test("share images and JSON-LD do not keep the FIRE kit preview or the kit offer", () => {
-  for (const rel of PAGES) {
+  for (const rel of PAGES.concat(KIT_FREE_JSON_PAGES)) {
     const html = read(rel);
     const blocks = jsonBlocks(html);
     const images = [];

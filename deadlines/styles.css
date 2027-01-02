@@ -668,6 +668,10 @@ pre.prompt {
 /* ---- staged 2026-10-16: kit CTA + expired banner (DRAFT, Risk review) ---- */
 .kit-cta { margin: 1rem 0 0; }
 .kit-cta .btn, .kit-link .btn { min-height: 48px; width: 100%; max-width: 28rem; text-align: center; white-space: normal; }
+#fire-kit-offer { margin: 1rem 0; }
+#fire-kit-offer h2 { margin-top: 0; }
+#fire-kit-offer p { margin: 0.5rem 0 0; }
+#fire-kit-offer .kit-cta { margin-top: 0.75rem; }
 .kit-cta__note { font-size: 0.875rem; margin: 0.5rem 0 0; opacity: 0.85; }
 .expired-banner { background: #3a1a00; color: #ffe1b8; border: 2px solid #ffb800; border-radius: var(--radius); padding: 0.875rem 1rem; margin: 0 0 1.25rem; font-weight: 600; }
 .chip--expired { border-color: #ffb800; color: #ffb800; }
