@@ -90,7 +90,10 @@ test("both FIRE pages use past tense for Nov 19 and drop future filing lines", (
     assert.equal(html.includes(R3), true, rel);
     assert.equal(html.includes("IRIS is the only IRS e-file system"), false, rel);
     assert.equal(html.includes('"event/tiktok-follow-click-" + toolSlug'), true, rel);
-    assert.equal(html.includes("Refunds: within 30 days if a file is corrupt or materially not as described."), false, rel);
+    // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; its Risk-approved line carries the refund sentence once, only on the check page.
+    const withoutResultKit = html.replace(/<div id="result-kit-cta" hidden>[\s\S]*?<\/div>\n/, "");
+    assert.equal(html.split("Refunds: within 30 days if a file is corrupt or materially not as described.").length - 1, rel === "tools/fire-to-iris-check/index.html" ? 1 : 0, rel);
+    assert.equal(withoutResultKit.includes("Refunds: within 30 days if a file is corrupt or materially not as described."), false, rel);
     assert.match(html, /data-next-irs-copy="">FIRE is closed\. After Jan 1, 2027, IRIS is the IRS e-file system for information returns \(foreign filers without a U\.S\. TIN use IDES\)\./);
     assert.match(html, /<a href="https:\/\/www\.irs\.gov\/filing\/e-file-information-returns-with-iris" rel="noopener noreferrer">irs\.gov\/iris<\/a>/);
     assert.equal(html.includes("[data-fire-kit]"), false, rel);
@@ -275,9 +278,29 @@ test("after the cutoff a finished check hides the result kit box, and before it 
       const after = await run("2026-11-19T20:00:00.000Z", flags);
       assert.equal(after.boxHidden, false, JSON.stringify(flags));
       // Dec 19, 2026 buyer-path fix: "$9" now appears in the static top CTA; the other kit phrases stay banned.
+      // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; both flows here qualify, so its line shows "Refunds:" once.
+      const resultKitShown = await (async () => {
+        const context = await browser.newContext({ timezoneId: "America/New_York" });
+        const page = await context.newPage();
+        await page.clock.install({ time: new Date("2026-11-19T20:00:00.000Z") });
+        await page.goto(tool, { waitUntil: "load" });
+        await page.evaluate((state) => {
+          document.getElementById("c-self").checked = state.self;
+          document.getElementById("c-iris-tcc").checked = state.iris;
+          document.getElementById("c-ir-changes").checked = false;
+          document.getElementById("c-open-2026").checked = state.open;
+        }, flags);
+        await page.getByRole("button", { name: "Check my readiness" }).click();
+        const shown = await page.locator("#result-kit-cta").isVisible();
+        await context.close();
+        return shown;
+      })();
+      assert.equal(resultKitShown, true, JSON.stringify(flags));
       for (const phrase of KIT_BANS) {
-        assert.equal(after.text.includes(phrase), phrase === "$9", phrase + " " + JSON.stringify(flags));
+        const allowed = phrase === "$9" || (phrase === "Refunds:" && resultKitShown);
+        assert.equal(after.text.includes(phrase), allowed, phrase + " " + JSON.stringify(flags));
       }
+      assert.equal(after.text.split("Refunds:").length - 1, 1, JSON.stringify(flags));
       if (flags.self && !flags.iris && !flags.open) {
         assert.equal(after.text.includes("flagged before the November"), false, JSON.stringify(flags));
         assert.equal(after.text.includes("item to follow up on was flagged from your selections."), true, JSON.stringify(flags));

@@ -424,7 +424,7 @@ test("each offer page loads, internal links resolve, and Gumroad buy links are h
 
     const buys = buyLinks(html);
     if (buys.length === 0 && offer.id !== "fire") failures.push(`${offer.name}: no Gumroad buy link`);
-    if (offer.id === "fire" && buys.length !== 1) failures.push(`${offer.name}: expected exactly one FIRE kit Gumroad link, found ${buys.length}`);
+    if (offer.id === "fire" && buys.length !== 2) failures.push(`${offer.name}: expected exactly two FIRE kit Gumroad links, found ${buys.length}`);
     for (const href of buys) {
       const problem = buyProblem(href, offer.slug);
       if (problem) failures.push(`${offer.name}: ${problem}`);

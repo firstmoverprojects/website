@@ -88,7 +88,8 @@ test("result copy stays on the spec sentences and keeps the house lines", () => 
   assert.equal(html.includes('data-goatcounter-click="cta/fire-result-need-tcc"'), false);
   assert.equal(html.includes("utm_content=fire-result-need-tcc"), false);
   // Dec 19, 2026 buyer-path fix: exactly one static $9 top CTA; result kit buttons stay removed.
-  assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 1);
+  // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM.
+  assert.equal(html.split("gumroad.com/l/" + "fire-to-iris-switch-checklist").length - 1, 2);
   assert.match(html, /<a target="_blank" class="btn" id="kit-top" data-goatcounter-click="cta\/fire-check-top" href="https:\/\/firstmoverprojects\.gumroad\.com\/l\/fire-to-iris-switch-checklist\?wanted=true/);
   assert.equal(html.includes('id="kit-result"'), false);
 });
@@ -137,7 +138,9 @@ test("body, FAQ, badges, schema, and alt text no longer name the ZIP download", 
   });
   assert.equal(visibleFaq.includes(DELIVERY + " " + REFUND), false);
   assert.equal(visibleFaq.includes("What is in the $9 checklist"), false);
-  assert.equal(html.includes(REFUND), false);
+  // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; its Risk-approved line carries the refund sentence once, inside that block only.
+  assert.equal(html.split(REFUND).length - 1, 1);
+  assert.equal(html.replace(/<div id="result-kit-cta" hidden>[\s\S]*?<\/div>\n/, "").includes(REFUND), false);
   assert.equal(html.includes("If you want every step on 3 pages, the $9 checklist is optional."), false);
   assert.equal(html.includes("every step on one page"), false);
   assert.equal(html.includes("on one page set"), false);
@@ -284,8 +287,10 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
     assert.equal(state.refundVisible, false, item.key);
     assert.equal(await page.locator("#kit-result").count(), 0, item.key);
     // Dec 19, 2026 buyer-path fix: only the static top CTA links the $9 kit; no result kit link.
-    assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 1, item.key);
-    assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0, item.key);
+    // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM;
+    assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 2, item.key);
+    assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 1, item.key);
+    assert.equal(await page.locator("#result-kit-cta").isVisible(), ["B", "C", "D"].includes(item.key), item.key);
     assert.equal(state.disclaimer, DISCLAIMER, item.key);
     assert.equal(state.disclaimerVisible, true, item.key);
     assert.ok(state.steps >= 1 && state.steps <= 3, item.key);
@@ -323,8 +328,9 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
   await tagged.goto(pathToFileURL(PAGE).href + "?utm_source=tiktok", { waitUntil: "load" });
   await tagged.click("#go");
   assert.equal(await tagged.locator("#kit-result").count(), 0);
-  assert.equal(await tagged.locator("a[href*='fire-to-iris-switch-checklist']").count(), 1);
-  assert.equal(await tagged.locator("#results a[href*='gumroad.com']").count(), 0);
+  // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM;
+  assert.equal(await tagged.locator("a[href*='fire-to-iris-switch-checklist']").count(), 2);
+  assert.equal(await tagged.locator("#results a[href*='gumroad.com']").count(), 1);
 
   const closed = await context.newPage();
   await closed.clock.install({ time: new Date(AFTER_CUTOFF) });
@@ -398,7 +404,8 @@ test("all six outcomes set the lead, offer, and gumroad click", async () => {
     assert.equal(closedState.boxVisible, false, item.key);
     assert.equal(closedState.linkVisible, false, item.key);
     assert.equal(closedState.refundVisible, false, item.key);
-    assert.equal(closedState.gumroad, 1, item.key);
+    // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM; B, C, D qualify and show it.
+    assert.equal(closedState.gumroad, ["B", "C", "D"].includes(item.key) ? 2 : 1, item.key);
   }
   await closed.close();
   } finally {

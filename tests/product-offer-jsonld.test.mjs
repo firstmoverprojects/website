@@ -183,8 +183,9 @@ test("the FIRE check and the Nov 19 deadline page have no Product Offer", () => 
     assert.equal(/"@type":\s*"Offer"/.test(html), false, rel);
     assert.equal(html.split(shareTitles[rel]).length - 1, 3, rel);
     // Dec 19, 2026 buyer-path fix: the FIRE check carries one static $9 top CTA; the deadline page stays kit-free.
+    // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM.
     const fireLinks = html.split("https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist").length - 1;
-    assert.equal(fireLinks, rel === "tools/fire-to-iris-check/index.html" ? 1 : 0, rel);
+    assert.equal(fireLinks, rel === "tools/fire-to-iris-check/index.html" ? 2 : 0, rel);
   }
 });
 
@@ -205,7 +206,8 @@ test("live paid-kit links on tool pages have Product offers, and the unpublished
       assert.equal(/"@type":\s*"Offer"/.test(html), false, rel);
       assert.equal(productsOf(html).length, 0, rel);
       // Dec 19, 2026 buyer-path fix: one static $9 top CTA, still no Product Offer on the FIRE check.
-      assert.equal(html.split("https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist").length - 1, 1, rel);
+      // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM.
+      assert.equal(html.split("https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist").length - 1, 2, rel);
       continue;
     }
     const stripped = stripProductScript(html);

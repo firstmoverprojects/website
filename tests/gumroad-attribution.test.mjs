@@ -152,6 +152,12 @@ test("every Gumroad product link carries source, medium, campaign, and content",
         assert.equal(url.searchParams.get("utm_source"), "site", raw);
         assert.equal(content, "link", rel + " " + content);
         assert.equal(internalKitCampaigns.has(campaign), true, rel + " " + campaign);
+      } else if (rel === "tools/fire-to-iris-check/index.html" && content === "result-bridge") {
+        // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM;
+        assert.equal(url.searchParams.get("utm_source"), "site", raw);
+        assert.equal(medium, "checker_result", raw);
+        assert.equal(campaign, "fire-to-iris-check", raw);
+        assert.equal(url.searchParams.get("wanted"), "true", raw);
       } else if (content === "result-bridge" || content === "result-bridge-yes") {
         assert.equal(url.searchParams.get("utm_source"), "site", raw);
         assert.equal(medium, "checker_result", raw);

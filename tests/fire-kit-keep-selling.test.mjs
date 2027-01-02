@@ -132,8 +132,10 @@ test("after the cutoff the two FIRE pages show E3, and the flag keeps the kit li
         assert.equal(next.startsWith(E3), true, spec.file + " " + next);
         // Dec 19, 2026 buyer-path fix: the FIRE check shows its one static $9 top CTA; the deadline page stays kit-free.
         const wantKit = spec.file === "fire-to-iris-check" ? 1 : 0;
+        // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM;
+        const wantKitLinks = spec.file === "fire-to-iris-check" ? 2 : 0;
         assert.equal(await page.locator("#kit-top").count(), wantKit, spec.file + " kit count");
-        assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), wantKit, spec.file);
+        assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), wantKitLinks, spec.file);
         const shot = path.join(outDir, spec.file + (keep ? "-keep-selling" : "-hidden") + ".png");
         await page.screenshot({ path: shot, fullPage: false });
         await context.close();

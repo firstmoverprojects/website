@@ -188,10 +188,13 @@ test("Etsy, FIRE, and Amazon checkers show one tagged kit button", async () => {
     assert.equal(await page.locator("#result-cta").isVisible(), true, item.rel);
     if (item.rel === "tools/fire-to-iris-check/index.html") {
       // Dec 19, 2026 buyer-path fix: one static $9 top CTA is back on the FIRE check.
-      assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 1, item.rel);
-      assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), 1, item.rel);
+      // Jan 2, 2027 result kit step: the hidden #result-kit-cta link is a second $9 kit link in the DOM;
+      // the #example result (self-file, no IRIS TCC) shows it, so two kit links are visible.
+      assert.equal(await page.locator("a[href*='fire-to-iris-switch-checklist']").count(), 2, item.rel);
+      assert.equal(await page.locator("a[href*='gumroad.com']:visible").count(), 2, item.rel);
       assert.equal(await page.locator("#kit-top").isVisible(), true, item.rel);
-      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 0, item.rel);
+      assert.equal(await page.locator("#results a[href*='gumroad.com']").count(), 1, item.rel);
+      assert.equal(await page.locator("#result-kit-cta").isVisible(), true, item.rel);
       assert.match(await page.innerText("#result-problem"), item.problem, item.rel);
       assert.match(await page.innerText("#result-deadline"), item.deadline, item.rel);
       const steps = await page.locator("#next-steps li").count();

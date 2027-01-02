@@ -393,6 +393,11 @@ picture:has(> img){display:block;max-width:100%}
 </ul>
 </div>
 <p class="deadline-count" data-deadline="2027-02-01" data-deadline-label="Feb 1, 2027 due date for 2026 Forms 1099-NEC" hidden></p>
+<div id="result-kit-cta" hidden>
+<h3>Optional: work through the IRIS switch in order</h3>
+<p><a class="btn-buy-now" data-goatcounter-click="cta/fire-check-result-bridge" href="https://firstmoverprojects.gumroad.com/l/fire-to-iris-switch-checklist?wanted=true&amp;utm_source=site&amp;utm_medium=checker_result&amp;utm_campaign=fire-to-iris-check&amp;utm_content=result-bridge" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">Get the $9 FIRE to IRIS Switch Checklist</a></p>
+<p class="muted">Paid kit: $9, one-time. 3-page printable PDF in a ZIP, instant download on Gumroad. Refunds: within 30 days if a file is corrupt or materially not as described. A checklist can't speed up IRS approval of your IRIS TCC (the IRS says to allow up to 45 calendar days).</p>
+</div>
 <div id="provider-copy" class="provider-copy" hidden>
 <p id="provider-question" class="provider-question" tabindex="0">Will you file our tax year 2026 information returns through IRIS?</p>
 <button type="button" class="sec" id="copy-provider">Copy question</button>
@@ -742,9 +747,17 @@ function render() {
   lines.push("Not affiliated with or endorsed by the IRS. General guidance, not legal, tax or IT advice. Check irs.gov for official templates and current dates.");
   byId("plain-out").textContent = lines.join("\n");
   byId("copystate").textContent = "";
+  setResultKitStep();
   byId("results").hidden = false;
   trackCheckRan();
   return res;
+}
+
+function setResultKitStep() {
+  var block = byId("result-kit-cta");
+  if (!block) return;
+  var show = byId("c-self").checked && (!byId("c-iris-tcc").checked || byId("c-ir-changes").checked || byId("c-open-2026").checked);
+  block.hidden = !show;
 }
 
 window.FMP_FIRE_IRIS = {
@@ -762,6 +775,7 @@ byId("example").addEventListener("click", function () {
 byId("clear").addEventListener("click", function () {
   byId("inp").value = "";
   byId("results").hidden = true;
+  if (byId("result-kit-cta")) byId("result-kit-cta").hidden = true;
   byId("copystate").textContent = "";
 });
 byId("copy-provider").addEventListener("click", function () {
